@@ -6,6 +6,7 @@ import os
 import posixpath
 import re
 from pathlib import Path
+from urllib.parse import urlsplit
 
 from babel import Locale, UnknownLocaleError
 from sphinx import addnodes
@@ -841,8 +842,12 @@ def _write_robots_txt(app, exception):
     if robots_path.exists():
         return  # User override already in place.
 
-    lines = ["User-agent: *", "Allow: /", ""]
     baseurl = (app.config.html_baseurl or "").strip()
+    # Crawlers only read robots.txt at the host root, so a sub-path copy is dead weight.
+    if urlsplit(baseurl).path.strip("/"):
+        return
+
+    lines = ["User-agent: *", "Allow: /", ""]
     if baseurl:
         sitemap_filename = getattr(app.config, "sitemap_filename", "") or "sitemap.xml"
         sitemap_url = baseurl.rstrip("/") + "/" + sitemap_filename
