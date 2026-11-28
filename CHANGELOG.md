@@ -2,6 +2,15 @@
 
 <!-- releases -->
 
+## v2.22.1 (2026-11-28)
+
+### Bug Fixes
+
+- **api**: Align signature-only entries with collapsible siblings
+  ([#251](https://github.com/r4sky0/sphinx-lumina-theme/pull/251),
+  [`df7c177`](https://github.com/r4sky0/sphinx-lumina-theme/commit/df7c17740bde87dc205b9543e7c81dcdce45e7be))
+
+
 ## v2.22.0 (2026-11-28)
 
 ### Features
