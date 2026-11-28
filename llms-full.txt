@@ -4541,7 +4541,7 @@ The MyST syntax:
 
 Define reusable text snippets in `conf.py` and use them across pages.
 
-This documentation is for Sphinx Lumina Theme version 2.21.3.
+This documentation is for Sphinx Lumina Theme version 2.22.0.
 
 The MyST syntax:
 
@@ -6039,6 +6039,23 @@ See [Footnotes & References](reference/footnotes-and-references.html.md) for the
 # releases.html.md
 
 # Releases
+
+## v2.22.0 (2026-11-28)
+
+### Features
+
+- Expose the top-level section as data-lumina-section on body
+  ([#249](https://github.com/r4sky0/sphinx-lumina-theme/pull/249),
+  [`8f1f43f`](https://github.com/r4sky0/sphinx-lumina-theme/commit/8f1f43fd12402671412c57e934d31179d4d20a9b))
+- **api**: Add api_toolbar option to hide expand/collapse all
+  ([#246](https://github.com/r4sky0/sphinx-lumina-theme/pull/246),
+  [`662c668`](https://github.com/r4sky0/sphinx-lumina-theme/commit/662c668e0d0eade2d894e8ac30d06722f2e518fe))
+- **code**: Accept a custom [light, dark] Pygments style pair in code_style
+  ([#248](https://github.com/r4sky0/sphinx-lumina-theme/pull/248),
+  [`c3b3340`](https://github.com/r4sky0/sphinx-lumina-theme/commit/c3b3340a7a8de8ce2ebe983da38fa54e8c984512))
+- **header**: Support custom icons and images in social_links
+  ([#250](https://github.com/r4sky0/sphinx-lumina-theme/pull/250),
+  [`20eea9d`](https://github.com/r4sky0/sphinx-lumina-theme/commit/20eea9d7d8a1654959c0c77cc892705748cf6014))
 
 ## v2.21.3 (2026-11-28)
 
