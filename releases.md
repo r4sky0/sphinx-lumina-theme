@@ -1,5 +1,13 @@
 # Releases
 
+## v2.21.3 (2026-11-28)
+
+### Bug Fixes
+
+- **seo**: Skip robots.txt when html_baseurl is below the host root
+  ([#247](https://github.com/r4sky0/sphinx-lumina-theme/pull/247),
+  [`717c893`](https://github.com/r4sky0/sphinx-lumina-theme/commit/717c893d3195a9e338e4dc4f356d07928e1a01fa))
+
 ## v2.21.2 (2026-11-10)
 
 ### Bug Fixes
