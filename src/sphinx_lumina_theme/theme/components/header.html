@@ -227,8 +227,8 @@
                        class="rounded-md p-2 text-lumina-text-muted hover:text-lumina-text transition-colors no-underline"
                        target="_blank"
                        rel="noopener"
-                       title="{{ link.label or link.icon | capitalize }}"
-                       aria-label="{{ link.label or link.icon | capitalize }} {{ _('(opens in new tab)') }}">
+                       title="{{ link.label or (link.icon | capitalize) or link.url }}"
+                       aria-label="{{ link.label or (link.icon | capitalize) or link.url }} {{ _('(opens in new tab)') }}">
                         {% if link.image %}
                             <img src="{{ link.image if '://' in link.image else pathto(link.image, 1) }}"
                                  alt=""
