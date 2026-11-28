@@ -141,6 +141,9 @@
     {% if theme_api_expanded == "true" %}
         <script>document.documentElement.dataset.apiExpanded = "true";</script>
     {% endif %}
+    {% if theme_api_toolbar == "false" %}
+        <script>document.documentElement.dataset.apiToolbar = "false";</script>
+    {% endif %}
     {% if theme_code_wrap_toggle == "true" %}
         <script>document.documentElement.dataset.codeWrap = "true";</script>
     {% endif %}
@@ -179,6 +182,12 @@
     {% endif %}
 
 {% endblock extrahead %}
+
+{# Top-level docs directory of the page, for per-section styling. #}
+{%- block body_tag -%}
+
+    <body{% if "/" in pagename %} data-lumina-section="{{ pagename.split('/', 1)[0] | e }}"{% endif %}>
+{%- endblock body_tag -%}
 
 {% block header %}
 

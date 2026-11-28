@@ -336,6 +336,9 @@ msgstr "Buscando…"
 msgid "Section navigation"
 msgstr "Navegación de la sección"
 
+msgid "See other versions"
+msgstr "Ver otras versiones"
+
 msgid "Select documentation version"
 msgstr "Seleccionar la versión de la documentación"
 

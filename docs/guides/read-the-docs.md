@@ -126,7 +126,7 @@ Read the Docs builds every pull request and links the preview from the pull requ
 You don't need to change `conf.py` for any of these.
 
 Canonical URL
-: When `html_baseurl` is unset, Lumina uses the `READTHEDOCS_CANONICAL_URL` that Read the Docs provides. This enables canonical links, `sitemap.xml`, and the `robots.txt` sitemap line (see {doc}`/guides/seo`). A value you set in `conf.py` always takes priority.
+: When `html_baseurl` is unset, Lumina uses the `READTHEDOCS_CANONICAL_URL` that Read the Docs provides. This enables canonical links and `sitemap.xml` (see {doc}`/guides/seo`). Lumina doesn't write `robots.txt` here because the URL has a version path; Read the Docs serves its own at the domain root. A value you set in `conf.py` always takes priority.
 
 Version switcher
 : The header shows Lumina's version dropdown, filled with your project's active versions. Choosing a version opens the same page in that version. To use your own list instead, set `version_switcher_json` (see {doc}`/getting-started/configuration`).

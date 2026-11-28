@@ -48,7 +48,7 @@ All options go in `html_theme_options` in your `conf.py`. Every option has a sen
 * - `code_style`
   - string
   - `"default"`
-  - Syntax highlighting preset. Sets matched Pygments styles for light and dark modes. Options: `"default"`, `"nord"`, `"one-dark"`, `"gruvbox"`, `"material"`, `"lumina"`. See {doc}`/guides/custom-styling` for details.
+  - Syntax highlighting preset. Sets matched Pygments styles for light and dark modes. Options: `"default"`, `"nord"`, `"one-dark"`, `"gruvbox"`, `"material"`, `"lumina"`, or a `[light, dark]` pair of Pygments styles. See {doc}`/guides/custom-styling` for details.
 * - `dark_mode_default`
   - string
   - `"auto"`
@@ -237,6 +237,14 @@ reading_time: 12      # Force "12 min read" on this page
   - string
   - `""`
   - The current version string to highlight in the dropdown. Should match a `version` field in the JSON.
+* - `show_version`
+  - string
+  - `"false"`
+  - Set to `"true"` to show Sphinx's `version` as a small label under the project title. Hidden while the version dropdown is active, since the dropdown already shows the version.
+* - `version_url`
+  - string
+  - `""`
+  - Where the version label links: a document name such as `"versions"` or an absolute URL. Leave empty for a plain label.
 ```
 
 ### Search
@@ -266,6 +274,27 @@ Set `api_expanded` to `"true"` to show every definition on page load. This does 
 html_theme_options = {
     "api_expanded": "true",  # Default: "false"
 }
+```
+
+Set `api_toolbar` to `"false"` to hide the **Expand all** and **Collapse all** buttons. Each signature keeps its own toggle.
+
+```{code-block} python
+:caption: conf.py
+html_theme_options = {
+    "api_toolbar": "false",  # Default: "true"
+}
+```
+
+Both options can also be set per page from an `html-page-context` handler, for example to expand only the API reference:
+
+```{code-block} python
+:caption: conf.py
+def expand_api_reference(app, pagename, templatename, context, doctree):
+    if pagename.startswith("api/"):
+        context["theme_api_expanded"] = "true"
+
+def setup(app):
+    app.connect("html-page-context", expand_api_reference)
 ```
 
 Direct links reveal the target definition and its parents. Without JavaScript, all documentation stays visible.
@@ -335,7 +364,7 @@ These options enable the "Edit on GitHub" link in the table of contents sidebar.
 * - `social_links`
   - list
   - `[]`
-  - Icon links in the header. Each item needs `icon` and `url` keys. Supported icon: `"github"`.
+  - Icon links in the header. Each item needs a `url` plus an `icon` (`"github"` or any {doc}`Lucide icon </reference/icons>` name) or an `image` (a static path or URL). Optional `label` sets the tooltip and accessible name. See {doc}`/guides/navigation`.
 * - `footer_text`
   - string
   - `""`

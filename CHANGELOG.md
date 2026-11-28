@@ -2,6 +2,60 @@
 
 <!-- releases -->
 
+## v2.23.0 (2026-11-28)
+
+### Bug Fixes
+
+- **header**: Name image social links that have no label
+  ([#254](https://github.com/r4sky0/sphinx-lumina-theme/pull/254),
+  [`0ee14d6`](https://github.com/r4sky0/sphinx-lumina-theme/commit/0ee14d6fe1ff9c4a5dc99f3dfead584c8a04e2ec))
+
+### Features
+
+- **header**: Optional version label under the project title
+  ([#252](https://github.com/r4sky0/sphinx-lumina-theme/pull/252),
+  [`9873c0e`](https://github.com/r4sky0/sphinx-lumina-theme/commit/9873c0efabb79c2cecf3dfa86adb49551cfe54c1))
+
+
+## v2.22.1 (2026-11-28)
+
+### Bug Fixes
+
+- **api**: Align signature-only entries with collapsible siblings
+  ([#251](https://github.com/r4sky0/sphinx-lumina-theme/pull/251),
+  [`df7c177`](https://github.com/r4sky0/sphinx-lumina-theme/commit/df7c17740bde87dc205b9543e7c81dcdce45e7be))
+
+
+## v2.22.0 (2026-11-28)
+
+### Features
+
+- Expose the top-level section as data-lumina-section on body
+  ([#249](https://github.com/r4sky0/sphinx-lumina-theme/pull/249),
+  [`8f1f43f`](https://github.com/r4sky0/sphinx-lumina-theme/commit/8f1f43fd12402671412c57e934d31179d4d20a9b))
+
+- **api**: Add api_toolbar option to hide expand/collapse all
+  ([#246](https://github.com/r4sky0/sphinx-lumina-theme/pull/246),
+  [`662c668`](https://github.com/r4sky0/sphinx-lumina-theme/commit/662c668e0d0eade2d894e8ac30d06722f2e518fe))
+
+- **code**: Accept a custom [light, dark] Pygments style pair in code_style
+  ([#248](https://github.com/r4sky0/sphinx-lumina-theme/pull/248),
+  [`c3b3340`](https://github.com/r4sky0/sphinx-lumina-theme/commit/c3b3340a7a8de8ce2ebe983da38fa54e8c984512))
+
+- **header**: Support custom icons and images in social_links
+  ([#250](https://github.com/r4sky0/sphinx-lumina-theme/pull/250),
+  [`20eea9d`](https://github.com/r4sky0/sphinx-lumina-theme/commit/20eea9d7d8a1654959c0c77cc892705748cf6014))
+
+
+## v2.21.3 (2026-11-28)
+
+### Bug Fixes
+
+- **seo**: Skip robots.txt when html_baseurl is below the host root
+  ([#247](https://github.com/r4sky0/sphinx-lumina-theme/pull/247),
+  [`717c893`](https://github.com/r4sky0/sphinx-lumina-theme/commit/717c893d3195a9e338e4dc4f356d07928e1a01fa))
+
+
 ## v2.21.2 (2026-11-10)
 
 ### Bug Fixes

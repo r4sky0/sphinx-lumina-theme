@@ -40,16 +40,27 @@ html_theme_options = {
 
 ## Social Links
 
-Display icon links in the header (currently supports GitHub):
+Display icon links in the header. Each link takes a `url` and one of:
+
+- `icon`: `"github"` for the GitHub mark, or any {doc}`Lucide icon </reference/icons>` name such as `"rss"` or `"message-circle"`. Unknown names show a generic link icon.
+- `image`: an image for marks Lucide doesn't include, such as a Slack or Discord logo. Use a path from `html_static_path` or an absolute URL.
+
+`label` sets the tooltip and accessible name. It defaults to the capitalized `icon` name, or to the URL for an `image` link, so set it whenever you use `image`.
 
 ```{code-block} python
 :caption: conf.py
+html_static_path = ["_static"]
+
 html_theme_options = {
     "social_links": [
         {"icon": "github", "url": "https://github.com/you/your-project"},
+        {"icon": "rss", "label": "Blog", "url": "https://example.com/feed.xml"},
+        {"image": "_static/slack.svg", "label": "Slack", "url": "https://example.slack.com"},
     ],
 }
 ```
+
+`social_links` must be a list. A string is ignored with a warning.
 
 ## Sidebar Depth
 
@@ -206,6 +217,21 @@ html_theme_options = {
 ```
 
 The `version_switcher_match` value should match a `version` field in your JSON. The dropdown highlights that entry as "(current)".
+
+### Version label without a dropdown
+
+If you don't host a `versions.json`, you can show the current version under the project title instead. It reads Sphinx's `version` setting and can link to a page that lists your other versions:
+
+```{code-block} python
+:caption: conf.py
+version = "1.17"
+html_theme_options = {
+    "show_version": "true",
+    "version_url": "versions",  # a document name or an absolute URL
+}
+```
+
+The label is hidden whenever the version dropdown is active, including on Read the Docs, because the dropdown already shows the current version.
 
 ### How It Works
 

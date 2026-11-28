@@ -1,36 +1,40 @@
+{#- The version switcher already shows the version, so the label yields to it. -#}
+{%- set show_version_label = theme_show_version == "true" and version and not (lumina_version_json or lumina_version_rtd) -%}
+{%- set project_title = shorttitle if shorttitle != docstitle else project -%}
 <header class="fixed top-0 left-0 right-0 z-50 border-b border-lumina-border bg-lumina-bg/80 backdrop-blur-sm">
 
     {% include "components/announcement.html" %}
 
-    <div class="lumina-header-inner mx-auto flex h-14 max-w-[90rem] items-center justify-between px-4 lg:px-6">
-        {# Logo + project name #}
-        <div class="flex items-center gap-3">
+    <div class="lumina-header-inner mx-auto flex h-14 max-w-[90rem] items-center justify-between gap-4 px-4 lg:px-6">
+        {# Logo + project name; a long title truncates instead of pushing into the search box. #}
+        <div class="flex min-w-0 items-center gap-3">
             <a href="{{ pathto(root_doc) }}"
-               class="flex items-center gap-2 text-lumina-text no-underline hover:opacity-80 transition-opacity">
+               {% if show_version_label %}aria-label="{{ project_title }}"{% endif %}
+               class="flex {{ 'shrink-0' if show_version_label else 'min-w-0' }} items-center gap-2 text-lumina-text no-underline hover:opacity-80 transition-opacity">
                 {% if lumina_light_logo is defined and lumina_dark_logo is defined and lumina_light_logo and lumina_dark_logo %}
                     <img src="{{ lumina_light_logo }}"
                          alt="{{ _('%(project)s logo') | format(project=project) }}"
-                         class="lumina-logo-light h-7 w-auto">
+                         class="lumina-logo-light h-7 w-auto shrink-0">
                     <img src="{{ lumina_dark_logo }}"
                          alt="{{ _('%(project)s logo') | format(project=project) }}"
-                         class="lumina-logo-dark h-7 w-auto">
+                         class="lumina-logo-dark h-7 w-auto shrink-0">
                 {% elif lumina_light_logo is defined and lumina_light_logo %}
                     <img src="{{ lumina_light_logo }}"
                          alt="{{ _('%(project)s logo') | format(project=project) }}"
-                         class="h-7 w-auto">
+                         class="h-7 w-auto shrink-0">
                 {% elif lumina_dark_logo is defined and lumina_dark_logo %}
                     <img src="{{ lumina_dark_logo }}"
                          alt="{{ _('%(project)s logo') | format(project=project) }}"
-                         class="h-7 w-auto">
+                         class="h-7 w-auto shrink-0">
                 {% elif logo_url is defined and logo_url %}
                     <img src="{{ logo_url }}"
                          alt="{{ _('%(project)s logo') | format(project=project) }}"
-                         class="h-7 w-auto">
+                         class="h-7 w-auto shrink-0">
                 {% elif theme_logo_icon and theme_logo_icon != "" %}
-                    {{ lumina_icon(theme_logo_icon, size=theme_logo_icon_size|default(24) |int, css_class="lumina-logo-icon") }}
+                    {{ lumina_icon(theme_logo_icon, size=theme_logo_icon_size|default(24) |int, css_class="lumina-logo-icon shrink-0") }}
                 {% else %}
                     {# Default Lumina logomark — geometric light prism #}
-                    <svg class="lumina-logo h-7 w-7"
+                    <svg class="lumina-logo h-7 w-7 shrink-0"
                          viewBox="0 0 32 32"
                          fill="none"
                          xmlns="http://www.w3.org/2000/svg"
@@ -41,17 +45,35 @@
                         <line x1="16" y1="3" x2="16" y2="10" stroke="var(--lumina-accent)" stroke-width="2" />
                     </svg>
                 {% endif %}
-                {% if not theme_logo_only or theme_logo_only == "false" %}
-                    <span class="font-semibold text-base">{{ shorttitle if shorttitle != docstitle else project }}</span>
+                {% if (not theme_logo_only or theme_logo_only == "false") and not show_version_label %}
+                    <span class="truncate font-semibold text-base">{{ project_title }}</span>
                 {% endif %}
             </a>
+            {% if show_version_label %}
+                {# Title and version stack as sibling links: home vs. the versions page. #}
+                <span class="lumina-version-label flex min-w-0 flex-col leading-tight">
+                    {% if not theme_logo_only or theme_logo_only == "false" %}
+                        <a href="{{ pathto(root_doc) }}"
+                           class="truncate font-semibold text-base text-lumina-text no-underline hover:opacity-80 transition-opacity">{{ project_title }}</a>
+                    {% endif %}
+                    {% set version_text = version if version.startswith("v") else "v" ~ version %}
+                    {% if theme_version_url %}
+                        {% set version_doc = theme_version_url[:-5] if theme_version_url.endswith(".html") else theme_version_url %}
+                        <a href="{{ theme_version_url if '://' in theme_version_url or theme_version_url.startswith('/') else pathto(version_doc) }}"
+                           class="text-xs tabular-nums text-lumina-text-muted hover:text-lumina-accent no-underline transition-colors"
+                           title="{{ _('See other versions') }}">{{ version_text }}</a>
+                    {% else %}
+                        <span class="text-xs tabular-nums text-lumina-text-muted">{{ version_text }}</span>
+                    {% endif %}
+                </span>
+            {% endif %}
 
             {% include "components/version-switcher.html" %}
 
         </div>
         {# Center nav links #}
         {% if theme_nav_links and theme_nav_links != "" %}
-            <nav class="hidden md:flex items-center gap-6"
+            <nav class="hidden md:flex shrink-0 items-center gap-6"
                  aria-label="{{ _('Top navigation') }}">
                 {% for link in theme_nav_links %}
                     {% if link.children is defined %}
@@ -108,7 +130,7 @@
             </nav>
         {% endif %}
         {# Right side: search + theme toggle + social #}
-        <div class="flex items-center gap-2">
+        <div class="flex shrink-0 items-center gap-2">
             {# Search trigger #}
             <button data-search-trigger
                     class="flex items-center gap-2 rounded-lg border border-lumina-border bg-lumina-bg-secondary px-3 py-2 text-[0.8125rem] text-lumina-text-muted hover:border-lumina-accent transition-colors cursor-pointer lg:min-w-56"
@@ -227,15 +249,22 @@
                        class="rounded-md p-2 text-lumina-text-muted hover:text-lumina-text transition-colors no-underline"
                        target="_blank"
                        rel="noopener"
-                       title="{{ link.icon | capitalize }}"
-                       aria-label="{{ link.icon | capitalize }} {{ _('(opens in new tab)') }}">
-                        {% if link.icon == "github" %}
+                       title="{{ link.label or (link.icon | capitalize) or link.url }}"
+                       aria-label="{{ link.label or (link.icon | capitalize) or link.url }} {{ _('(opens in new tab)') }}">
+                        {% if link.image %}
+                            <img src="{{ link.image if '://' in link.image else pathto(link.image, 1) }}"
+                                 alt=""
+                                 class="h-5 w-5"
+                                 aria-hidden="true">
+                        {% elif link.icon == "github" %}
                             <svg class="h-5 w-5"
                                  fill="currentColor"
                                  viewBox="0 0 24 24"
                                  aria-hidden="true">
                                 <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z" />
                             </svg>
+                        {% else %}
+                            {{ lumina_icon(link.icon, size=20, css_class="h-5 w-5") or lumina_icon("link", size=20, css_class="h-5 w-5") }}
                         {% endif %}
                     </a>
                 {% endfor %}

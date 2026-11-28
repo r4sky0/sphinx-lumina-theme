@@ -9,7 +9,8 @@
 }
 .lumina-header-inner { max-width: 80rem; padding-inline: 1.5rem; }
 .lumina-header-inner > div:first-child a { gap: 0.625rem; }
-.lumina-header-inner > div:first-child > a > span { font-size: 1.125rem; letter-spacing: -0.025em; }
+.lumina-header-inner > div:first-child > a > span,
+.lumina-version-label > a:first-child { font-size: 1.125rem; letter-spacing: -0.025em; }
 .lumina-header-inner > div:last-child { gap: 0.25rem; }
 .lumina-header-inner button, .lumina-header-inner > div:last-child > a {
   min-width: 2.75rem;

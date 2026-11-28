@@ -325,6 +325,9 @@ msgstr "جارٍ البحث…"
 msgid "Section navigation"
 msgstr "التنقل بين الأقسام"
 
+msgid "See other versions"
+msgstr "عرض الإصدارات الأخرى"
+
 msgid "Select documentation version"
 msgstr "اختر إصدار الوثائق"
 

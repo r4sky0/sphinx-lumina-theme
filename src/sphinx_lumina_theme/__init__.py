@@ -6,6 +6,7 @@ import os
 import posixpath
 import re
 from pathlib import Path
+from urllib.parse import urlsplit
 
 from babel import Locale, UnknownLocaleError
 from sphinx import addnodes
@@ -18,7 +19,7 @@ from . import _seo
 logger = logging.getLogger(__name__)
 _ = get_translation("sphinx")
 
-__version__ = "2.21.2"
+__version__ = "2.23.0"
 
 _CODE_STYLE_PRESETS = {
     "default": ("default", "monokai"),
@@ -130,18 +131,44 @@ def _normalize_bool_options(app):
             opts[key] = str(value).lower()
 
 
+def _check_social_links(app):
+    """Drop a string ``social_links``: templates would loop over its characters."""
+    opts = app.builder.theme_options
+    links = opts.get("social_links")
+    if isinstance(links, str) and links:
+        logger.warning(
+            "social_links must be a list of dicts such as "
+            '[{"icon": "github", "url": "..."}], not a string; ignoring it.'
+        )
+        opts["social_links"] = ""
+
+
 def _apply_code_style(app):
     """Map the ``code_style`` theme option to Pygments style pair.
 
-    Replaces both the light and dark highlighters on the builder.
-    Must run on ``builder-inited`` (not ``config-inited``) because theme
-    extensions are loaded after ``config-inited`` has already fired.
+    Accepts a preset name or a ``[light, dark]`` pair of Pygments style
+    names or dotted class paths. Replaces both the light and dark
+    highlighters on the builder. Must run on ``builder-inited`` (not
+    ``config-inited``) because theme extensions are loaded after
+    ``config-inited`` has already fired.
     """
     opts = app.builder.theme_options
     code_style = opts.get("code_style", "default")
     if code_style == "default":
         return
-    preset = _CODE_STYLE_PRESETS.get(code_style)
+    if isinstance(code_style, (list, tuple)):
+        if len(code_style) != 2 or not all(
+            isinstance(s, str) and s for s in code_style
+        ):
+            logger.warning(
+                "code_style must be a preset name or a [light, dark] pair of "
+                "Pygments styles, got %r. Falling back to 'default'.",
+                code_style,
+            )
+            return
+        preset = tuple(code_style)
+    else:
+        preset = _CODE_STYLE_PRESETS.get(code_style)
     if preset is None:
         valid = ", ".join(sorted(_CODE_STYLE_PRESETS))
         logger.warning(
@@ -841,8 +868,12 @@ def _write_robots_txt(app, exception):
     if robots_path.exists():
         return  # User override already in place.
 
-    lines = ["User-agent: *", "Allow: /", ""]
     baseurl = (app.config.html_baseurl or "").strip()
+    # Crawlers only read robots.txt at the host root, so a sub-path copy is dead weight.
+    if urlsplit(baseurl).path.strip("/"):
+        return
+
+    lines = ["User-agent: *", "Allow: /", ""]
     if baseurl:
         sitemap_filename = getattr(app.config, "sitemap_filename", "") or "sitemap.xml"
         sitemap_url = baseurl.rstrip("/") + "/" + sitemap_filename
@@ -977,6 +1008,7 @@ def setup(app):
     _apply_sitemap_defaults(app, app.config)
     app.connect("build-finished", _suppress_sitemap_when_seo_disabled)
     app.connect("builder-inited", _normalize_bool_options)
+    app.connect("builder-inited", _check_social_links)
     app.connect("builder-inited", _apply_code_style)
     app.connect("builder-inited", _resolve_search_backend)
     app.connect("builder-inited", _apply_readthedocs_baseurl)
