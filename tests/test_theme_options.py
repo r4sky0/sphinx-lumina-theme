@@ -1,5 +1,7 @@
 """Test theme option rendering."""
 
+import io
+
 from bs4 import BeautifulSoup
 from conftest import sphinx_app
 
@@ -104,3 +106,63 @@ def test_boolean_options_accept_python_bools(tmp_path):
     html = (tmp_path / "out/index.html").read_text()
     assert BeautifulSoup(html, "html.parser").find(id="lumina-toc") is not None
     assert 'dataset.tryItOut = "false"' in html
+
+
+def test_social_links_custom_icons(tmp_path):
+    """Social links render Lucide icons, images, and custom labels."""
+    src = tmp_path / "src"
+    (src / "_static").mkdir(parents=True)
+    (src / "_static/chat.svg").write_text("<svg xmlns='http://www.w3.org/2000/svg'/>")
+    (src / "conf.py").write_text(
+        'html_theme = "lumina"\n'
+        'html_static_path = ["_static"]\n'
+        "html_theme_options = {'social_links': [\n"
+        "    {'icon': 'rss', 'url': 'https://example.com/feed.xml'},\n"
+        "    {'image': '_static/chat.svg', 'label': 'Slack',"
+        " 'url': 'https://slack.example.com'},\n"
+        "    {'image': 'https://cdn.example.com/m.png', 'label': 'Mastodon',"
+        " 'url': 'https://m.example'},\n"
+        "    {'icon': 'no-such-icon', 'url': 'https://example.org'},\n"
+        "]}\n"
+    )
+    (src / "index.rst").write_text("Home\n====\n\n.. toctree::\n\n   sub/page\n")
+    (src / "sub").mkdir()
+    (src / "sub/page.rst").write_text("Page\n====\n")
+    sphinx_app(src, tmp_path / "out").build()
+
+    def links(page):
+        soup = BeautifulSoup((tmp_path / "out" / page).read_text(), "html.parser")
+        return {a["href"]: a for a in soup.select("header a[target=_blank]")}
+
+    home = links("index.html")
+    assert home["https://example.com/feed.xml"].find("svg") is not None
+    slack = home["https://slack.example.com"]
+    assert slack["title"] == "Slack"
+    assert slack["aria-label"].startswith("Slack ")
+    assert slack.find("img")["src"] == "_static/chat.svg"
+    mastodon = home["https://m.example"]
+    assert mastodon.find("img")["src"] == "https://cdn.example.com/m.png"
+    # Unknown icon names fall back to a generic link icon instead of an empty link.
+    assert home["https://example.org"].find("svg") is not None
+
+    nested = links("sub/page.html")
+    assert nested["https://slack.example.com"].find("img")["src"] == (
+        "../_static/chat.svg"
+    )
+
+
+def test_social_links_string_warns(tmp_path):
+    """A string social_links warns and renders no links, not one per character."""
+    src = tmp_path / "src"
+    src.mkdir()
+    (src / "conf.py").write_text(
+        'html_theme = "lumina"\n'
+        "html_theme_options = {'social_links': 'github:https://github.com/x'}\n"
+    )
+    (src / "index.rst").write_text("Home\n====\n")
+    warnings = io.StringIO()
+    sphinx_app(src, tmp_path / "out", warning=warnings).build()
+
+    assert "social_links must be a list" in warnings.getvalue()
+    soup = BeautifulSoup((tmp_path / "out/index.html").read_text(), "html.parser")
+    assert not soup.select("header a[target=_blank]")

@@ -40,16 +40,27 @@ html_theme_options = {
 
 ## Social Links
 
-Display icon links in the header (currently supports GitHub):
+Display icon links in the header. Each link takes a `url` and one of:
+
+- `icon`: `"github"` for the GitHub mark, or any {doc}`Lucide icon </reference/icons>` name such as `"rss"` or `"message-circle"`. Unknown names show a generic link icon.
+- `image`: an image for marks Lucide doesn't include, such as a Slack or Discord logo. Use a path from `html_static_path` or an absolute URL.
+
+`label` sets the tooltip and accessible name; it defaults to the capitalized `icon` name, so set it whenever you use `image`.
 
 ```{code-block} python
 :caption: conf.py
+html_static_path = ["_static"]
+
 html_theme_options = {
     "social_links": [
         {"icon": "github", "url": "https://github.com/you/your-project"},
+        {"icon": "rss", "label": "Blog", "url": "https://example.com/feed.xml"},
+        {"image": "_static/slack.svg", "label": "Slack", "url": "https://example.slack.com"},
     ],
 }
 ```
+
+`social_links` must be a list. A string is ignored with a warning.
 
 ## Sidebar Depth
 

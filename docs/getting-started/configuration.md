@@ -335,7 +335,7 @@ These options enable the "Edit on GitHub" link in the table of contents sidebar.
 * - `social_links`
   - list
   - `[]`
-  - Icon links in the header. Each item needs `icon` and `url` keys. Supported icon: `"github"`.
+  - Icon links in the header. Each item needs a `url` plus an `icon` (`"github"` or any {doc}`Lucide icon </reference/icons>` name) or an `image` (a static path or URL). Optional `label` sets the tooltip and accessible name. See {doc}`/guides/navigation`.
 * - `footer_text`
   - string
   - `""`
