@@ -1,3 +1,5 @@
+{#- The version switcher already shows the version, so the label yields to it. -#}
+{%- set show_version_label = theme_show_version == "true" and version and not (lumina_version_json or lumina_version_rtd) -%}
 <header class="fixed top-0 left-0 right-0 z-50 border-b border-lumina-border bg-lumina-bg/80 backdrop-blur-sm">
 
     {% include "components/announcement.html" %}
@@ -41,10 +43,27 @@
                         <line x1="16" y1="3" x2="16" y2="10" stroke="var(--lumina-accent)" stroke-width="2" />
                     </svg>
                 {% endif %}
-                {% if not theme_logo_only or theme_logo_only == "false" %}
+                {% if (not theme_logo_only or theme_logo_only == "false") and not show_version_label %}
                     <span class="font-semibold text-base">{{ shorttitle if shorttitle != docstitle else project }}</span>
                 {% endif %}
             </a>
+            {% if show_version_label %}
+                {# Title and version stack as sibling links: home vs. the versions page. #}
+                <span class="lumina-version-label flex flex-col leading-tight">
+                    {% if not theme_logo_only or theme_logo_only == "false" %}
+                        <a href="{{ pathto(root_doc) }}"
+                           class="font-semibold text-base text-lumina-text no-underline hover:opacity-80 transition-opacity">{{ shorttitle if shorttitle != docstitle else project }}</a>
+                    {% endif %}
+                    {% set version_text = version if version.startswith("v") else "v" ~ version %}
+                    {% if theme_version_url %}
+                        <a href="{{ theme_version_url if '://' in theme_version_url or theme_version_url.startswith('/') else pathto(theme_version_url) }}"
+                           class="text-xs text-lumina-text-muted hover:text-lumina-accent no-underline transition-colors"
+                           title="{{ _('See other versions') }}">{{ version_text }}</a>
+                    {% else %}
+                        <span class="text-xs text-lumina-text-muted">{{ version_text }}</span>
+                    {% endif %}
+                </span>
+            {% endif %}
 
             {% include "components/version-switcher.html" %}
 
