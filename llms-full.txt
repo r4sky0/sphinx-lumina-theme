@@ -73,7 +73,7 @@ the nested links keep a straight CSS guide.
 
 ### API disclosures
 
-`api-disclosures.js` runs after the HTTP tools initialize. It adds disclosure buttons to Sphinx’s Python, HTTP, and JavaScript signatures and toggles their definition bodies. It preserves links inside signatures, opens ancestor definitions for deep links, and reads the `api_expanded` theme option. Without JavaScript, definitions remain visible.
+`api-disclosures.js` runs after the HTTP tools initialize. It adds disclosure buttons to Sphinx’s Python, HTTP, and JavaScript signatures and toggles their definition bodies. It preserves links inside signatures, opens ancestor definitions for deep links, and reads the `api_expanded` and `api_toolbar` theme options. Without JavaScript, definitions remain visible.
 
 ### HTTP request editor
 
@@ -1335,6 +1335,25 @@ html_theme_options = {
 }
 ```
 
+Set `api_toolbar` to `"false"` to hide the **Expand all** and **Collapse all** buttons. Each signature keeps its own toggle.
+
+```python
+html_theme_options = {
+    "api_toolbar": "false",  # Default: "true"
+}
+```
+
+Both options can also be set per page from an `html-page-context` handler, for example to expand only the API reference:
+
+```python
+def expand_api_reference(app, pagename, templatename, context, doctree):
+    if pagename.startswith("api/"):
+        context["theme_api_expanded"] = "true"
+
+def setup(app):
+    app.connect("html-page-context", expand_api_reference)
+```
+
 Direct links reveal the target definition and its parents. Without JavaScript, all documentation stays visible.
 
 ### HTTP API
@@ -1359,10 +1378,10 @@ These options enable the “Edit on GitHub” link in the table of contents side
 
 ### Footer & Social
 
-| Option         | Type   | Default   | Description                                                                                  |
-|----------------|--------|-----------|----------------------------------------------------------------------------------------------|
-| `social_links` | list   | `[]`      | Icon links in the header. Each item needs `icon` and `url` keys. Supported icon: `"github"`. |
-| `footer_text`  | string | `""`      | Custom text displayed in the page footer.                                                    |
+| Option         | Type   | Default   | Description                                                                                                                                                                                                                                                                                                      |
+|----------------|--------|-----------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `social_links` | list   | `[]`      | Icon links in the header. Each item needs a `url` plus an `icon` (`"github"` or any [Lucide icon](reference/icons.html.md) name) or an `image` (a static path or URL). Optional `label` sets the tooltip and accessible name. See [Navigation](guides/navigation.html.md). |
+| `footer_text`  | string | `""`      | Custom text displayed in the page footer.                                                                                                                                                                                                                                                                        |
 
 ### SEO and social previews
 
@@ -2489,15 +2508,26 @@ html_theme_options = {
 
 ## Social Links
 
-Display icon links in the header (currently supports GitHub):
+Display icon links in the header. Each link takes a `url` and one of:
+
+- `icon`: `"github"` for the GitHub mark, or any [Lucide icon](reference/icons.html.md) name such as `"rss"` or `"message-circle"`. Unknown names show a generic link icon.
+- `image`: an image for marks Lucide doesn’t include, such as a Slack or Discord logo. Use a path from `html_static_path` or an absolute URL.
+
+`label` sets the tooltip and accessible name; it defaults to the capitalized `icon` name, so set it whenever you use `image`.
 
 ```python
+html_static_path = ["_static"]
+
 html_theme_options = {
     "social_links": [
         {"icon": "github", "url": "https://github.com/you/your-project"},
+        {"icon": "rss", "label": "Blog", "url": "https://example.com/feed.xml"},
+        {"image": "_static/slack.svg", "label": "Slack", "url": "https://example.slack.com"},
     ],
 }
 ```
+
+`social_links` must be a list. A string is ignored with a warning.
 
 ## Sidebar Depth
 

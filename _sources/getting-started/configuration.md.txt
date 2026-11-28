@@ -268,6 +268,27 @@ html_theme_options = {
 }
 ```
 
+Set `api_toolbar` to `"false"` to hide the **Expand all** and **Collapse all** buttons. Each signature keeps its own toggle.
+
+```{code-block} python
+:caption: conf.py
+html_theme_options = {
+    "api_toolbar": "false",  # Default: "true"
+}
+```
+
+Both options can also be set per page from an `html-page-context` handler, for example to expand only the API reference:
+
+```{code-block} python
+:caption: conf.py
+def expand_api_reference(app, pagename, templatename, context, doctree):
+    if pagename.startswith("api/"):
+        context["theme_api_expanded"] = "true"
+
+def setup(app):
+    app.connect("html-page-context", expand_api_reference)
+```
+
 Direct links reveal the target definition and its parents. Without JavaScript, all documentation stays visible.
 
 ### HTTP API
@@ -335,7 +356,7 @@ These options enable the "Edit on GitHub" link in the table of contents sidebar.
 * - `social_links`
   - list
   - `[]`
-  - Icon links in the header. Each item needs `icon` and `url` keys. Supported icon: `"github"`.
+  - Icon links in the header. Each item needs a `url` plus an `icon` (`"github"` or any {doc}`Lucide icon </reference/icons>` name) or an `image` (a static path or URL). Optional `label` sets the tooltip and accessible name. See {doc}`/guides/navigation`.
 * - `footer_text`
   - string
   - `""`

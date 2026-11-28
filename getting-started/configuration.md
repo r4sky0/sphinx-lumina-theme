@@ -123,6 +123,25 @@ html_theme_options = {
 }
 ```
 
+Set `api_toolbar` to `"false"` to hide the **Expand all** and **Collapse all** buttons. Each signature keeps its own toggle.
+
+```python
+html_theme_options = {
+    "api_toolbar": "false",  # Default: "true"
+}
+```
+
+Both options can also be set per page from an `html-page-context` handler, for example to expand only the API reference:
+
+```python
+def expand_api_reference(app, pagename, templatename, context, doctree):
+    if pagename.startswith("api/"):
+        context["theme_api_expanded"] = "true"
+
+def setup(app):
+    app.connect("html-page-context", expand_api_reference)
+```
+
 Direct links reveal the target definition and its parents. Without JavaScript, all documentation stays visible.
 
 ### HTTP API
@@ -147,10 +166,10 @@ These options enable the “Edit on GitHub” link in the table of contents side
 
 ### Footer & Social
 
-| Option         | Type   | Default   | Description                                                                                  |
-|----------------|--------|-----------|----------------------------------------------------------------------------------------------|
-| `social_links` | list   | `[]`      | Icon links in the header. Each item needs `icon` and `url` keys. Supported icon: `"github"`. |
-| `footer_text`  | string | `""`      | Custom text displayed in the page footer.                                                    |
+| Option         | Type   | Default   | Description                                                                                                                                                                                                                                                                                                      |
+|----------------|--------|-----------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `social_links` | list   | `[]`      | Icon links in the header. Each item needs a `url` plus an `icon` (`"github"` or any [Lucide icon](../reference/icons.md) name) or an `image` (a static path or URL). Optional `label` sets the tooltip and accessible name. See [Navigation](../guides/navigation.md). |
+| `footer_text`  | string | `""`      | Custom text displayed in the page footer.                                                                                                                                                                                                                                                                        |
 
 ### SEO and social previews
 
