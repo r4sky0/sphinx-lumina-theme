@@ -125,6 +125,25 @@ html_theme_options = {
 }
 ```
 
+Set `api_toolbar` to `"false"` to hide the **Expand all** and **Collapse all** buttons. Each signature keeps its own toggle.
+
+```python
+html_theme_options = {
+    "api_toolbar": "false",  # Default: "true"
+}
+```
+
+Both options can also be set per page from an `html-page-context` handler, for example to expand only the API reference:
+
+```python
+def expand_api_reference(app, pagename, templatename, context, doctree):
+    if pagename.startswith("api/"):
+        context["theme_api_expanded"] = "true"
+
+def setup(app):
+    app.connect("html-page-context", expand_api_reference)
+```
+
 Direct links reveal the target definition and its parents. Without JavaScript, all documentation stays visible.
 
 ### HTTP API
