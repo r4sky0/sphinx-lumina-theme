@@ -240,11 +240,25 @@ html_theme_options = {
 
 ### Custom styles
 
-For full control, set `pygments_style` and `pygments_dark_style` directly in `conf.py`. When either is set, the `code_style` preset is ignored.
+For full control, set `code_style` to a `[light, dark]` pair. Each entry is a Pygments style name or the dotted path of your own `pygments.style.Style` subclass.
 
 ```python
-pygments_style = "friendly"
-pygments_dark_style = "dracula"
+html_theme_options = {
+    "code_style": ["friendly", "dracula"],
+}
+```
+
+Your own classes work the same way. Put the module on `sys.path` (for example, a `_ext/` folder next to `conf.py`):
+
+```python
+import os
+import sys
+
+sys.path.insert(0, os.path.abspath("_ext"))
+
+html_theme_options = {
+    "code_style": ["my_styles.LightStyle", "my_styles.DarkStyle"],
+}
 ```
 
 ## Hiding Page Elements

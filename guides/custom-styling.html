@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <meta property="article:modified_time" content="2026-11-07T13:57:23+00:00" />
+    <meta property="article:modified_time" content="2026-11-28T13:54:13+00:00" />
 <link rel="alternate" type="text/markdown" href="custom-styling.html.md">
 <link rel="describedby" href="llms.txt">
     <title>Custom Styling &#8212; Sphinx Lumina Theme  documentation</title>
@@ -83,7 +83,7 @@
             <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Sphinx Lumina Theme", "item": "https://r4sky0.github.io/sphinx-lumina-theme/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://r4sky0.github.io/sphinx-lumina-theme/guides/index.html"}, {"@type": "ListItem", "position": 3, "name": "Custom Styling", "item": "https://r4sky0.github.io/sphinx-lumina-theme/guides/custom-styling.html"}]}</script>
         
         
-            <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Custom Styling", "author": {"@type": "Person", "name": "Sphinx Lumina Theme"}, "publisher": {"@type": "Organization", "name": "Sphinx Lumina Theme", "logo": {"@type": "ImageObject", "url": "https://r4sky0.github.io/sphinx-lumina-theme/_static/logo-square.png"}}, "description": "Override CSS custom properties, fonts, syntax highlighting themes, and templates for deeper customization.", "url": "https://r4sky0.github.io/sphinx-lumina-theme/guides/custom-styling.html", "mainEntityOfPage": "https://r4sky0.github.io/sphinx-lumina-theme/guides/custom-styling.html", "image": "https://r4sky0.github.io/sphinx-lumina-theme/_static/og-card.png", "datePublished": "2026-11-07T00:00:00+00:00", "dateModified": "2026-11-07T00:00:00+00:00"}</script>
+            <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Custom Styling", "author": {"@type": "Person", "name": "Sphinx Lumina Theme"}, "publisher": {"@type": "Organization", "name": "Sphinx Lumina Theme", "logo": {"@type": "ImageObject", "url": "https://r4sky0.github.io/sphinx-lumina-theme/_static/logo-square.png"}}, "description": "Override CSS custom properties, fonts, syntax highlighting themes, and templates for deeper customization.", "url": "https://r4sky0.github.io/sphinx-lumina-theme/guides/custom-styling.html", "mainEntityOfPage": "https://r4sky0.github.io/sphinx-lumina-theme/guides/custom-styling.html", "image": "https://r4sky0.github.io/sphinx-lumina-theme/_static/og-card.png", "datePublished": "2026-11-28T00:00:00+00:00", "dateModified": "2026-11-28T00:00:00+00:00"}</script>
         
         
     
@@ -1117,11 +1117,26 @@ when other characters are needed, preserving the existing language coverage.</p>
 </table>
 <section id="custom-styles">
 <h3 id="lumina-search-custom-styles">Custom styles<a class="headerlink" href="#custom-styles" title="Link to this heading">¶</a></h3>
-<p>For full control, set <code class="docutils literal notranslate"><span class="pre">pygments_style</span></code> and <code class="docutils literal notranslate"><span class="pre">pygments_dark_style</span></code> directly in <code class="docutils literal notranslate"><span class="pre">conf.py</span></code>. When either is set, the <code class="docutils literal notranslate"><span class="pre">code_style</span></code> preset is ignored.</p>
+<p>For full control, set <code class="docutils literal notranslate"><span class="pre">code_style</span></code> to a <code class="docutils literal notranslate"><span class="pre">[light,</span> <span class="pre">dark]</span></code> pair. Each entry is a Pygments style name or the dotted path of your own <code class="docutils literal notranslate"><span class="pre">pygments.style.Style</span></code> subclass.</p>
 <div class="literal-block-wrapper docutils container" id="id11">
 <div class="code-block-caption"><span class="caption-text">conf.py</span><a class="headerlink" href="#id11" title="Link to this code">¶</a></div>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">pygments_style</span> <span class="o">=</span> <span class="s2">&quot;friendly&quot;</span>
-<span class="n">pygments_dark_style</span> <span class="o">=</span> <span class="s2">&quot;dracula&quot;</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">html_theme_options</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">&quot;code_style&quot;</span><span class="p">:</span> <span class="p">[</span><span class="s2">&quot;friendly&quot;</span><span class="p">,</span> <span class="s2">&quot;dracula&quot;</span><span class="p">],</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</div>
+<p>Your own classes work the same way. Put the module on <code class="docutils literal notranslate"><span class="pre">sys.path</span></code> (for example, a <code class="docutils literal notranslate"><span class="pre">_ext/</span></code> folder next to <code class="docutils literal notranslate"><span class="pre">conf.py</span></code>):</p>
+<div class="literal-block-wrapper docutils container" id="id12">
+<div class="code-block-caption"><span class="caption-text">conf.py</span><a class="headerlink" href="#id12" title="Link to this code">¶</a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
+
+<span class="n">sys</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">insert</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">abspath</span><span class="p">(</span><span class="s2">&quot;_ext&quot;</span><span class="p">))</span>
+
+<span class="n">html_theme_options</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">&quot;code_style&quot;</span><span class="p">:</span> <span class="p">[</span><span class="s2">&quot;my_styles.LightStyle&quot;</span><span class="p">,</span> <span class="s2">&quot;my_styles.DarkStyle&quot;</span><span class="p">],</span>
+<span class="p">}</span>
 </pre></div>
 </div>
 </div>
@@ -1136,8 +1151,8 @@ when other characters are needed, preserving the existing language coverage.</p>
 <p>Selectively hide UI elements globally or per-page.</p>
 <section id="globally">
 <h3 id="lumina-search-globally">Globally<a class="headerlink" href="#globally" title="Link to this heading">¶</a></h3>
-<div class="literal-block-wrapper docutils container" id="id12">
-<div class="code-block-caption"><span class="caption-text">conf.py</span><a class="headerlink" href="#id12" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id13">
+<div class="code-block-caption"><span class="caption-text">conf.py</span><a class="headerlink" href="#id13" title="Link to this code">¶</a></div>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">html_theme_options</span> <span class="o">=</span> <span class="p">{</span>
     <span class="s2">&quot;show_toc&quot;</span><span class="p">:</span> <span class="s2">&quot;false&quot;</span><span class="p">,</span>           <span class="c1"># Hide right-side TOC on all pages</span>
     <span class="s2">&quot;show_breadcrumbs&quot;</span><span class="p">:</span> <span class="s2">&quot;false&quot;</span><span class="p">,</span>   <span class="c1"># Hide breadcrumbs on all pages</span>
@@ -1160,15 +1175,15 @@ when other characters are needed, preserving the existing language coverage.</p>
 <section id="custom-templates">
 <h2 id="lumina-search-custom-templates">Custom Templates<a class="headerlink" href="#custom-templates" title="Link to this heading">¶</a></h2>
 <p>Lumina’s templates are designed for extension. To override a specific component, create a <code class="docutils literal notranslate"><span class="pre">_templates/</span></code> directory:</p>
-<div class="literal-block-wrapper docutils container" id="id13">
-<div class="code-block-caption"><span class="caption-text">conf.py</span><a class="headerlink" href="#id13" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id14">
+<div class="code-block-caption"><span class="caption-text">conf.py</span><a class="headerlink" href="#id14" title="Link to this code">¶</a></div>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">templates_path</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;_templates&quot;</span><span class="p">]</span>
 </pre></div>
 </div>
 </div>
 <p>Then create a template that extends the original:</p>
-<div class="literal-block-wrapper docutils container" id="id14">
-<div class="code-block-caption"><span class="caption-text">docs/_templates/layout.html</span><a class="headerlink" href="#id14" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id15">
+<div class="code-block-caption"><span class="caption-text">docs/_templates/layout.html</span><a class="headerlink" href="#id15" title="Link to this code">¶</a></div>
 <div class="highlight-html+jinja notranslate"><div class="highlight"><pre><span></span><span class="cp">{%</span> <span class="k">extends</span> <span class="s2">&quot;!layout.html&quot;</span> <span class="cp">%}</span>
 
 <span class="cp">{%</span> <span class="k">block</span> <span class="nv">extrahead</span> <span class="cp">%}</span>
@@ -1216,7 +1231,7 @@ when other characters are needed, preserving the existing language coverage.</p>
     
         <p class="mb-4 flex items-center gap-1.5 text-xs text-lumina-text-muted">
             <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0" aria-hidden="true"><circle cx="12" cy="12" r="10" /><path d="M12 6v6l4 2" /></svg>
-            Last updated <time>November 7, 2026</time>
+            Last updated <time>November 28, 2026</time>
         </p>
     
     

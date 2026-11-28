@@ -1242,7 +1242,7 @@ All options go in `html_theme_options` in your `conf.py`. Every option has a sen
 | Option              | Type   | Default     | Description                                                                                                                                                                                                                                                                                                                                                                                                       |
 |---------------------|--------|-------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | `accent_color`      | string | `"#10b981"` | Primary brand color used for links, active states, and accents. Any valid CSS color.                                                                                                                                                                                                                                                                                                                              |
-| `code_style`        | string | `"default"` | Syntax highlighting preset. Sets matched Pygments styles for light and dark modes. Options: `"default"`, `"nord"`, `"one-dark"`, `"gruvbox"`, `"material"`, `"lumina"`. See [Custom Styling](guides/custom-styling.html.md) for details.                                                                                                                                                            |
+| `code_style`        | string | `"default"` | Syntax highlighting preset. Sets matched Pygments styles for light and dark modes. Options: `"default"`, `"nord"`, `"one-dark"`, `"gruvbox"`, `"material"`, `"lumina"`, or a `[light, dark]` pair of Pygments styles. See [Custom Styling](guides/custom-styling.html.md) for details.                                                                                                              |
 | `dark_mode_default` | string | `"auto"`    | Initial color mode. `"auto"` follows system preference, `"light"` and `"dark"` force a mode.                                                                                                                                                                                                                                                                                                                      |
 | `wide_layout`       | string | `"false"`   | Controls wide content layout (`60rem` instead of `48rem`). `"toggle"` shows a button in the header that lets readers switch (visible on viewports ≥1280px, persisted in browser). `"always"` forces wide mode permanently with no toggle. See [Wide Layout](guides/wide-layout.html.md).                                                                                                         |
 | `logo_only`         | string | `"false"`   | When `"true"`, hides the project name in the header and shows only the logo.                                                                                                                                                                                                                                                                                                                                      |
@@ -1862,11 +1862,25 @@ html_theme_options = {
 
 ### Custom styles
 
-For full control, set `pygments_style` and `pygments_dark_style` directly in `conf.py`. When either is set, the `code_style` preset is ignored.
+For full control, set `code_style` to a `[light, dark]` pair. Each entry is a Pygments style name or the dotted path of your own `pygments.style.Style` subclass.
 
 ```python
-pygments_style = "friendly"
-pygments_dark_style = "dracula"
+html_theme_options = {
+    "code_style": ["friendly", "dracula"],
+}
+```
+
+Your own classes work the same way. Put the module on `sys.path` (for example, a `_ext/` folder next to `conf.py`):
+
+```python
+import os
+import sys
+
+sys.path.insert(0, os.path.abspath("_ext"))
+
+html_theme_options = {
+    "code_style": ["my_styles.LightStyle", "my_styles.DarkStyle"],
+}
 ```
 
 ## Hiding Page Elements
