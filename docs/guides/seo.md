@@ -12,7 +12,7 @@ Lumina automatically emits metadata that helps search engines index your docs an
 - Twitter Card tags (`twitter:card`, `twitter:title`, `twitter:description`, `twitter:image`, `twitter:site`)
 - JSON-LD structured data (`BreadcrumbList`, `TechArticle` with ISO 8601 dates and a Google-conformant `publisher.logo`, `WebSite` + `SearchAction`)
 - A generated `sitemap.xml` — with per-URL `<lastmod>` when `sphinx_last_updated_by_git` is loaded
-- A default `robots.txt` pointing at the sitemap
+- A default `robots.txt` pointing at the sitemap, when the site is served from the host root
 
 Everything is on by default. There's no enable flag.
 
@@ -112,6 +112,8 @@ Lumina only writes `robots.txt` if one isn't already at the build root. Drop you
 ```python
 html_extra_path = ["public"]  # public/robots.txt will win
 ```
+
+Crawlers only read `robots.txt` at the root of a host, so Lumina skips it when `html_baseurl` has a path, such as `https://example.github.io/project/` or a Read the Docs `/en/latest/` URL. Serve your own `robots.txt` from the host root in that case; the sitemap is still generated.
 
 ## How descriptions are picked
 
