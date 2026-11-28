@@ -411,3 +411,34 @@ def test_other_language_domains_share_api_layout(page, live_server):
     expect(fields).to_be_visible()
     assert fields.evaluate("el => getComputedStyle(el).display") == "grid"
     assert fields.evaluate("el => getComputedStyle(el).borderTopStyle") == "none"
+
+
+def test_signature_only_entries_align_with_collapsible_siblings(page, live_server):
+    def add_signature_only_entry(route):
+        response = route.fetch()
+        entry = (
+            '<dl class="py function"><dt class="sig sig-object py" id="lone">'
+            '<span class="sig-name descname"><span class="pre">lone</span></span>'
+            '<span class="sig-paren">(</span><span class="sig-paren">)</span></dt><dd></dd></dl>'
+        )
+        route.fulfill(
+            response=response,
+            body=response.text().replace(
+                '<dl class="py function">', entry + '<dl class="py function">', 1
+            ),
+        )
+
+    page.route("**/reference/api-documentation.html", add_signature_only_entry)
+    page.goto(f"{live_server}/reference/api-documentation.html")
+    lone = page.locator('[id="lone"]')
+    sibling = page.locator('[id="lone"]').locator(
+        "xpath=../following-sibling::dl[1]/dt[1]"
+    )
+    expect(sibling.locator(".lumina-api-toggle")).to_have_count(1)
+    expect(lone.locator(".lumina-api-toggle")).to_have_count(0)
+    expect(lone).to_have_class("sig sig-object py lumina-api-static")
+    style = "(el, prop) => getComputedStyle(el)[prop]"
+    for prop in ["paddingInlineStart", "paddingInlineEnd", "minHeight"]:
+        assert lone.evaluate(style, prop) == sibling.evaluate(style, prop)
+    assert lone.evaluate(style, "borderBottomWidth") == "1px"
+    assert lone.evaluate(style, "cursor") != "pointer"
