@@ -1847,3 +1847,26 @@ def test_version_switcher_lists_readthedocs_pr_build(page: Page, live_server: st
         }"""
     )
     assert result == {"label": "#216", "names": ["#216", "latest"]}
+
+
+def test_sphinx_design_steps_and_accordion(page: Page, live_server: str):
+    """sphinx-design 0.8 steps and accordions take Lumina's styling."""
+    page.goto(f"{live_server}/reference/typography.html")
+    step = page.locator("ol.sd-steps > li.sd-step").first
+    assert step.evaluate("el => getComputedStyle(el).listStyleType") == "none"
+    # The title starts after the number circle instead of under it.
+    gap = step.evaluate(
+        """el => el.querySelector('.sd-step-title').getBoundingClientRect().left
+        - el.getBoundingClientRect().left
+        - parseFloat(getComputedStyle(el, '::before').width)"""
+    )
+    assert gap > 0
+
+    page.goto(f"{live_server}/reference/admonitions.html")
+    items = page.locator(".sd-accordion").first.locator(":scope > details")
+    style = "(el, prop) => getComputedStyle(el)[prop]"
+    # One framed group: no per-item frame, a hairline between items.
+    assert items.nth(0).evaluate(style, "borderTopWidth") == "0px"
+    assert items.nth(1).evaluate(style, "borderTopWidth") == "1px"
+    assert items.nth(1).evaluate(style, "borderTopLeftRadius") == "0px"
+    assert items.nth(1).locator("summary").evaluate(style, "borderLeftWidth") == "0px"

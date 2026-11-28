@@ -84,6 +84,37 @@ Set `html_theme = "lumina"` in `conf.py`.
 
 Run `sphinx-build docs docs/_build/html` and open `index.html`.
 
+## Step Lists
+
+For a short procedure that doesn't need its own headings, use the sphinx-design `steps` directive (sphinx-design 0.8 or later). It numbers a list of `step` blocks on the same rail, without adding entries to the table of contents.
+
+::::{steps}
+:::{step} Install the theme
+Run `pip install sphinx-lumina-theme`.
+:::
+:::{step} Enable it
+Set `html_theme = "lumina"` in `conf.py`.
+:::
+:::{step} Build the docs
+Run `sphinx-build docs docs/_build/html`.
+:::
+::::
+
+The MyST syntax:
+
+```markdown
+::::{steps}
+:::{step} Install the theme
+Run `pip install sphinx-lumina-theme`.
+:::
+:::{step} Enable it
+Set `html_theme = "lumina"` in `conf.py`.
+:::
+::::
+```
+
+Use heading steps when each step is long or readers link to individual steps, and a step list for a compact procedure inside a larger section.
+
 ## Inline Formatting
 
 Use inline formatting to emphasize or annotate text.

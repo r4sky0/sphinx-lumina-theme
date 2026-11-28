@@ -256,7 +256,8 @@ html .sd-tab-set > label:hover {
   color: var(--lumina-text);
 }
 
-.sd-tab-set > label:focus-visible {
+.sd-tab-set > label:focus-visible,
+.sd-tab-set.sd-tab-set > input:focus-visible + label {
   outline: 2px solid var(--lumina-accent);
   outline-offset: -2px;
   border-radius: 0.25rem 0.25rem 0 0;
@@ -290,6 +291,31 @@ html .sd-tab-set > label:hover {
   border-radius: 0;
 }
 
+/* Vertical tab sets (sphinx-design 0.8): the rail and the panel are divided
+   by a hairline, and a code-only panel fills its full height. */
+@media (min-width: 768px) {
+  .sd-tab-set.sd-tab-set-vertical > .sd-tab-content {
+    border-top: none;
+    border-inline-start: 1px solid var(--lumina-border);
+    margin-inline-start: 0;
+    padding: 1rem 1.25rem;
+  }
+
+  .sd-tab-set.sd-tab-set-vertical > .sd-tab-content:has(> :only-child:is([class*="highlight-"], pre.highlight, .literal-block-wrapper)) {
+    padding: 0;
+    background: var(--lumina-code-bg);
+  }
+
+  .sd-tab-set.sd-tab-set-vertical.sd-tab-set > label {
+    border-bottom: none;
+    border-inline-end: 2px solid transparent;
+  }
+
+  .sd-tab-set.sd-tab-set-vertical.sd-tab-set > input:checked + label {
+    border-inline-end-color: var(--lumina-accent);
+  }
+}
+
 /* ── sphinx-design badges ── */
 .sd-badge {
   border-radius: 0.375rem !important;
@@ -297,6 +323,11 @@ html .sd-tab-set > label:hover {
   font-size: 0.75em !important;
   padding: 0.3em 0.6em !important;
   transition: background-color 0.15s, color 0.15s, border-color 0.15s !important;
+}
+
+/* A badge with a tooltip (`text; tooltip`) signals that hovering reveals more. */
+.sd-badge[title] {
+  cursor: help;
 }
 
 /* Outline badges — tinted background for better readability */
@@ -369,6 +400,11 @@ html .sd-card-hover:active {
   outline-offset: 2px;
 }
 
+/* sphinx-design 0.8 also rings the stretched link; the card ring above is enough. */
+html .sd-card .sd-stretched-link:focus-visible::after {
+  outline: none;
+}
+
 .sd-card-header {
   border-bottom: 1px solid var(--lumina-border) !important;
   background: var(--lumina-bg-secondary) !important;
@@ -385,6 +421,13 @@ html .sd-card-hover:active {
 
 .sd-card-text {
   color: var(--lumina-text-muted) !important;
+  font-size: 0.9375rem;
+}
+
+/* sphinx-design 0.8 marks only a card's direct paragraphs with sd-card-text;
+   text nested in lists or admonitions inherits the same tone from the body. */
+.lumina-article .sd-card-body {
+  color: var(--lumina-text-muted);
   font-size: 0.9375rem;
 }
 
@@ -453,4 +496,69 @@ details.sd-dropdown > summary .sd-summary-icon {
 
 details.sd-dropdown[open] > summary .sd-summary-icon {
   transform: rotate(90deg);
+}
+
+/* ── sphinx-design accordion: one bordered group with hairline dividers ── */
+.lumina-article .sd-accordion {
+  margin-bottom: 1.25rem;
+  border: 1px solid var(--lumina-border);
+  border-radius: 0.5rem;
+  overflow: hidden;
+}
+
+/* !important to beat the card frame (`html .sd-card`) and sphinx-design's
+   own frame on a closed dropdown's header, both meant for lone dropdowns. */
+.sd-accordion > details.sd-dropdown {
+  margin: 0 !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+
+.sd-accordion > details.sd-dropdown > summary {
+  border-radius: 0 !important;
+}
+
+.sd-accordion > details.sd-dropdown:not([open]) > summary {
+  border: none !important;
+}
+
+.sd-accordion > details.sd-dropdown + details.sd-dropdown {
+  border-top: 1px solid var(--lumina-border) !important;
+}
+
+/* Flush: rows ruled top and bottom, sitting directly in the page. */
+.lumina-article .sd-accordion.sd-accordion-flush {
+  border-inline: none;
+  border-radius: 0;
+}
+
+.sd-accordion-flush > details.sd-dropdown > summary,
+.sd-accordion-flush > details.sd-dropdown > .sd-summary-content {
+  background: transparent !important;
+  padding-inline: 0 !important;
+}
+
+.sd-accordion-flush > details.sd-dropdown > summary:hover {
+  color: var(--lumina-link);
+}
+
+/* ── sphinx-design aside: a quiet margin note ── */
+.lumina-article .sd-aside {
+  padding: 1rem 1.125rem;
+  border: 1px solid var(--lumina-border);
+  border-radius: 0.5rem;
+  background: var(--lumina-bg-secondary);
+  color: var(--lumina-text);
+  font-size: 0.9375rem;
+  line-height: 1.6;
+}
+
+.lumina-article .sd-aside > p.sd-aside-title {
+  margin: 0 0 0.375rem;
+  font-weight: 600;
+}
+
+.lumina-article .sd-aside-body > :last-child {
+  margin-bottom: 0;
 }
