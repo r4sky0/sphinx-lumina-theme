@@ -228,3 +228,18 @@ def test_readthedocs_canonical_url_default(tmp_path, monkeypatch):
     html = _build_with_options(tmp_path)
     canonical = html.find("link", rel="canonical")
     assert canonical["href"] == "https://example.org/en/latest/index.html"
+
+
+def test_version_label_keeps_logo_link_named(tmp_path):
+    """The title leaves the logo link, so the link carries the name instead."""
+    html = _build_with_options(tmp_path, {"show_version": "true"}, version="1.17")
+    logo_link = html.select_one("header .lumina-header-inner > div > a")
+    assert logo_link["aria-label"] == "Test"
+
+
+def test_version_label_accepts_html_filename(tmp_path):
+    """A version_url given as a file name doesn't get a second .html."""
+    html = _build_with_options(
+        tmp_path, {"show_version": "true", "version_url": "intro.html"}, version="1.17"
+    )
+    assert html.select_one(".lumina-version-label a[title]")["href"] == "intro.html"
