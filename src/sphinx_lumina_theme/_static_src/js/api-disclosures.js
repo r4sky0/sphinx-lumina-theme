@@ -9,13 +9,17 @@ export default function apiDisclosures() {
   const definitions = [...document.querySelectorAll("dl.http, dl.py, dl.js, dl.c, dl.cpp, dl.rst")];
   const expanded = document.documentElement.dataset.apiExpanded === "true";
   const controls = [];
+  const staticSignatures = [];
 
   for (const definition of definitions) {
     const signatures = [...definition.querySelectorAll(":scope > dt.sig")];
     const body = definition.querySelector(":scope > dd");
     if (!signatures.length || !body || definition.querySelector(":scope > dt > .lumina-api-toggle")) continue;
     // Signature-only entries have nothing to disclose.
-    if (!body.childElementCount && !body.textContent.trim()) continue;
+    if (!body.childElementCount && !body.textContent.trim()) {
+      staticSignatures.push(...signatures);
+      continue;
+    }
     body.id ||= `${signatures[0].id || 'api-' + controls.length}-details`;
     const buttons = signatures.map((sig) => {
       const button = document.createElement("button");
@@ -38,6 +42,8 @@ export default function apiDisclosures() {
     controls.push({ definition, setOpen });
   }
   if (!controls.length) return;
+  // Signature-only entries line up with their collapsible siblings.
+  staticSignatures.forEach((sig) => sig.classList.add("lumina-api-static"));
 
   const toolbar = document.createElement("div");
   toolbar.className = "lumina-api-toolbar";
