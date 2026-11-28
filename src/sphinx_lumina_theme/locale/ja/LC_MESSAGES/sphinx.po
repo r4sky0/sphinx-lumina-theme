@@ -321,6 +321,9 @@ msgstr "検索中…"
 msgid "Section navigation"
 msgstr "セクションナビゲーション"
 
+msgid "See other versions"
+msgstr "他のバージョンを見る"
+
 msgid "Select documentation version"
 msgstr "ドキュメントのバージョンを選択"
 

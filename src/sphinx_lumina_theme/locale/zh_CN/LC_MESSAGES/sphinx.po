@@ -319,6 +319,9 @@ msgstr "正在搜索…"
 msgid "Section navigation"
 msgstr "分区导航"
 
+msgid "See other versions"
+msgstr "查看其他版本"
+
 msgid "Select documentation version"
 msgstr "选择文档版本"
 

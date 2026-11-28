@@ -4,7 +4,7 @@ from bs4 import BeautifulSoup
 from conftest import copy_sample_docs, sphinx_app
 
 
-def _build_with_options(tmp_path, options=None):
+def _build_with_options(tmp_path, options=None, version=""):
     """Build sample docs with custom options and return parsed index HTML."""
     conf_dir = tmp_path / "conf"
     conf_dir.mkdir()
@@ -13,6 +13,7 @@ def _build_with_options(tmp_path, options=None):
     opts = options or {}
     (conf_dir / "conf.py").write_text(
         'project = "Test"\n'
+        f"version = {version!r}\n"
         'extensions = ["myst_parser"]\n'
         'html_theme = "lumina"\n'
         f"html_theme_options = {opts!r}\n"
@@ -157,9 +158,88 @@ def test_no_addons_meta_off_readthedocs(index_html):
     assert not index_html.find("meta", attrs={"name": "readthedocs-addons-api-version"})
 
 
+def test_version_label_is_opt_in(tmp_path):
+    """Setting a version alone doesn't add a label to the header."""
+    html = _build_with_options(tmp_path, version="1.17")
+    assert html.select_one(".lumina-version-label") is None
+
+
+def test_version_label_plain_text(tmp_path):
+    """Without version_url the version is plain text under a title link."""
+    html = _build_with_options(tmp_path, {"show_version": "true"}, version="1.17")
+    title, label = html.select_one("header .lumina-version-label").find_all(
+        recursive=False
+    )
+    assert title.name == "a" and title.get_text(strip=True) == "Test"
+    assert label.name == "span" and label.get_text(strip=True) == "v1.17"
+    # The title moves out of the logo link instead of showing twice.
+    assert not html.select("header span.font-semibold")
+
+
+def test_version_label_needs_a_version(tmp_path):
+    """With no Sphinx version there is nothing to show."""
+    html = _build_with_options(tmp_path, {"show_version": "true"})
+    assert html.select_one(".lumina-version-label") is None
+
+
+def test_version_label_keeps_v_prefix_once(tmp_path):
+    """A version that already starts with "v" isn't prefixed again."""
+    html = _build_with_options(tmp_path, {"show_version": "true"}, version="v2.0")
+    assert (
+        html.select_one(".lumina-version-label > span").get_text(strip=True) == "v2.0"
+    )
+
+
+def test_version_label_links_docname(tmp_path):
+    """A document name resolves to that page."""
+    html = _build_with_options(
+        tmp_path, {"show_version": "true", "version_url": "intro"}, version="1.17"
+    )
+    assert html.select_one(".lumina-version-label a[title]")["href"] == "intro.html"
+
+
+def test_version_label_links_absolute_url(tmp_path):
+    """An absolute URL is used as given."""
+    url = "https://example.com/versions/"
+    html = _build_with_options(
+        tmp_path, {"show_version": "true", "version_url": url}, version="1.17"
+    )
+    assert html.select_one(".lumina-version-label a[title]")["href"] == url
+
+
+def test_version_label_yields_to_switcher(tmp_path):
+    """The dropdown already shows the version, so the label stays hidden."""
+    html = _build_with_options(
+        tmp_path,
+        {
+            "show_version": "true",
+            "version_switcher_json": "https://example.com/versions.json",
+            "version_switcher_match": "1.17",
+        },
+        version="1.17",
+    )
+    assert html.select_one(".lumina-version-label") is None
+    assert html.find(id="lumina-version-switcher") is not None
+
+
 def test_readthedocs_canonical_url_default(tmp_path, monkeypatch):
     """READTHEDOCS_CANONICAL_URL fills in html_baseurl when it is unset."""
     monkeypatch.setenv("READTHEDOCS_CANONICAL_URL", "https://example.org/en/latest/")
     html = _build_with_options(tmp_path)
     canonical = html.find("link", rel="canonical")
     assert canonical["href"] == "https://example.org/en/latest/index.html"
+
+
+def test_version_label_keeps_logo_link_named(tmp_path):
+    """The title leaves the logo link, so the link carries the name instead."""
+    html = _build_with_options(tmp_path, {"show_version": "true"}, version="1.17")
+    logo_link = html.select_one("header .lumina-header-inner > div > a")
+    assert logo_link["aria-label"] == "Test"
+
+
+def test_version_label_accepts_html_filename(tmp_path):
+    """A version_url given as a file name doesn't get a second .html."""
+    html = _build_with_options(
+        tmp_path, {"show_version": "true", "version_url": "intro.html"}, version="1.17"
+    )
+    assert html.select_one(".lumina-version-label a[title]")["href"] == "intro.html"

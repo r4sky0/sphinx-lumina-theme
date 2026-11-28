@@ -1,36 +1,40 @@
+{#- The version switcher already shows the version, so the label yields to it. -#}
+{%- set show_version_label = theme_show_version == "true" and version and not (lumina_version_json or lumina_version_rtd) -%}
+{%- set project_title = shorttitle if shorttitle != docstitle else project -%}
 <header class="fixed top-0 left-0 right-0 z-50 border-b border-lumina-border bg-lumina-bg/80 backdrop-blur-sm">
 
     {% include "components/announcement.html" %}
 
-    <div class="lumina-header-inner mx-auto flex h-14 max-w-[90rem] items-center justify-between px-4 lg:px-6">
-        {# Logo + project name #}
-        <div class="flex items-center gap-3">
+    <div class="lumina-header-inner mx-auto flex h-14 max-w-[90rem] items-center justify-between gap-4 px-4 lg:px-6">
+        {# Logo + project name; a long title truncates instead of pushing into the search box. #}
+        <div class="flex min-w-0 items-center gap-3">
             <a href="{{ pathto(root_doc) }}"
-               class="flex items-center gap-2 text-lumina-text no-underline hover:opacity-80 transition-opacity">
+               {% if show_version_label %}aria-label="{{ project_title }}"{% endif %}
+               class="flex {{ 'shrink-0' if show_version_label else 'min-w-0' }} items-center gap-2 text-lumina-text no-underline hover:opacity-80 transition-opacity">
                 {% if lumina_light_logo is defined and lumina_dark_logo is defined and lumina_light_logo and lumina_dark_logo %}
                     <img src="{{ lumina_light_logo }}"
                          alt="{{ _('%(project)s logo') | format(project=project) }}"
-                         class="lumina-logo-light h-7 w-auto">
+                         class="lumina-logo-light h-7 w-auto shrink-0">
                     <img src="{{ lumina_dark_logo }}"
                          alt="{{ _('%(project)s logo') | format(project=project) }}"
-                         class="lumina-logo-dark h-7 w-auto">
+                         class="lumina-logo-dark h-7 w-auto shrink-0">
                 {% elif lumina_light_logo is defined and lumina_light_logo %}
                     <img src="{{ lumina_light_logo }}"
                          alt="{{ _('%(project)s logo') | format(project=project) }}"
-                         class="h-7 w-auto">
+                         class="h-7 w-auto shrink-0">
                 {% elif lumina_dark_logo is defined and lumina_dark_logo %}
                     <img src="{{ lumina_dark_logo }}"
                          alt="{{ _('%(project)s logo') | format(project=project) }}"
-                         class="h-7 w-auto">
+                         class="h-7 w-auto shrink-0">
                 {% elif logo_url is defined and logo_url %}
                     <img src="{{ logo_url }}"
                          alt="{{ _('%(project)s logo') | format(project=project) }}"
-                         class="h-7 w-auto">
+                         class="h-7 w-auto shrink-0">
                 {% elif theme_logo_icon and theme_logo_icon != "" %}
-                    {{ lumina_icon(theme_logo_icon, size=theme_logo_icon_size|default(24) |int, css_class="lumina-logo-icon") }}
+                    {{ lumina_icon(theme_logo_icon, size=theme_logo_icon_size|default(24) |int, css_class="lumina-logo-icon shrink-0") }}
                 {% else %}
                     {# Default Lumina logomark — geometric light prism #}
-                    <svg class="lumina-logo h-7 w-7"
+                    <svg class="lumina-logo h-7 w-7 shrink-0"
                          viewBox="0 0 32 32"
                          fill="none"
                          xmlns="http://www.w3.org/2000/svg"
@@ -41,17 +45,35 @@
                         <line x1="16" y1="3" x2="16" y2="10" stroke="var(--lumina-accent)" stroke-width="2" />
                     </svg>
                 {% endif %}
-                {% if not theme_logo_only or theme_logo_only == "false" %}
-                    <span class="font-semibold text-base">{{ shorttitle if shorttitle != docstitle else project }}</span>
+                {% if (not theme_logo_only or theme_logo_only == "false") and not show_version_label %}
+                    <span class="truncate font-semibold text-base">{{ project_title }}</span>
                 {% endif %}
             </a>
+            {% if show_version_label %}
+                {# Title and version stack as sibling links: home vs. the versions page. #}
+                <span class="lumina-version-label flex min-w-0 flex-col leading-tight">
+                    {% if not theme_logo_only or theme_logo_only == "false" %}
+                        <a href="{{ pathto(root_doc) }}"
+                           class="truncate font-semibold text-base text-lumina-text no-underline hover:opacity-80 transition-opacity">{{ project_title }}</a>
+                    {% endif %}
+                    {% set version_text = version if version.startswith("v") else "v" ~ version %}
+                    {% if theme_version_url %}
+                        {% set version_doc = theme_version_url[:-5] if theme_version_url.endswith(".html") else theme_version_url %}
+                        <a href="{{ theme_version_url if '://' in theme_version_url or theme_version_url.startswith('/') else pathto(version_doc) }}"
+                           class="text-xs tabular-nums text-lumina-text-muted hover:text-lumina-accent no-underline transition-colors"
+                           title="{{ _('See other versions') }}">{{ version_text }}</a>
+                    {% else %}
+                        <span class="text-xs tabular-nums text-lumina-text-muted">{{ version_text }}</span>
+                    {% endif %}
+                </span>
+            {% endif %}
 
             {% include "components/version-switcher.html" %}
 
         </div>
         {# Center nav links #}
         {% if theme_nav_links and theme_nav_links != "" %}
-            <nav class="hidden md:flex items-center gap-6"
+            <nav class="hidden md:flex shrink-0 items-center gap-6"
                  aria-label="{{ _('Top navigation') }}">
                 {% for link in theme_nav_links %}
                     {% if link.children is defined %}
@@ -108,7 +130,7 @@
             </nav>
         {% endif %}
         {# Right side: search + theme toggle + social #}
-        <div class="flex items-center gap-2">
+        <div class="flex shrink-0 items-center gap-2">
             {# Search trigger #}
             <button data-search-trigger
                     class="flex items-center gap-2 rounded-lg border border-lumina-border bg-lumina-bg-secondary px-3 py-2 text-[0.8125rem] text-lumina-text-muted hover:border-lumina-accent transition-colors cursor-pointer lg:min-w-56"
