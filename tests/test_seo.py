@@ -589,6 +589,13 @@ def test_robots_txt_skips_sitemap_line_without_baseurl(tmp_path):
     assert "Sitemap:" not in text
 
 
+def test_robots_txt_skipped_for_subpath_baseurl(tmp_path):
+    """Crawlers ignore robots.txt below the host root, so none is written there."""
+    out = _build(tmp_path, baseurl="https://example.com/project/en/latest/")
+    assert not (out / "robots.txt").exists()
+    assert (out / "sitemap.xml").exists()
+
+
 def test_robots_txt_user_override_wins(tmp_path):
     """A user-supplied robots.txt in html_extra_path is preserved as-is."""
     extra = tmp_path / "extra"
