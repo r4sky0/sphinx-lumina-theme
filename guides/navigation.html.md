@@ -43,7 +43,7 @@ Display icon links in the header. Each link takes a `url` and one of:
 - `icon`: `"github"` for the GitHub mark, or any [Lucide icon](../reference/icons.html.md) name such as `"rss"` or `"message-circle"`. Unknown names show a generic link icon.
 - `image`: an image for marks Lucide doesn’t include, such as a Slack or Discord logo. Use a path from `html_static_path` or an absolute URL.
 
-`label` sets the tooltip and accessible name; it defaults to the capitalized `icon` name, so set it whenever you use `image`.
+`label` sets the tooltip and accessible name. It defaults to the capitalized `icon` name, or to the URL for an `image` link, so set it whenever you use `image`.
 
 ```python
 html_static_path = ["_static"]
