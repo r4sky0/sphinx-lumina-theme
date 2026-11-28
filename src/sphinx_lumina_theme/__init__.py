@@ -130,6 +130,18 @@ def _normalize_bool_options(app):
             opts[key] = str(value).lower()
 
 
+def _check_social_links(app):
+    """Drop a string ``social_links``: templates would loop over its characters."""
+    opts = app.builder.theme_options
+    links = opts.get("social_links")
+    if isinstance(links, str) and links:
+        logger.warning(
+            "social_links must be a list of dicts such as "
+            '[{"icon": "github", "url": "..."}], not a string; ignoring it.'
+        )
+        opts["social_links"] = ""
+
+
 def _apply_code_style(app):
     """Map the ``code_style`` theme option to Pygments style pair.
 
@@ -977,6 +989,7 @@ def setup(app):
     _apply_sitemap_defaults(app, app.config)
     app.connect("build-finished", _suppress_sitemap_when_seo_disabled)
     app.connect("builder-inited", _normalize_bool_options)
+    app.connect("builder-inited", _check_social_links)
     app.connect("builder-inited", _apply_code_style)
     app.connect("builder-inited", _resolve_search_backend)
     app.connect("builder-inited", _apply_readthedocs_baseurl)
