@@ -1,5 +1,19 @@
 # Releases
 
+## v2.23.0 (2026-11-28)
+
+### Bug Fixes
+
+- **header**: Name image social links that have no label
+  ([#254](https://github.com/r4sky0/sphinx-lumina-theme/pull/254),
+  [`0ee14d6`](https://github.com/r4sky0/sphinx-lumina-theme/commit/0ee14d6fe1ff9c4a5dc99f3dfead584c8a04e2ec))
+
+### Features
+
+- **header**: Optional version label under the project title
+  ([#252](https://github.com/r4sky0/sphinx-lumina-theme/pull/252),
+  [`9873c0e`](https://github.com/r4sky0/sphinx-lumina-theme/commit/9873c0efabb79c2cecf3dfa86adb49551cfe54c1))
+
 ## v2.22.1 (2026-11-28)
 
 ### Bug Fixes
