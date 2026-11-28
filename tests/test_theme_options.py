@@ -123,6 +123,7 @@ def test_social_links_custom_icons(tmp_path):
         "    {'image': 'https://cdn.example.com/m.png', 'label': 'Mastodon',"
         " 'url': 'https://m.example'},\n"
         "    {'icon': 'no-such-icon', 'url': 'https://example.org'},\n"
+        "    {'image': '_static/chat.svg', 'url': 'https://chat.example'},\n"
         "]}\n"
     )
     (src / "index.rst").write_text("Home\n====\n\n.. toctree::\n\n   sub/page\n")
@@ -140,6 +141,9 @@ def test_social_links_custom_icons(tmp_path):
     assert slack["title"] == "Slack"
     assert slack["aria-label"].startswith("Slack ")
     assert slack.find("img")["src"] == "_static/chat.svg"
+    unlabeled = home["https://chat.example"]
+    assert unlabeled["title"] == "https://chat.example"
+    assert unlabeled["aria-label"].startswith("https://chat.example ")
     mastodon = home["https://m.example"]
     assert mastodon.find("img")["src"] == "https://cdn.example.com/m.png"
     # Unknown icon names fall back to a generic link icon instead of an empty link.
