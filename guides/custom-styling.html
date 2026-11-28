@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <meta property="article:modified_time" content="2026-11-28T13:54:13+00:00" />
+    <meta property="article:modified_time" content="2026-11-28T13:54:43+00:00" />
 <link rel="alternate" type="text/markdown" href="custom-styling.html.md">
 <link rel="describedby" href="llms.txt">
     <title>Custom Styling &#8212; Sphinx Lumina Theme  documentation</title>
@@ -164,7 +164,7 @@
     
 
 
-  </head><body>
+  </head><body data-lumina-section="guides">
 
 
 
@@ -804,6 +804,7 @@ document.documentElement.style.setProperty(
 <li><a class="reference internal" href="#custom-styles">Custom styles</a></li>
 </ul>
 </li>
+<li><a class="reference internal" href="#styling-by-section">Styling by Section</a></li>
 <li><a class="reference internal" href="#hiding-page-elements">Hiding Page Elements</a><ul>
 <li><a class="reference internal" href="#globally">Globally</a></li>
 <li><a class="reference internal" href="#per-page">Per-page</a></li>
@@ -1146,13 +1147,32 @@ when other characters are needed, preserving the existing language coverage.</p>
 </div>
 </section>
 </section>
+<section id="styling-by-section">
+<h2 id="lumina-search-styling-by-section">Styling by Section<a class="headerlink" href="#styling-by-section" title="Link to this heading">¶</a></h2>
+<p>Pages inside a directory carry that directory’s name on <code class="docutils literal notranslate"><span class="pre">&lt;body&gt;</span></code> as <code class="docutils literal notranslate"><span class="pre">data-lumina-section</span></code>. A page at <code class="docutils literal notranslate"><span class="pre">guides/install.md</span></code> renders <code class="docutils literal notranslate"><span class="pre">&lt;body</span> <span class="pre">data-lumina-section=&quot;guides&quot;&gt;</span></code>; root-level pages such as <code class="docutils literal notranslate"><span class="pre">index</span></code> have no attribute. Use it to style one part of the docs differently:</p>
+<div class="literal-block-wrapper docutils container" id="id13">
+<div class="code-block-caption"><span class="caption-text">_static/custom.css</span><a class="headerlink" href="#id13" title="Link to this code">¶</a></div>
+<div class="highlight-css notranslate"><div class="highlight"><pre><span></span><span class="nt">body</span><span class="o">[</span><span class="nt">data-lumina-section</span><span class="o">=</span><span class="s2">&quot;tutorials&quot;</span><span class="o">]</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nv">--lumina-accent</span><span class="p">:</span><span class="w"> </span><span class="mh">#0f766e</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="nt">body</span><span class="o">[</span><span class="nt">data-lumina-section</span><span class="o">=</span><span class="s2">&quot;tutorials&quot;</span><span class="o">]</span><span class="w"> </span><span class="p">.</span><span class="nc">lumina-article</span><span class="w"> </span><span class="nt">h1</span><span class="p">::</span><span class="nd">before</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">content</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Tutorial&quot;</span><span class="p">;</span>
+<span class="w">    </span><span class="k">display</span><span class="p">:</span><span class="w"> </span><span class="kc">block</span><span class="p">;</span>
+<span class="w">    </span><span class="k">font-size</span><span class="p">:</span><span class="w"> </span><span class="mf">0.75</span><span class="kt">rem</span><span class="p">;</span>
+<span class="w">    </span><span class="k">text-transform</span><span class="p">:</span><span class="w"> </span><span class="kc">uppercase</span><span class="p">;</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</div>
+</section>
 <section id="hiding-page-elements">
 <h2 id="lumina-search-hiding-page-elements">Hiding Page Elements<a class="headerlink" href="#hiding-page-elements" title="Link to this heading">¶</a></h2>
 <p>Selectively hide UI elements globally or per-page.</p>
 <section id="globally">
 <h3 id="lumina-search-globally">Globally<a class="headerlink" href="#globally" title="Link to this heading">¶</a></h3>
-<div class="literal-block-wrapper docutils container" id="id13">
-<div class="code-block-caption"><span class="caption-text">conf.py</span><a class="headerlink" href="#id13" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id14">
+<div class="code-block-caption"><span class="caption-text">conf.py</span><a class="headerlink" href="#id14" title="Link to this code">¶</a></div>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">html_theme_options</span> <span class="o">=</span> <span class="p">{</span>
     <span class="s2">&quot;show_toc&quot;</span><span class="p">:</span> <span class="s2">&quot;false&quot;</span><span class="p">,</span>           <span class="c1"># Hide right-side TOC on all pages</span>
     <span class="s2">&quot;show_breadcrumbs&quot;</span><span class="p">:</span> <span class="s2">&quot;false&quot;</span><span class="p">,</span>   <span class="c1"># Hide breadcrumbs on all pages</span>
@@ -1175,15 +1195,15 @@ when other characters are needed, preserving the existing language coverage.</p>
 <section id="custom-templates">
 <h2 id="lumina-search-custom-templates">Custom Templates<a class="headerlink" href="#custom-templates" title="Link to this heading">¶</a></h2>
 <p>Lumina’s templates are designed for extension. To override a specific component, create a <code class="docutils literal notranslate"><span class="pre">_templates/</span></code> directory:</p>
-<div class="literal-block-wrapper docutils container" id="id14">
-<div class="code-block-caption"><span class="caption-text">conf.py</span><a class="headerlink" href="#id14" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id15">
+<div class="code-block-caption"><span class="caption-text">conf.py</span><a class="headerlink" href="#id15" title="Link to this code">¶</a></div>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">templates_path</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;_templates&quot;</span><span class="p">]</span>
 </pre></div>
 </div>
 </div>
 <p>Then create a template that extends the original:</p>
-<div class="literal-block-wrapper docutils container" id="id15">
-<div class="code-block-caption"><span class="caption-text">docs/_templates/layout.html</span><a class="headerlink" href="#id15" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id16">
+<div class="code-block-caption"><span class="caption-text">docs/_templates/layout.html</span><a class="headerlink" href="#id16" title="Link to this code">¶</a></div>
 <div class="highlight-html+jinja notranslate"><div class="highlight"><pre><span></span><span class="cp">{%</span> <span class="k">extends</span> <span class="s2">&quot;!layout.html&quot;</span> <span class="cp">%}</span>
 
 <span class="cp">{%</span> <span class="k">block</span> <span class="nv">extrahead</span> <span class="cp">%}</span>
@@ -1273,6 +1293,7 @@ when other characters are needed, preserving the existing language coverage.</p>
 <li><a class="reference internal" href="#custom-styles">Custom styles</a></li>
 </ul>
 </li>
+<li><a class="reference internal" href="#styling-by-section">Styling by Section</a></li>
 <li><a class="reference internal" href="#hiding-page-elements">Hiding Page Elements</a><ul>
 <li><a class="reference internal" href="#globally">Globally</a></li>
 <li><a class="reference internal" href="#per-page">Per-page</a></li>

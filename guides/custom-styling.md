@@ -261,6 +261,23 @@ html_theme_options = {
 }
 ```
 
+## Styling by Section
+
+Pages inside a directory carry that directory’s name on `<body>` as `data-lumina-section`. A page at `guides/install.md` renders `<body data-lumina-section="guides">`; root-level pages such as `index` have no attribute. Use it to style one part of the docs differently:
+
+```css
+body[data-lumina-section="tutorials"] {
+    --lumina-accent: #0f766e;
+}
+
+body[data-lumina-section="tutorials"] .lumina-article h1::before {
+    content: "Tutorial";
+    display: block;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+}
+```
+
 ## Hiding Page Elements
 
 Selectively hide UI elements globally or per-page.

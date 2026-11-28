@@ -136,6 +136,7 @@ JavaScript can’t call gettext, so for non-English builds `layout.html` include
 - Dark mode toggled via `[data-theme="dark"]` attribute on `<html>`
 - User preference persisted in `localStorage` key `lumina-theme`
 - FOUC prevention: inline script in `layout.html` applies theme before paint
+- `layout.html` sets `data-lumina-section` on `<body>` to the page’s top-level directory, for per-section styling
 
 ## Template Inheritance
 
@@ -1880,6 +1881,23 @@ sys.path.insert(0, os.path.abspath("_ext"))
 
 html_theme_options = {
     "code_style": ["my_styles.LightStyle", "my_styles.DarkStyle"],
+}
+```
+
+## Styling by Section
+
+Pages inside a directory carry that directory’s name on `<body>` as `data-lumina-section`. A page at `guides/install.md` renders `<body data-lumina-section="guides">`; root-level pages such as `index` have no attribute. Use it to style one part of the docs differently:
+
+```css
+body[data-lumina-section="tutorials"] {
+    --lumina-accent: #0f766e;
+}
+
+body[data-lumina-section="tutorials"] .lumina-article h1::before {
+    content: "Tutorial";
+    display: block;
+    font-size: 0.75rem;
+    text-transform: uppercase;
 }
 ```
 
