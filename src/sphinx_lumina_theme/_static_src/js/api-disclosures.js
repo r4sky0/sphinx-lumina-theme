@@ -39,18 +39,20 @@ export default function apiDisclosures() {
   }
   if (!controls.length) return;
 
-  const toolbar = document.createElement("div");
-  toolbar.className = "lumina-api-toolbar";
-  toolbar.setAttribute("role", "group");
-  toolbar.setAttribute("aria-label", t("API display"));
-  for (const [label, open] of [[t("Expand all"), true], [t("Collapse all"), false]]) {
-    const button = document.createElement("button");
-    button.type = "button";
-    button.textContent = label;
-    button.addEventListener("click", () => controls.forEach((control) => control.setOpen(open)));
-    toolbar.appendChild(button);
+  if (document.documentElement.dataset.apiToolbar !== "false") {
+    const toolbar = document.createElement("div");
+    toolbar.className = "lumina-api-toolbar";
+    toolbar.setAttribute("role", "group");
+    toolbar.setAttribute("aria-label", t("API display"));
+    for (const [label, open] of [[t("Expand all"), true], [t("Collapse all"), false]]) {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.textContent = label;
+      button.addEventListener("click", () => controls.forEach((control) => control.setOpen(open)));
+      toolbar.appendChild(button);
+    }
+    controls[0].definition.before(toolbar);
   }
-  controls[0].definition.before(toolbar);
 
   const revealHash = () => {
     let id;

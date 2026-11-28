@@ -346,6 +346,26 @@ def test_api_expanded_default_and_nested_links(page, live_server):
     expect(page.locator("dl.py.class dl.py.method > dd")).to_be_visible()
 
 
+def test_api_toolbar_hidden_keeps_signature_toggles(page, live_server):
+    def no_toolbar_page(route):
+        response = route.fetch()
+        route.fulfill(
+            response=response,
+            body=response.text().replace(
+                "</head>",
+                '<script>document.documentElement.dataset.apiToolbar = "false";</script></head>',
+            ),
+        )
+
+    page.route("**/reference/api-documentation.html", no_toolbar_page)
+    page.goto(f"{live_server}/reference/api-documentation.html")
+    toggle = page.locator(".lumina-api-toggle").first
+    expect(toggle).to_be_visible()
+    expect(page.locator(".lumina-api-toolbar")).to_have_count(0)
+    toggle.click()
+    expect(toggle).to_have_attribute("aria-expanded", "true")
+
+
 def test_single_curl_fallback_without_request_panels(page, live_server):
     page.add_init_script(
         "navigator.clipboard.writeText = async text => { window.copiedCurl = text; };"

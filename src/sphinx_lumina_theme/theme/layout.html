@@ -141,6 +141,9 @@
     {% if theme_api_expanded == "true" %}
         <script>document.documentElement.dataset.apiExpanded = "true";</script>
     {% endif %}
+    {% if theme_api_toolbar == "false" %}
+        <script>document.documentElement.dataset.apiToolbar = "false";</script>
+    {% endif %}
     {% if theme_code_wrap_toggle == "true" %}
         <script>document.documentElement.dataset.codeWrap = "true";</script>
     {% endif %}
