@@ -237,6 +237,14 @@ reading_time: 12      # Force "12 min read" on this page
   - string
   - `""`
   - The current version string to highlight in the dropdown. Should match a `version` field in the JSON.
+* - `show_version`
+  - string
+  - `"false"`
+  - Set to `"true"` to show Sphinx's `version` as a small label under the project title. Hidden while the version dropdown is active, since the dropdown already shows the version.
+* - `version_url`
+  - string
+  - `""`
+  - Where the version label links: a document name such as `"versions"` or an absolute URL. Leave empty for a plain label.
 ```
 
 ### Search

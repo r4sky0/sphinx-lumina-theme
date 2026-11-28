@@ -7,13 +7,13 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <meta property="article:modified_time" content="2026-11-28T13:57:48+00:00" />
+    <meta property="article:modified_time" content="2026-11-28T14:10:41+00:00" />
 <link rel="alternate" type="text/markdown" href="configuration.html.md">
 <link rel="describedby" href="llms.txt">
     <title>Configuration &#8212; Sphinx Lumina Theme  documentation</title>
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=91618d8e" />
     <link id="pygments_dark_css" media="(prefers-color-scheme: dark)" rel="stylesheet" type="text/css" href="../_static/pygments_dark.css?v=4f7d4ba8" />
-    <link rel="stylesheet" type="text/css" href="../_static/lumina.css?v=db8e8e89" />
+    <link rel="stylesheet" type="text/css" href="../_static/lumina.css?v=ad0d233d" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx_js.css" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
@@ -201,14 +201,15 @@ document.documentElement.style.setProperty(
     </script>
 
 
-    <div class="lumina-header-inner mx-auto flex h-14 max-w-[90rem] items-center justify-between px-4 lg:px-6">
+    <div class="lumina-header-inner mx-auto flex h-14 max-w-[90rem] items-center justify-between gap-4 px-4 lg:px-6">
         
-        <div class="flex items-center gap-3">
+        <div class="flex min-w-0 items-center gap-3">
             <a href="../index.html"
-               class="flex items-center gap-2 text-lumina-text no-underline hover:opacity-80 transition-opacity">
+               
+               class="flex min-w-0 items-center gap-2 text-lumina-text no-underline hover:opacity-80 transition-opacity">
                 
                     
-                    <svg class="lumina-logo h-7 w-7"
+                    <svg class="lumina-logo h-7 w-7 shrink-0"
                          viewBox="0 0 32 32"
                          fill="none"
                          xmlns="http://www.w3.org/2000/svg"
@@ -220,9 +221,10 @@ document.documentElement.style.setProperty(
                     </svg>
                 
                 
-                    <span class="font-semibold text-base">Lumina</span>
+                    <span class="truncate font-semibold text-base">Lumina</span>
                 
             </a>
+            
 
             
 
@@ -230,7 +232,7 @@ document.documentElement.style.setProperty(
         
         
         
-        <div class="flex items-center gap-2">
+        <div class="flex shrink-0 items-center gap-2">
             
             <button data-search-trigger
                     class="flex items-center gap-2 rounded-lg border border-lumina-border bg-lumina-bg-secondary px-3 py-2 text-[0.8125rem] text-lumina-text-muted hover:border-lumina-accent transition-colors cursor-pointer lg:min-w-56"
@@ -825,7 +827,7 @@ document.documentElement.style.setProperty(
     <section class="tex2jax_ignore mathjax_ignore" id="configuration">
 <h1 id="lumina-search-configuration">Configuration<a class="headerlink" href="#configuration" title="Link to this heading">¶</a></h1>
 <p>Everything you can configure in Lumina — theme options, accent colors, and a complete reference.</p>
-<div class="lumina-reading-time" data-pagefind-ignore><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" /><path d="M12 6v6l4 2" /></svg><span>8 min read</span></div><section id="recommended-configuration">
+<div class="lumina-reading-time" data-pagefind-ignore><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" /><path d="M12 6v6l4 2" /></svg><span>9 min read</span></div><section id="recommended-configuration">
 <h2 id="lumina-search-recommended-configuration">Recommended Configuration<a class="headerlink" href="#recommended-configuration" title="Link to this heading">¶</a></h2>
 <p>Most projects benefit from a few extensions and settings beyond the defaults. Here’s a practical starting point:</p>
 <div class="literal-block-wrapper docutils container" id="id1">
@@ -1142,6 +1144,16 @@ Lucide icons are designed on a 24×24 grid with 2-unit-wide strokes. When a Luci
 <td><p>string</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">&quot;&quot;</span></code></p></td>
 <td><p>The current version string to highlight in the dropdown. Should match a <code class="docutils literal notranslate"><span class="pre">version</span></code> field in the JSON.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">show_version</span></code></p></td>
+<td><p>string</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&quot;false&quot;</span></code></p></td>
+<td><p>Set to <code class="docutils literal notranslate"><span class="pre">&quot;true&quot;</span></code> to show Sphinx’s <code class="docutils literal notranslate"><span class="pre">version</span></code> as a small label under the project title. Hidden while the version dropdown is active, since the dropdown already shows the version.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">version_url</span></code></p></td>
+<td><p>string</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&quot;&quot;</span></code></p></td>
+<td><p>Where the version label links: a document name such as <code class="docutils literal notranslate"><span class="pre">&quot;versions&quot;</span></code> or an absolute URL. Leave empty for a plain label.</p></td>
 </tr>
 </tbody>
 </table>

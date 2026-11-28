@@ -209,6 +209,20 @@ html_theme_options = {
 
 The `version_switcher_match` value should match a `version` field in your JSON. The dropdown highlights that entry as “(current)”.
 
+### Version label without a dropdown
+
+If you don’t host a `versions.json`, you can show the current version under the project title instead. It reads Sphinx’s `version` setting and can link to a page that lists your other versions:
+
+```python
+version = "1.17"
+html_theme_options = {
+    "show_version": "true",
+    "version_url": "versions",  # a document name or an absolute URL
+}
+```
+
+The label is hidden whenever the version dropdown is active, including on Read the Docs, because the dropdown already shows the current version.
+
 ### How It Works
 
 When a reader selects a different version, the switcher navigates to the same page path on the selected version’s URL. For example, viewing `https://example.com/en/1.17/guides/search.html` and selecting “latest” navigates to `https://example.com/en/latest/guides/search.html`.
