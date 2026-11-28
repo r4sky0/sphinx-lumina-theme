@@ -94,6 +94,21 @@ def test_reading_time_below_introduction(tmp_path):
     assert html.select_one(".lumina-page-actions .lumina-reading-time") is None
 
 
+def test_api_toolbar_option(tmp_path):
+    html = build_with_options(tmp_path, {"api_toolbar": "false"})
+    assert any(
+        'dataset.apiToolbar = "false"' in script.get_text()
+        for script in html.find_all("script")
+    )
+
+
+def test_api_toolbar_default_emits_no_flag(tmp_path):
+    html = build_with_options(tmp_path, {})
+    assert not any(
+        "apiToolbar" in script.get_text() for script in html.find_all("script")
+    )
+
+
 def test_api_expanded_option(tmp_path):
     html = build_with_options(tmp_path, {"api_expanded": "true"})
     assert any(
