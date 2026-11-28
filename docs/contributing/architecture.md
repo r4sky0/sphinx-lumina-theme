@@ -133,6 +133,7 @@ JavaScript can't call gettext, so for non-English builds `layout.html` includes 
 - Dark mode toggled via `[data-theme="dark"]` attribute on `<html>`
 - User preference persisted in `localStorage` key `lumina-theme`
 - FOUC prevention: inline script in `layout.html` applies theme before paint
+- `layout.html` sets `data-lumina-section` on `<body>` to the page's top-level directory, for per-section styling
 
 ## Template Inheritance
 

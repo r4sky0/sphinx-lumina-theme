@@ -180,6 +180,12 @@
 
 {% endblock extrahead %}
 
+{# Top-level docs directory of the page, for per-section styling. #}
+{%- block body_tag -%}
+
+    <body{% if "/" in pagename %} data-lumina-section="{{ pagename.split('/', 1)[0] | e }}"{% endif %}>
+{%- endblock body_tag -%}
+
 {% block header %}
 
 {% endblock header %}

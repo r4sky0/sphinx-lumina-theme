@@ -105,3 +105,15 @@ def test_landing_body_wrapper(build_output):
         (build_output / "landing-test.html").read_text(), "html.parser"
     )
     assert html.select_one(".lumina-article > div.body > section")
+
+
+def test_body_section_attribute(build_output):
+    """Pages in a directory expose it on <body>; root-level pages don't."""
+    from bs4 import BeautifulSoup
+
+    def body(path):
+        return BeautifulSoup((build_output / path).read_text(), "html.parser").body
+
+    assert body("section/page.html")["data-lumina-section"] == "section"
+    assert body("guides/index.html")["data-lumina-section"] == "guides"
+    assert not body("index.html").has_attr("data-lumina-section")
