@@ -134,15 +134,29 @@ def _normalize_bool_options(app):
 def _apply_code_style(app):
     """Map the ``code_style`` theme option to Pygments style pair.
 
-    Replaces both the light and dark highlighters on the builder.
-    Must run on ``builder-inited`` (not ``config-inited``) because theme
-    extensions are loaded after ``config-inited`` has already fired.
+    Accepts a preset name or a ``[light, dark]`` pair of Pygments style
+    names or dotted class paths. Replaces both the light and dark
+    highlighters on the builder. Must run on ``builder-inited`` (not
+    ``config-inited``) because theme extensions are loaded after
+    ``config-inited`` has already fired.
     """
     opts = app.builder.theme_options
     code_style = opts.get("code_style", "default")
     if code_style == "default":
         return
-    preset = _CODE_STYLE_PRESETS.get(code_style)
+    if isinstance(code_style, (list, tuple)):
+        if len(code_style) != 2 or not all(
+            isinstance(s, str) and s for s in code_style
+        ):
+            logger.warning(
+                "code_style must be a preset name or a [light, dark] pair of "
+                "Pygments styles, got %r. Falling back to 'default'.",
+                code_style,
+            )
+            return
+        preset = tuple(code_style)
+    else:
+        preset = _CODE_STYLE_PRESETS.get(code_style)
     if preset is None:
         valid = ", ".join(sorted(_CODE_STYLE_PRESETS))
         logger.warning(
