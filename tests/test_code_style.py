@@ -1,5 +1,6 @@
 """Tests for the code_style Pygments preset feature."""
 
+import io
 from pathlib import Path
 
 import pytest
@@ -58,6 +59,30 @@ def test_lumina_preset_applies(tmp_path):
     out = _build_with_code_style(tmp_path, "lumina")
     assert "#047857" in (out / "_static" / "pygments.css").read_text().lower()
     assert "#5ed9a3" in (out / "_static" / "pygments_dark.css").read_text().lower()
+
+
+def test_custom_pair_applies(tmp_path):
+    """A [light, dark] pair accepts style names and dotted class paths."""
+    out = _build_with_code_style(
+        tmp_path, ["tango", "sphinx_lumina_theme.pygments_styles.LuminaDarkStyle"]
+    )
+    assert "#204a87" in (out / "_static" / "pygments.css").read_text().lower()
+    assert "#5ed9a3" in (out / "_static" / "pygments_dark.css").read_text().lower()
+
+
+@pytest.mark.parametrize("code_style", [["tango"], ["tango", "nord", "monokai"]])
+def test_invalid_pair_warns(tmp_path, code_style):
+    """A pair that isn't exactly two styles warns and keeps the default."""
+    out_dir = tmp_path / "build"
+    warnings = io.StringIO()
+    sphinx_app(
+        SAMPLE_DOCS,
+        out_dir,
+        confoverrides={"html_theme_options.code_style": code_style},
+        warning=warnings,
+    ).build()
+    assert "[light, dark] pair" in warnings.getvalue()
+    assert "#008000" in (out_dir / "_static" / "pygments.css").read_text()
 
 
 @pytest.mark.parametrize(
