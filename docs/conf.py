@@ -45,7 +45,7 @@ html_theme_options = {
         {"icon": "github", "url": "https://github.com/r4sky0/sphinx-lumina-theme"},
     ],
     "api_base_url": "https://petstore3.swagger.io/api/v3",
-    "announcement": 'New in 2.15: swap Lumina\'s fonts from your own CSS, and <a href="https://r4sky0.github.io/sphinx-lumina-theme/guides/custom-styling.html#preview-a-font">preview any of them live</a>.',
+    "announcement": 'New: accordions, asides, compact steps and vertical tabs from <a href="https://r4sky0.github.io/sphinx-lumina-theme/extensions/sphinx-design.html#upgrading-to-sphinx-design-0-8">sphinx-design 0.8</a>, styled to match Lumina.',
     "search_backend": "pagefind",
     "code_style": "lumina",
     "wide_layout": "toggle",

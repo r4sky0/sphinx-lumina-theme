@@ -53,3 +53,52 @@ section.lumina-steps ~ section > :is(h2, h3, h4, h5, h6):first-child {
   font: 600 0.8125rem/1 var(--lumina-font-sans);
   font-variant-numeric: tabular-nums;
 }
+
+/* sphinx-design `steps` (0.8+): the same circle and rail as heading steps,
+   for compact procedures. A `:color:` option fills the circle instead. */
+.lumina-article ol.sd-steps {
+  --lumina-step-size: 1.75rem;
+  margin-block: 1.5rem;
+  padding-inline-start: 0;
+}
+
+.lumina-article ol.sd-steps > li.sd-step {
+  list-style: none;
+  position: relative;
+  margin: 0;
+  padding-inline-start: calc(var(--lumina-step-size) + 1rem);
+  padding-bottom: 1.25rem;
+}
+
+.lumina-article ol.sd-steps > li.sd-step:last-child {
+  padding-bottom: 0;
+}
+
+.lumina-article ol.sd-steps > li.sd-step::before {
+  inset-inline-start: 0;
+  width: var(--lumina-step-size);
+  height: var(--lumina-step-size);
+  border: 1px solid var(--sd-steps-marker-bg, color-mix(in srgb, var(--lumina-accent) 35%, var(--lumina-border)));
+  background: var(--sd-steps-marker-bg, color-mix(in srgb, var(--lumina-accent) 10%, var(--lumina-bg)));
+  color: var(--sd-steps-marker-text, var(--lumina-link));
+  font: 600 0.8125rem/1 var(--lumina-font-sans);
+  font-variant-numeric: tabular-nums;
+}
+
+/* The rail runs from under one circle to the next. */
+.lumina-article ol.sd-steps > li.sd-step::after {
+  inset-inline-start: calc(var(--lumina-step-size) / 2);
+  top: var(--lumina-step-size);
+  width: 1px;
+  background: var(--lumina-border);
+  opacity: 1;
+}
+
+.lumina-article ol.sd-steps > li.sd-step > p.sd-step-title {
+  margin: 0 0 0.375rem;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: var(--lumina-step-size);
+  color: var(--lumina-text);
+}
+

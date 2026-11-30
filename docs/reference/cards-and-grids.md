@@ -24,27 +24,33 @@ Card body content here.
 
 ## Cards with Headers and Footers
 
-Add structured sections to cards using `^^^` (header separator) and `+++` (footer separator).
+Add structured sections to cards with the `card-header` and `card-footer` directives. Nest them inside the card, which then needs one more colon in its fence.
 
-:::{card} Theme Features
-Header content above the separator
-^^^
+::::{card} Theme Features
+:::{card-header}
+Header content
+:::
 The Lumina theme includes dark mode, Pagefind search, a three-column layout, and styled admonitions.
-+++
+:::{card-footer}
 Footer — [View on GitHub](https://github.com)
 :::
+::::
 
 The MyST syntax:
 
 ```markdown
-:::{card} Title
+::::{card} Title
+:::{card-header}
 Header content
-^^^
+:::
 Body content
-+++
+:::{card-footer}
 Footer content
 :::
+::::
 ```
+
+sphinx-design 0.8 deprecates the older `^^^` and `+++` separators.
 
 ## Link Cards
 

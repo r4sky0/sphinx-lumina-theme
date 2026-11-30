@@ -13,11 +13,17 @@
                     type="button">{{ lumina_icon("x", size=16) }}</button>
         </div>
     </div>
-    {# Reserve wrapped banner height before the page content can paint. #}
+    {# Reserve wrapped banner height before the page content can paint, and again once
+       the webfont can rewrap it (lumina.js takes over with a ResizeObserver). #}
     <script>
-document.documentElement.style.setProperty(
-  '--lumina-announcement-height',
-  document.getElementById('lumina-announcement').getBoundingClientRect().height + 'px'
-);
+(function () {
+  var banner = document.getElementById('lumina-announcement');
+  function reserve() {
+    document.documentElement.style.setProperty(
+      '--lumina-announcement-height', banner.getBoundingClientRect().height + 'px');
+  }
+  reserve();
+  if (document.fonts) document.fonts.ready.then(reserve);
+})();
     </script>
 {% endif %}
