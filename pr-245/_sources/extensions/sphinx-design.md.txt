@@ -1,6 +1,6 @@
 # sphinx-design
 
-[sphinx-design](https://sphinx-design.readthedocs.io/) adds cards, grids, tabs, badges, buttons, and dropdowns. Lumina styles all of these components with its own design language.
+[sphinx-design](https://sphinx-design.readthedocs.io/) adds cards, grids, tabs, badges, buttons, dropdowns, and, from version 0.8, accordions, asides, and step lists. Lumina styles all of these components with its own design language.
 
 ## Setup
 
@@ -64,4 +64,30 @@ Styled link buttons with primary and secondary variants.
 Collapsible content sections.
 :::
 
+:::{grid-item-card} Accordions and asides
+:link: /reference/admonitions
+:link-type: doc
+:icon: panel-right
+:icon-style: featured
+Grouped dropdowns and margin notes (sphinx-design 0.8+).
+:::
+
+:::{grid-item-card} Step lists
+:link: /reference/typography
+:link-type: doc
+:icon: list-ordered
+:icon-style: featured
+Numbered procedures on Lumina's step rail (sphinx-design 0.8+).
+:::
+
 ::::
+
+## Upgrading to sphinx-design 0.8
+
+sphinx-design 0.8 deprecates the `^^^` and `+++` card header and footer separators, and warns once per page that uses them. A build that treats warnings as errors (`-W`) fails until you either move headers and footers into the `card-header` and `card-footer` directives (see {doc}`/reference/cards-and-grids`), or add the warning to `suppress_warnings`:
+
+```{code-block} python
+:caption: conf.py
+suppress_warnings = ["design.card_legacy"]
+```
+

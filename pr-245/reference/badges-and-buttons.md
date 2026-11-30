@@ -28,6 +28,19 @@ The MyST syntax:
 {bdg-info}`info`
 ```
 
+### Badge Tooltips
+
+Add `; tooltip` after the badge text to show a tooltip on hover (sphinx-design 0.8 or later).
+
+stable
+beta
+
+The MyST syntax:
+
+```markdown
+{bdg-success}`stable; Covered by semantic versioning`
+```
+
 ## Outline Badges
 
 Badges with an outline style for a lighter visual weight.

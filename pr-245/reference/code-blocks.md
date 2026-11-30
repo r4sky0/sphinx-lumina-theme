@@ -249,6 +249,47 @@ code here
 ::::
 ```
 
+### Vertical Tabs
+
+With many tabs, stack the labels in a rail beside the code with `:orientation: vertical` (sphinx-design 0.8 or later). Below the `md` breakpoint the labels sit above the panel as usual.
+
+### pip
+
+```bash
+pip install sphinx-lumina-theme
+```
+
+### uv
+
+```bash
+uv add sphinx-lumina-theme
+```
+
+### Poetry
+
+```bash
+poetry add sphinx-lumina-theme
+```
+
+### Conda
+
+```bash
+conda install -c conda-forge sphinx-lumina-theme
+```
+
+The MyST syntax:
+
+```markdown
+::::{tab-set}
+:orientation: vertical
+:::{tab-item} pip
+```bash
+pip install sphinx-lumina-theme
+```
+:::
+::::
+```
+
 ## Including Code from Files
 
 The `literalinclude` directive pulls code directly from a file in your project. This keeps examples in sync with real code.

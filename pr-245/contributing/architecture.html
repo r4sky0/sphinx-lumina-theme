@@ -13,7 +13,7 @@
     <title>Architecture &#8212; Sphinx Lumina Theme  documentation</title>
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=91618d8e" />
     <link id="pygments_dark_css" media="(prefers-color-scheme: dark)" rel="stylesheet" type="text/css" href="../_static/pygments_dark.css?v=4f7d4ba8" />
-    <link rel="stylesheet" type="text/css" href="../_static/lumina.css?v=c0c6a9ed" />
+    <link rel="stylesheet" type="text/css" href="../_static/lumina.css?v=913f83ab" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx_js.css" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
@@ -147,7 +147,7 @@
     
         <script>
 (function() {
-  var id = '4622f63a';
+  var id = '82050bf0';
   var dismissed = false;
   try { dismissed = !!id && localStorage.getItem('lumina-announce-' + id) === '1'; } catch (e) {}
   if (!dismissed) {
@@ -180,12 +180,12 @@
     
     <div id="lumina-announcement"
          x-data="announcementBanner()"
-         data-announcement-id="4622f63a"
+         data-announcement-id="82050bf0"
          role="region"
          aria-label="Site announcement"
          class="bg-[color-mix(in_srgb,var(--lumina-accent),black_40%)] text-white text-center text-sm">
         <div class="mx-auto flex max-w-[90rem] items-center justify-center gap-4 px-4 py-1">
-            <div class="flex-1 [&_a]:underline [&_a]:font-medium">New in 2.15: swap Lumina's fonts from your own CSS, and <a href="https://r4sky0.github.io/sphinx-lumina-theme/guides/custom-styling.html#preview-a-font">preview any of them live</a>.</div>
+            <div class="flex-1 [&_a]:underline [&_a]:font-medium">New: accordions, asides, compact steps and vertical tabs from <a href="https://r4sky0.github.io/sphinx-lumina-theme/extensions/sphinx-design.html#upgrading-to-sphinx-design-0-8">sphinx-design 0.8</a>, styled to match Lumina.</div>
             <button @click="dismiss()"
                     class="grid size-8 shrink-0 place-items-center rounded-md text-white/80 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
                     aria-label="Dismiss announcement"
@@ -194,10 +194,15 @@
     </div>
     
     <script>
-document.documentElement.style.setProperty(
-  '--lumina-announcement-height',
-  document.getElementById('lumina-announcement').getBoundingClientRect().height + 'px'
-);
+(function () {
+  var banner = document.getElementById('lumina-announcement');
+  function reserve() {
+    document.documentElement.style.setProperty(
+      '--lumina-announcement-height', banner.getBoundingClientRect().height + 'px');
+  }
+  reserve();
+  if (document.fonts) document.fonts.ready.then(reserve);
+})();
     </script>
 
 
@@ -495,7 +500,7 @@ document.documentElement.style.setProperty(
                         <path d="M16 10L24 27H16" fill="currentColor" opacity="0.3" />
                     </svg>
                 Lumina</a>
-                <span class="lumina-sidebar-footer-version">v2.23.0</span>
+                <span class="lumina-sidebar-footer-version">v2.24.0</span>
             </div>
         
     </div>
@@ -632,7 +637,7 @@ document.documentElement.style.setProperty(
                         <a href="https://github.com/r4sky0/sphinx-lumina-theme"
                            target="_blank"
                            rel="noopener">Lumina</a>
-                        <span class="lumina-sidebar-footer-version">v2.23.0</span>
+                        <span class="lumina-sidebar-footer-version">v2.24.0</span>
                     </div>
                 
             </div>
