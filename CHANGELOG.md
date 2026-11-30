@@ -2,6 +2,15 @@
 
 <!-- releases -->
 
+## v2.24.0 (2026-11-30)
+
+### Features
+
+- Style sphinx-design 0.8 accordions, asides, step lists and vertical tabs
+  ([#255](https://github.com/r4sky0/sphinx-lumina-theme/pull/255),
+  [`2a444a6`](https://github.com/r4sky0/sphinx-lumina-theme/commit/2a444a66ce0aebd77ee5d0e5c77e4fabb98fb974))
+
+
 ## v2.23.1 (2026-11-30)
 
 ### Bug Fixes
