@@ -1815,7 +1815,7 @@ def test_steps_number_sibling_sections(page: Page, live_server: str):
     """``lumina-steps`` numbers the marked section and its following siblings."""
     page.goto(f"{live_server}/reference/typography.html")
     numbers = page.evaluate(
-        """() => [...document.querySelectorAll('#steps > section > h3')]
+        """() => [...document.querySelectorAll('#heading-steps > section > h4')]
           .map((h) => getComputedStyle(h, '::before').content)"""
     )
     assert numbers == ["counter(lumina-step)"] * 3
