@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <meta property="article:modified_time" content="2026-11-28T15:25:58+00:00" />
+    <meta property="article:modified_time" content="2026-11-30T07:41:16+00:00" />
 <link rel="alternate" type="text/markdown" href="typography.html.md">
 <link rel="describedby" href="llms.txt">
     <title>Typography &#8212; Sphinx Lumina Theme  documentation</title>
@@ -83,7 +83,7 @@
             <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Sphinx Lumina Theme", "item": "https://r4sky0.github.io/sphinx-lumina-theme/pr-255/"}, {"@type": "ListItem", "position": 2, "name": "Reference", "item": "https://r4sky0.github.io/sphinx-lumina-theme/pr-255/reference/index.html"}, {"@type": "ListItem", "position": 3, "name": "Typography", "item": "https://r4sky0.github.io/sphinx-lumina-theme/pr-255/reference/typography.html"}]}</script>
         
         
-            <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Typography", "author": {"@type": "Person", "name": "Sphinx Lumina Theme"}, "publisher": {"@type": "Organization", "name": "Sphinx Lumina Theme", "logo": {"@type": "ImageObject", "url": "https://r4sky0.github.io/sphinx-lumina-theme/pr-255/_static/logo-square.png"}}, "description": "Text formatting and structural elements for readable documentation. This page covers every text-level feature Lumina styles.", "url": "https://r4sky0.github.io/sphinx-lumina-theme/pr-255/reference/typography.html", "mainEntityOfPage": "https://r4sky0.github.io/sphinx-lumina-theme/pr-255/reference/typography.html", "image": "https://r4sky0.github.io/sphinx-lumina-theme/pr-255/_static/og-card.png", "datePublished": "2026-11-28T00:00:00+00:00", "dateModified": "2026-11-28T00:00:00+00:00"}</script>
+            <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Typography", "author": {"@type": "Person", "name": "Sphinx Lumina Theme"}, "publisher": {"@type": "Organization", "name": "Sphinx Lumina Theme", "logo": {"@type": "ImageObject", "url": "https://r4sky0.github.io/sphinx-lumina-theme/pr-255/_static/logo-square.png"}}, "description": "Text formatting and structural elements for readable documentation. This page covers every text-level feature Lumina styles.", "url": "https://r4sky0.github.io/sphinx-lumina-theme/pr-255/reference/typography.html", "mainEntityOfPage": "https://r4sky0.github.io/sphinx-lumina-theme/pr-255/reference/typography.html", "image": "https://r4sky0.github.io/sphinx-lumina-theme/pr-255/_static/og-card.png", "datePublished": "2026-11-30T00:00:00+00:00", "dateModified": "2026-11-30T00:00:00+00:00"}</script>
         
         
     
@@ -147,7 +147,7 @@
     
         <script>
 (function() {
-  var id = '4622f63a';
+  var id = '82050bf0';
   var dismissed = false;
   try { dismissed = !!id && localStorage.getItem('lumina-announce-' + id) === '1'; } catch (e) {}
   if (!dismissed) {
@@ -180,12 +180,12 @@
     
     <div id="lumina-announcement"
          x-data="announcementBanner()"
-         data-announcement-id="4622f63a"
+         data-announcement-id="82050bf0"
          role="region"
          aria-label="Site announcement"
          class="bg-[color-mix(in_srgb,var(--lumina-accent),black_40%)] text-white text-center text-sm">
         <div class="mx-auto flex max-w-[90rem] items-center justify-center gap-4 px-4 py-1">
-            <div class="flex-1 [&_a]:underline [&_a]:font-medium">New in 2.15: swap Lumina's fonts from your own CSS, and <a href="https://r4sky0.github.io/sphinx-lumina-theme/guides/custom-styling.html#preview-a-font">preview any of them live</a>.</div>
+            <div class="flex-1 [&_a]:underline [&_a]:font-medium">New: accordions, asides, compact steps and vertical tabs from <a href="https://r4sky0.github.io/sphinx-lumina-theme/extensions/sphinx-design.html#upgrading-to-sphinx-design-0-8">sphinx-design 0.8</a>, styled to match Lumina.</div>
             <button @click="dismiss()"
                     class="grid size-8 shrink-0 place-items-center rounded-md text-white/80 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
                     aria-label="Dismiss announcement"
@@ -804,12 +804,15 @@ document.documentElement.style.setProperty(
 </ul>
 </li>
 <li><a class="reference internal" href="#steps">Steps</a><ul>
+<li><a class="reference internal" href="#heading-steps">Heading steps</a><ul>
 <li><a class="reference internal" href="#install-the-theme">Install the theme</a></li>
 <li><a class="reference internal" href="#configure-sphinx">Configure Sphinx</a></li>
 <li><a class="reference internal" href="#build-the-docs">Build the docs</a></li>
 </ul>
 </li>
-<li><a class="reference internal" href="#step-lists">Step Lists</a></li>
+<li><a class="reference internal" href="#compact-steps">Compact steps</a></li>
+</ul>
+</li>
 <li><a class="reference internal" href="#inline-formatting">Inline Formatting</a></li>
 <li><a class="reference internal" href="#paragraphs-and-line-breaks">Paragraphs and Line Breaks</a></li>
 <li><a class="reference internal" href="#block-quotes">Block Quotes</a></li>
@@ -870,7 +873,13 @@ document.documentElement.style.setProperty(
 </section>
 <section id="steps">
 <h2 id="lumina-search-steps">Steps<a class="headerlink" href="#steps" title="Link to this heading">¶</a></h2>
-<p>Number a sequence of sections on a connecting rail, for setup guides and tutorials. Steps are ordinary headings, so each one keeps its anchor link and its entry in the table of contents.</p>
+<p>Number a procedure on a connecting rail, for setup guides and tutorials. There are two forms with the same look:</p>
+<ul class="simple">
+<li><p><strong>Heading steps</strong> turn sections into steps. Use them when steps are long, or when readers find steps in the table of contents and link to them.</p></li>
+<li><p><strong>Compact steps</strong> number a short list inside a larger section, without adding headings.</p></li>
+</ul>
+<section id="heading-steps">
+<h3 id="lumina-search-heading-steps">Heading steps<a class="headerlink" href="#heading-steps" title="Link to this heading">¶</a></h3>
 <p>Add the <code class="docutils literal notranslate"><span class="pre">lumina-steps</span></code> class before the first step heading:</p>
 <div class="sd-tab-set docutils">
 <input checked="checked" id="sd-tab-item-0" name="sd-tab-set-0" type="radio">
@@ -906,21 +915,21 @@ reStructuredText</label><div class="sd-tab-content docutils" id="sd-tab-item-1-c
 </div>
 <p>The marked heading and every following heading at the same level become steps, up to the end of the parent section. Put the steps under their own heading, as above, so the sections after them stay unnumbered. Steps can hold any content, including tabs, code blocks, and admonitions.</p>
 <section class="lumina-steps" id="install-the-theme">
-<h3 id="lumina-search-install-the-theme">Install the theme<a class="headerlink" href="#install-the-theme" title="Link to this heading">¶</a></h3>
+<h4 id="lumina-search-install-the-theme">Install the theme<a class="headerlink" href="#install-the-theme" title="Link to this heading">¶</a></h4>
 <p>Add <code class="docutils literal notranslate"><span class="pre">sphinx-lumina-theme</span></code> to your docs dependencies.</p>
 </section>
 <section id="configure-sphinx">
-<h3 id="lumina-search-configure-sphinx">Configure Sphinx<a class="headerlink" href="#configure-sphinx" title="Link to this heading">¶</a></h3>
+<h4 id="lumina-search-configure-sphinx">Configure Sphinx<a class="headerlink" href="#configure-sphinx" title="Link to this heading">¶</a></h4>
 <p>Set <code class="docutils literal notranslate"><span class="pre">html_theme</span> <span class="pre">=</span> <span class="pre">&quot;lumina&quot;</span></code> in <code class="docutils literal notranslate"><span class="pre">conf.py</span></code>.</p>
 </section>
 <section id="build-the-docs">
-<h3 id="lumina-search-build-the-docs">Build the docs<a class="headerlink" href="#build-the-docs" title="Link to this heading">¶</a></h3>
+<h4 id="lumina-search-build-the-docs">Build the docs<a class="headerlink" href="#build-the-docs" title="Link to this heading">¶</a></h4>
 <p>Run <code class="docutils literal notranslate"><span class="pre">sphinx-build</span> <span class="pre">docs</span> <span class="pre">docs/_build/html</span></code> and open <code class="docutils literal notranslate"><span class="pre">index.html</span></code>.</p>
 </section>
 </section>
-<section id="step-lists">
-<h2 id="lumina-search-step-lists">Step Lists<a class="headerlink" href="#step-lists" title="Link to this heading">¶</a></h2>
-<p>For a short procedure that doesn’t need its own headings, use the sphinx-design <code class="docutils literal notranslate"><span class="pre">steps</span></code> directive (sphinx-design 0.8 or later). It numbers a list of <code class="docutils literal notranslate"><span class="pre">step</span></code> blocks on the same rail, without adding entries to the table of contents.</p>
+<section id="compact-steps">
+<h3 id="lumina-search-compact-steps">Compact steps<a class="headerlink" href="#compact-steps" title="Link to this heading">¶</a></h3>
+<p>Use the sphinx-design <code class="docutils literal notranslate"><span class="pre">steps</span></code> directive (sphinx-design 0.8 or later). Each <code class="docutils literal notranslate"><span class="pre">step</span></code> takes a short title and a body:</p>
 <ol role="list" class="arabic sd-steps">
 <li class="sd-step"><p class="sd-step-title rubric">Install the theme</p>
 <div class="sd-step-content docutils">
@@ -949,7 +958,7 @@ Set <span class="sb">`html_theme = &quot;lumina&quot;`</span> in <span class="sb
 ::::
 </pre></div>
 </div>
-<p>Use heading steps when each step is long or readers link to individual steps, and a step list for a compact procedure inside a larger section.</p>
+</section>
 </section>
 <section id="inline-formatting">
 <h2 id="lumina-search-inline-formatting">Inline Formatting<a class="headerlink" href="#inline-formatting" title="Link to this heading">¶</a></h2>
@@ -1174,7 +1183,7 @@ Topic body.
     
         <p class="mb-4 flex items-center gap-1.5 text-xs text-lumina-text-muted">
             <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0" aria-hidden="true"><circle cx="12" cy="12" r="10" /><path d="M12 6v6l4 2" /></svg>
-            Last updated <time>November 28, 2026</time>
+            Last updated <time>November 30, 2026</time>
         </p>
     
     
@@ -1213,12 +1222,15 @@ Topic body.
 </ul>
 </li>
 <li><a class="reference internal" href="#steps">Steps</a><ul>
+<li><a class="reference internal" href="#heading-steps">Heading steps</a><ul>
 <li><a class="reference internal" href="#install-the-theme">Install the theme</a></li>
 <li><a class="reference internal" href="#configure-sphinx">Configure Sphinx</a></li>
 <li><a class="reference internal" href="#build-the-docs">Build the docs</a></li>
 </ul>
 </li>
-<li><a class="reference internal" href="#step-lists">Step Lists</a></li>
+<li><a class="reference internal" href="#compact-steps">Compact steps</a></li>
+</ul>
+</li>
 <li><a class="reference internal" href="#inline-formatting">Inline Formatting</a></li>
 <li><a class="reference internal" href="#paragraphs-and-line-breaks">Paragraphs and Line Breaks</a></li>
 <li><a class="reference internal" href="#block-quotes">Block Quotes</a></li>

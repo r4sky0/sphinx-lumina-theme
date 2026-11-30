@@ -143,7 +143,7 @@
     
         <script>
 (function() {
-  var id = '4622f63a';
+  var id = '82050bf0';
   var dismissed = false;
   try { dismissed = !!id && localStorage.getItem('lumina-announce-' + id) === '1'; } catch (e) {}
   if (!dismissed) {
@@ -176,12 +176,12 @@
     
     <div id="lumina-announcement"
          x-data="announcementBanner()"
-         data-announcement-id="4622f63a"
+         data-announcement-id="82050bf0"
          role="region"
          aria-label="Site announcement"
          class="bg-[color-mix(in_srgb,var(--lumina-accent),black_40%)] text-white text-center text-sm">
         <div class="mx-auto flex max-w-[90rem] items-center justify-center gap-4 px-4 py-1">
-            <div class="flex-1 [&_a]:underline [&_a]:font-medium">New in 2.15: swap Lumina's fonts from your own CSS, and <a href="https://r4sky0.github.io/sphinx-lumina-theme/guides/custom-styling.html#preview-a-font">preview any of them live</a>.</div>
+            <div class="flex-1 [&_a]:underline [&_a]:font-medium">New: accordions, asides, compact steps and vertical tabs from <a href="https://r4sky0.github.io/sphinx-lumina-theme/extensions/sphinx-design.html#upgrading-to-sphinx-design-0-8">sphinx-design 0.8</a>, styled to match Lumina.</div>
             <button @click="dismiss()"
                     class="grid size-8 shrink-0 place-items-center rounded-md text-white/80 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
                     aria-label="Dismiss announcement"
