@@ -12,10 +12,10 @@
   },
   "lint-staged": {
     "*.py": [
-      "uv run ruff format",
-      "uv run ruff check --fix"
+      "uv run --frozen ruff format",
+      "uv run --frozen ruff check --fix"
     ],
-    "*.html": "uv run djlint --reformat"
+    "*.html": "uv run --frozen djlint --reformat"
   },
   "devDependencies": {
     "@commitlint/cli": "21.2.4",
