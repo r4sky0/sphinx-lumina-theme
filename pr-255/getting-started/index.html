@@ -191,10 +191,15 @@
     </div>
     
     <script>
-document.documentElement.style.setProperty(
-  '--lumina-announcement-height',
-  document.getElementById('lumina-announcement').getBoundingClientRect().height + 'px'
-);
+(function () {
+  var banner = document.getElementById('lumina-announcement');
+  function reserve() {
+    document.documentElement.style.setProperty(
+      '--lumina-announcement-height', banner.getBoundingClientRect().height + 'px');
+  }
+  reserve();
+  if (document.fonts) document.fonts.ready.then(reserve);
+})();
     </script>
 
 
@@ -537,7 +542,7 @@ document.documentElement.style.setProperty(
                         <path d="M16 10L24 27H16" fill="currentColor" opacity="0.3" />
                     </svg>
                 Lumina</a>
-                <span class="lumina-sidebar-footer-version">v2.23.0</span>
+                <span class="lumina-sidebar-footer-version">v2.23.1</span>
             </div>
         
     </div>
@@ -719,7 +724,7 @@ document.documentElement.style.setProperty(
                         <a href="https://github.com/r4sky0/sphinx-lumina-theme"
                            target="_blank"
                            rel="noopener">Lumina</a>
-                        <span class="lumina-sidebar-footer-version">v2.23.0</span>
+                        <span class="lumina-sidebar-footer-version">v2.23.1</span>
                     </div>
                 
             </div>

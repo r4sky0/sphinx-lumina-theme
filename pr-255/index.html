@@ -199,10 +199,15 @@
     </div>
     
     <script>
-document.documentElement.style.setProperty(
-  '--lumina-announcement-height',
-  document.getElementById('lumina-announcement').getBoundingClientRect().height + 'px'
-);
+(function () {
+  var banner = document.getElementById('lumina-announcement');
+  function reserve() {
+    document.documentElement.style.setProperty(
+      '--lumina-announcement-height', banner.getBoundingClientRect().height + 'px');
+  }
+  reserve();
+  if (document.fonts) document.fonts.ready.then(reserve);
+})();
     </script>
 
 
@@ -381,7 +386,7 @@ document.documentElement.style.setProperty(
         <canvas x-ref="canvas" class="lumina-hero-canvas" aria-hidden="true"></canvas>
         <div class="lumina-hero-content">
             <div class="lumina-hero-badge">
-                Sphinx Theme <span class="lumina-hero-badge-sep">·</span> v2.23.0
+                Sphinx Theme <span class="lumina-hero-badge-sep">·</span> v2.23.1
             </div>
             <h1 id="lumina-hero-title" class="lumina-hero-title" tabindex="-1">
                 Your docs,
