@@ -13,16 +13,16 @@
     <title>Math &#8212; Sphinx Lumina Theme  documentation</title>
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=91618d8e" />
     <link id="pygments_dark_css" media="(prefers-color-scheme: dark)" rel="stylesheet" type="text/css" href="../_static/pygments_dark.css?v=4f7d4ba8" />
-    <link rel="stylesheet" type="text/css" href="../_static/lumina.css?v=c0c6a9ed" />
+    <link rel="stylesheet" type="text/css" href="../_static/lumina.css?v=913f83ab" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx_js.css" />
-    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
     <script defer="defer" src="../_static/documentation_options.js?v=5929fcd5"></script>
     <script defer="defer" src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script defer="defer" src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script defer="defer" src="../_static/clipboard.min.js?v=a7894cd8"></script>
     <script defer="defer" src="../_static/copybutton.js?v=f281be69"></script>
-    <script defer="defer" src="../_static/design-tabs.js?v=f930bc37"></script>
+    <script defer="defer" data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
     <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
     <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
     <script defer="defer" src="../_static/lumina.js?v=e2131e30"></script>
@@ -149,7 +149,7 @@
     
         <script>
 (function() {
-  var id = '4622f63a';
+  var id = '82050bf0';
   var dismissed = false;
   try { dismissed = !!id && localStorage.getItem('lumina-announce-' + id) === '1'; } catch (e) {}
   if (!dismissed) {
@@ -182,12 +182,12 @@
     
     <div id="lumina-announcement"
          x-data="announcementBanner()"
-         data-announcement-id="4622f63a"
+         data-announcement-id="82050bf0"
          role="region"
          aria-label="Site announcement"
          class="bg-[color-mix(in_srgb,var(--lumina-accent),black_40%)] text-white text-center text-sm">
         <div class="mx-auto flex max-w-[90rem] items-center justify-center gap-4 px-4 py-1">
-            <div class="flex-1 [&_a]:underline [&_a]:font-medium">New in 2.15: swap Lumina's fonts from your own CSS, and <a href="https://r4sky0.github.io/sphinx-lumina-theme/guides/custom-styling.html#preview-a-font">preview any of them live</a>.</div>
+            <div class="flex-1 [&_a]:underline [&_a]:font-medium">New: accordions, asides, compact steps and vertical tabs from <a href="https://r4sky0.github.io/sphinx-lumina-theme/extensions/sphinx-design.html#upgrading-to-sphinx-design-0-8">sphinx-design 0.8</a>, styled to match Lumina.</div>
             <button @click="dismiss()"
                     class="grid size-8 shrink-0 place-items-center rounded-md text-white/80 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
                     aria-label="Dismiss announcement"
@@ -196,10 +196,15 @@
     </div>
     
     <script>
-document.documentElement.style.setProperty(
-  '--lumina-announcement-height',
-  document.getElementById('lumina-announcement').getBoundingClientRect().height + 'px'
-);
+(function () {
+  var banner = document.getElementById('lumina-announcement');
+  function reserve() {
+    document.documentElement.style.setProperty(
+      '--lumina-announcement-height', banner.getBoundingClientRect().height + 'px');
+  }
+  reserve();
+  if (document.fonts) document.fonts.ready.then(reserve);
+})();
     </script>
 
 
@@ -839,13 +844,9 @@ document.documentElement.style.setProperty(
 <h2 id="lumina-search-display-math">Display Math<a class="headerlink" href="#display-math" title="Link to this heading">¶</a></h2>
 <p>Standalone equations centered on their own line.</p>
 <div class="math notranslate nohighlight">
-\[
-\int_{-\infty}^{\infty} e^{-x^2} \, dx = \sqrt{\pi}
-\]</div>
+\[\int_{-\infty}^{\infty} e^{-x^2} \, dx = \sqrt{\pi}\]</div>
 <div class="math notranslate nohighlight">
-\[
-\sum_{n=1}^{\infty} \frac{1}{n^2} = \frac{\pi^2}{6}
-\]</div>
+\[\sum_{n=1}^{\infty} \frac{1}{n^2} = \frac{\pi^2}{6}\]</div>
 <p>The MyST syntax:</p>
 <div class="highlight-markdown notranslate"><div class="highlight"><pre><span></span>$$
 \int_{-\infty}^{\infty} e^{-x^2} \, dx = \sqrt{\pi}
@@ -890,12 +891,10 @@ See equation {eq}`euler`.
 <section id="piecewise-functions">
 <h2 id="lumina-search-piecewise-functions">Piecewise Functions<a class="headerlink" href="#piecewise-functions" title="Link to this heading">¶</a></h2>
 <div class="math notranslate nohighlight">
-\[\begin{split}
-f(x) = \begin{cases}
+\[\begin{split}f(x) = \begin{cases}
 x^2 &amp; \text{if } x \geq 0 \\
 -x &amp; \text{if } x &lt; 0
-\end{cases}
-\end{split}\]</div>
+\end{cases}\end{split}\]</div>
 <p>The MyST syntax:</p>
 <div class="highlight-markdown notranslate"><div class="highlight"><pre><span></span>$$
 f(x) = \begin{cases}
@@ -909,13 +908,11 @@ $$
 <section id="matrix-notation">
 <h2 id="lumina-search-matrix-notation">Matrix Notation<a class="headerlink" href="#matrix-notation" title="Link to this heading">¶</a></h2>
 <div class="math notranslate nohighlight">
-\[\begin{split}
-A = \begin{pmatrix}
+\[\begin{split}A = \begin{pmatrix}
 a_{11} &amp; a_{12} &amp; a_{13} \\
 a_{21} &amp; a_{22} &amp; a_{23} \\
 a_{31} &amp; a_{32} &amp; a_{33}
-\end{pmatrix}
-\end{split}\]</div>
+\end{pmatrix}\end{split}\]</div>
 <p>Different bracket styles:</p>
 <table class="docutils align-default">
 <thead>
@@ -943,13 +940,9 @@ a_{31} &amp; a_{32} &amp; a_{33}
 <section id="limits-and-series">
 <h2 id="lumina-search-limits-and-series">Limits and Series<a class="headerlink" href="#limits-and-series" title="Link to this heading">¶</a></h2>
 <div class="math notranslate nohighlight">
-\[
-\lim_{n \to \infty} \left(1 + \frac{1}{n}\right)^n = e
-\]</div>
+\[\lim_{n \to \infty} \left(1 + \frac{1}{n}\right)^n = e\]</div>
 <div class="math notranslate nohighlight">
-\[
-\prod_{i=1}^{n} x_i = x_1 \cdot x_2 \cdots x_n
-\]</div>
+\[\prod_{i=1}^{n} x_i = x_1 \cdot x_2 \cdots x_n\]</div>
 </section>
 <section id="common-symbols-reference">
 <h2 id="lumina-search-common-symbols-reference">Common Symbols Reference<a class="headerlink" href="#common-symbols-reference" title="Link to this heading">¶</a></h2>

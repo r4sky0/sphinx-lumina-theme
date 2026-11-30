@@ -631,7 +631,6 @@ Inline math: $f(x) = x^2 + 1$
 Display math:
 
 $$
-
 \int_0^\infty e^{-x^2} dx = \frac{\sqrt{\pi}}{2}
 $$
 
@@ -916,7 +915,7 @@ This strips `>>>`, `...`, `$`, and `>` prompts so readers copy only the actual c
 
 # sphinx-design
 
-[sphinx-design](https://sphinx-design.readthedocs.io/) adds cards, grids, tabs, badges, buttons, and dropdowns. Lumina styles all of these components with its own design language.
+[sphinx-design](https://sphinx-design.readthedocs.io/) adds cards, grids, tabs, badges, buttons, dropdowns, and, from version 0.8, accordions, asides, and step lists. Lumina styles all of these components with its own design language.
 
 ## Setup
 
@@ -939,6 +938,18 @@ Inline status labels with color variants.
 Styled link buttons with primary and secondary variants.
 
 Collapsible content sections.
+
+Grouped dropdowns and margin notes (sphinx-design 0.8+).
+
+Numbered procedures on Lumina’s step rail (sphinx-design 0.8+).
+
+## Upgrading to sphinx-design 0.8
+
+sphinx-design 0.8 deprecates the `^^^` and `+++` card header and footer separators, and warns once per page that uses them. A build that treats warnings as errors (`-W`) fails until you either move headers and footers into the `card-header` and `card-footer` directives (see [Cards & Grids](reference/cards-and-grids.html.md)), or add the warning to `suppress_warnings`:
+
+```python
+suppress_warnings = ["design.card_legacy"]
+```
 
 
 # extensions/sphinx-js.html.md
@@ -3334,6 +3345,67 @@ Expanded content here.
 :::
 ```
 
+## Accordions
+
+Group dropdowns with `accordion` so that opening one closes the others. Requires sphinx-design 0.8 or later.
+
+### Which Python versions are supported?
+
+Python 3.12 and later.
+
+### Does Lumina work on Read the Docs?
+
+Yes. Lumina picks up the canonical URL and version list that Read the Docs provides.
+
+### Can I use my own fonts?
+
+Yes. Set the `--lumina-font-sans` and `--lumina-font-mono` tokens.
+
+Add `:flush:` to drop the outer border, for an accordion that sits directly in the page:
+
+### First question
+
+The answer to the first question.
+
+### Second question
+
+The answer to the second question.
+
+The MyST syntax:
+
+```markdown
+::::{accordion}
+:::{dropdown} First question
+Answer.
+:::
+:::{dropdown} Second question
+Answer.
+:::
+::::
+```
+
+## Asides
+
+An `aside` floats a short note beside the text that follows it, for context the reader can skip. Requires sphinx-design 0.8 or later.
+
+### Why a float?
+
+An aside sits next to the paragraph it relates to instead of interrupting it.
+
+Lumina keeps the reading column at a comfortable width, so an aside takes a third of it by default and the text wraps around it. On narrow screens the aside spans the full width above the text instead. Use `:align: left` to float it on the other side and `:width:` (`25%`, `33%`, or `50%`) to change its size.
+
+Keep asides short. A long aside pushes the following content far down on small screens, and an admonition is usually the better choice for anything the reader must not miss.
+
+The MyST syntax:
+
+```markdown
+:::{aside} Title
+:align: right
+:width: 33%
+Short note.
+:::
+```
+
 
 # reference/api-documentation.html.md
 
@@ -3639,6 +3711,19 @@ The MyST syntax:
 {bdg-info}`info`
 ```
 
+### Badge Tooltips
+
+Add `; tooltip` after the badge text to show a tooltip on hover (sphinx-design 0.8 or later).
+
+stable
+beta
+
+The MyST syntax:
+
+```markdown
+{bdg-success}`stable; Covered by semantic versioning`
+```
+
 ## Outline Badges
 
 Badges with an outline style for a lighter visual weight.
@@ -3759,9 +3844,9 @@ Card body content here.
 
 ## Cards with Headers and Footers
 
-Add structured sections to cards using `^^^` (header separator) and `+++` (footer separator).
+Add structured sections to cards with the `card-header` and `card-footer` directives. Nest them inside the card, which then needs one more colon in its fence.
 
-Header content above the separator
+Header content
 
 The Lumina theme includes dark mode, Pagefind search, a three-column layout, and styled admonitions.
 
@@ -3770,14 +3855,18 @@ Footer — [View on GitHub](https://github.com)
 The MyST syntax:
 
 ```markdown
-:::{card} Title
+::::{card} Title
+:::{card-header}
 Header content
-^^^
+:::
 Body content
-+++
+:::{card-footer}
 Footer content
 :::
+::::
 ```
+
+sphinx-design 0.8 deprecates the older `^^^` and `+++` separators.
 
 ## Link Cards
 
@@ -4163,6 +4252,47 @@ code here
 :::{tab-item} JavaScript
 ```javascript
 code here
+```
+:::
+::::
+```
+
+### Vertical Tabs
+
+With many tabs, stack the labels in a rail beside the code with `:orientation: vertical` (sphinx-design 0.8 or later). Below the `md` breakpoint the labels sit above the panel as usual.
+
+### pip
+
+```bash
+pip install sphinx-lumina-theme
+```
+
+### uv
+
+```bash
+uv add sphinx-lumina-theme
+```
+
+### Poetry
+
+```bash
+poetry add sphinx-lumina-theme
+```
+
+### Conda
+
+```bash
+conda install -c conda-forge sphinx-lumina-theme
+```
+
+The MyST syntax:
+
+```markdown
+::::{tab-set}
+:orientation: vertical
+:::{tab-item} pip
+```bash
+pip install sphinx-lumina-theme
 ```
 :::
 ::::
@@ -5617,12 +5747,10 @@ The equation $E = mc^2$ is inline math.
 Standalone equations centered on their own line.
 
 $$
-
 \int_{-\infty}^{\infty} e^{-x^2} \, dx = \sqrt{\pi}
 $$
 
 $$
-
 \sum_{n=1}^{\infty} \frac{1}{n^2} = \frac{\pi^2}{6}
 $$
 
@@ -5684,7 +5812,6 @@ Maxwell’s equations [(3)](reference/math.html.md#equation-maxwell) describe cl
 ## Piecewise Functions
 
 $$
-
 f(x) = \begin{cases}
 x^2 & \text{if } x \geq 0 \\
 -x & \text{if } x < 0
@@ -5705,7 +5832,6 @@ $$
 ## Matrix Notation
 
 $$
-
 A = \begin{pmatrix}
 a_{11} & a_{12} & a_{13} \\
 a_{21} & a_{22} & a_{23} \\
@@ -5724,12 +5850,10 @@ Different bracket styles:
 ## Limits and Series
 
 $$
-
 \lim_{n \to \infty} \left(1 + \frac{1}{n}\right)^n = e
 $$
 
 $$
-
 \prod_{i=1}^{n} x_i = x_1 \cdot x_2 \cdots x_n
 $$
 
@@ -5805,7 +5929,12 @@ The MyST syntax:
 
 ## Steps
 
-Number a sequence of sections on a connecting rail, for setup guides and tutorials. Steps are ordinary headings, so each one keeps its anchor link and its entry in the table of contents.
+Number a procedure on a connecting rail, for setup guides and tutorials. There are two forms with the same look:
+
+- **Heading steps** turn sections into steps. Use them when steps are long, or when readers find steps in the table of contents and link to them.
+- **Compact steps** number a short list inside a larger section, without adding headings.
+
+### Heading steps
 
 Add the `lumina-steps` class before the first step heading:
 
@@ -5839,17 +5968,44 @@ Configure Sphinx
 
 The marked heading and every following heading at the same level become steps, up to the end of the parent section. Put the steps under their own heading, as above, so the sections after them stay unnumbered. Steps can hold any content, including tabs, code blocks, and admonitions.
 
-### Install the theme
+#### Install the theme
 
 Add `sphinx-lumina-theme` to your docs dependencies.
 
-### Configure Sphinx
+#### Configure Sphinx
 
 Set `html_theme = "lumina"` in `conf.py`.
 
-### Build the docs
+#### Build the docs
 
 Run `sphinx-build docs docs/_build/html` and open `index.html`.
+
+### Compact steps
+
+Use the sphinx-design `steps` directive (sphinx-design 0.8 or later). Each `step` takes a short title and a body:
+
+1. ### Install the theme
+
+   Run `pip install sphinx-lumina-theme`.
+2. ### Enable it
+
+   Set `html_theme = "lumina"` in `conf.py`.
+3. ### Build the docs
+
+   Run `sphinx-build docs docs/_build/html`.
+
+The MyST syntax:
+
+```markdown
+::::{steps}
+:::{step} Install the theme
+Run `pip install sphinx-lumina-theme`.
+:::
+:::{step} Enable it
+Set `html_theme = "lumina"` in `conf.py`.
+:::
+::::
+```
 
 ## Inline Formatting
 

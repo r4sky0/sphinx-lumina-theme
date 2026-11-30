@@ -118,3 +118,64 @@ Hidden content here.
 Expanded content here.
 :::
 ```
+
+## Accordions
+
+Group dropdowns with `accordion` so that opening one closes the others. Requires sphinx-design 0.8 or later.
+
+### Which Python versions are supported?
+
+Python 3.12 and later.
+
+### Does Lumina work on Read the Docs?
+
+Yes. Lumina picks up the canonical URL and version list that Read the Docs provides.
+
+### Can I use my own fonts?
+
+Yes. Set the `--lumina-font-sans` and `--lumina-font-mono` tokens.
+
+Add `:flush:` to drop the outer border, for an accordion that sits directly in the page:
+
+### First question
+
+The answer to the first question.
+
+### Second question
+
+The answer to the second question.
+
+The MyST syntax:
+
+```markdown
+::::{accordion}
+:::{dropdown} First question
+Answer.
+:::
+:::{dropdown} Second question
+Answer.
+:::
+::::
+```
+
+## Asides
+
+An `aside` floats a short note beside the text that follows it, for context the reader can skip. Requires sphinx-design 0.8 or later.
+
+### Why a float?
+
+An aside sits next to the paragraph it relates to instead of interrupting it.
+
+Lumina keeps the reading column at a comfortable width, so an aside takes a third of it by default and the text wraps around it. On narrow screens the aside spans the full width above the text instead. Use `:align: left` to float it on the other side and `:width:` (`25%`, `33%`, or `50%`) to change its size.
+
+Keep asides short. A long aside pushes the following content far down on small screens, and an admonition is usually the better choice for anything the reader must not miss.
+
+The MyST syntax:
+
+```markdown
+:::{aside} Title
+:align: right
+:width: 33%
+Short note.
+:::
+```

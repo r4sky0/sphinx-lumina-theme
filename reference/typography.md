@@ -27,7 +27,12 @@ The MyST syntax:
 
 ## Steps
 
-Number a sequence of sections on a connecting rail, for setup guides and tutorials. Steps are ordinary headings, so each one keeps its anchor link and its entry in the table of contents.
+Number a procedure on a connecting rail, for setup guides and tutorials. There are two forms with the same look:
+
+- **Heading steps** turn sections into steps. Use them when steps are long, or when readers find steps in the table of contents and link to them.
+- **Compact steps** number a short list inside a larger section, without adding headings.
+
+### Heading steps
 
 Add the `lumina-steps` class before the first step heading:
 
@@ -61,17 +66,44 @@ Configure Sphinx
 
 The marked heading and every following heading at the same level become steps, up to the end of the parent section. Put the steps under their own heading, as above, so the sections after them stay unnumbered. Steps can hold any content, including tabs, code blocks, and admonitions.
 
-### Install the theme
+#### Install the theme
 
 Add `sphinx-lumina-theme` to your docs dependencies.
 
-### Configure Sphinx
+#### Configure Sphinx
 
 Set `html_theme = "lumina"` in `conf.py`.
 
-### Build the docs
+#### Build the docs
 
 Run `sphinx-build docs docs/_build/html` and open `index.html`.
+
+### Compact steps
+
+Use the sphinx-design `steps` directive (sphinx-design 0.8 or later). Each `step` takes a short title and a body:
+
+1. ### Install the theme
+
+   Run `pip install sphinx-lumina-theme`.
+2. ### Enable it
+
+   Set `html_theme = "lumina"` in `conf.py`.
+3. ### Build the docs
+
+   Run `sphinx-build docs docs/_build/html`.
+
+The MyST syntax:
+
+```markdown
+::::{steps}
+:::{step} Install the theme
+Run `pip install sphinx-lumina-theme`.
+:::
+:::{step} Enable it
+Set `html_theme = "lumina"` in `conf.py`.
+:::
+::::
+```
 
 ## Inline Formatting
 

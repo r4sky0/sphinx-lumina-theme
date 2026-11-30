@@ -22,12 +22,10 @@ The equation $E = mc^2$ is inline math.
 Standalone equations centered on their own line.
 
 $$
-
 \int_{-\infty}^{\infty} e^{-x^2} \, dx = \sqrt{\pi}
 $$
 
 $$
-
 \sum_{n=1}^{\infty} \frac{1}{n^2} = \frac{\pi^2}{6}
 $$
 
@@ -89,7 +87,6 @@ Maxwell’s equations [(3)](#equation-maxwell) describe classical electromagneti
 ## Piecewise Functions
 
 $$
-
 f(x) = \begin{cases}
 x^2 & \text{if } x \geq 0 \\
 -x & \text{if } x < 0
@@ -110,7 +107,6 @@ $$
 ## Matrix Notation
 
 $$
-
 A = \begin{pmatrix}
 a_{11} & a_{12} & a_{13} \\
 a_{21} & a_{22} & a_{23} \\
@@ -129,12 +125,10 @@ Different bracket styles:
 ## Limits and Series
 
 $$
-
 \lim_{n \to \infty} \left(1 + \frac{1}{n}\right)^n = e
 $$
 
 $$
-
 \prod_{i=1}^{n} x_i = x_1 \cdot x_2 \cdots x_n
 $$
 
