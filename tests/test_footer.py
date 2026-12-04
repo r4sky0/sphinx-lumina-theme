@@ -3,7 +3,6 @@
 from bs4 import BeautifulSoup
 from conftest import SAMPLE_DOCS, sphinx_app
 
-SPHINX_LINK = 'a[href="https://www.sphinx-doc.org/"]'
 LUMINA_LINK = 'a[href="https://github.com/r4sky0/sphinx-lumina-theme"]'
 
 
@@ -13,37 +12,31 @@ def _page(tmp_path, page="intro.html", **confoverrides):
     return BeautifulSoup((tmp_path / page).read_text(), "html.parser")
 
 
-def test_footer_shows_copyright_and_sidebar_credits_both(tmp_path):
+def test_footer_shows_copyright(tmp_path):
     soup = _page(tmp_path, copyright="2026, Example Org")
     footer = soup.select_one("main footer")
     assert "© 2026, Example Org" in footer.get_text()
     assert footer.select_one("nav")  # prev/next still shown by default
-    assert not footer.select_one(SPHINX_LINK)
-
-    for credit in soup.select(".lumina-sidebar-footer"):
-        assert " ".join(credit.get_text().split()).startswith(
-            "Built with Sphinx & Lumina"
-        )
-        assert credit.select_one(SPHINX_LINK) and credit.select_one(LUMINA_LINK)
 
 
-def test_html_show_flags_hide_copyright_and_sphinx_credit(tmp_path):
-    soup = _page(
-        tmp_path,
-        copyright="2026, Example Org",
-        html_show_copyright=False,
-        html_show_sphinx=False,
-    )
+def test_html_show_copyright_false_hides_copyright(tmp_path):
+    soup = _page(tmp_path, copyright="2026, Example Org", html_show_copyright=False)
     assert "Example Org" not in soup.select_one("main footer").get_text()
-    assert not soup.select_one(SPHINX_LINK)
-    assert soup.select_one(f".lumina-sidebar-footer {LUMINA_LINK}")
 
 
-def test_sidebar_credit_without_lumina_attribution(tmp_path):
+def test_sidebar_credit_is_lumina_only(tmp_path):
+    soup = _page(tmp_path)
+    credits = soup.select(".lumina-sidebar-footer")
+    assert credits
+    for credit in credits:
+        assert " ".join(credit.get_text().split()).startswith("Built with Lumina v")
+        assert credit.select_one(LUMINA_LINK)
+    assert not soup.select_one('a[href="https://www.sphinx-doc.org/"]')
+
+
+def test_show_attribution_false_hides_sidebar_credit(tmp_path):
     soup = _page(tmp_path, **{"html_theme_options.show_attribution": "false"})
-    credit = soup.select_one(".lumina-sidebar-footer")
-    assert " ".join(credit.get_text().split()) == "Built with Sphinx"
-    assert not credit.select_one(LUMINA_LINK)
+    assert not soup.select_one(".lumina-sidebar-footer")
 
 
 def test_footer_omitted_when_empty(tmp_path):
