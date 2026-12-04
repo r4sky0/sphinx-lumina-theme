@@ -1064,9 +1064,6 @@ a.headerlink[data-tooltip].lumina-tooltip-visible::after {
 }
 
 .lumina-sidebar-footer a {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.25rem;
   color: var(--lumina-text-muted);
   text-decoration: none;
   transition: color 0.15s;
@@ -1074,12 +1071,6 @@ a.headerlink[data-tooltip].lumina-tooltip-visible::after {
 
 .lumina-sidebar-footer a:hover {
   color: var(--lumina-accent);
-}
-
-.lumina-sidebar-footer-icon {
-  width: 0.75rem;
-  height: 0.75rem;
-  flex-shrink: 0;
 }
 
 .lumina-sidebar-footer-version {
