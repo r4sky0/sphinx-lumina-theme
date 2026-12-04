@@ -128,7 +128,9 @@ def test_rtl_layout_mirrors(page: Page, rtl_server: str):
     assert dot["x"] > nav["x"] + nav["width"] / 2
 
     assert page.evaluate("document.documentElement.scrollWidth === innerWidth")
-    expect(page.locator("footer nav .inline-block").first).to_have_css("scale", "-1 1")
+    expect(page.locator("footer nav .lumina-page-nav-arrow").first).to_have_css(
+        "scale", "-1 1"
+    )
 
     page.goto(f"{rtl_server}/index.html")
     code = page.locator("div.highlight pre").first
