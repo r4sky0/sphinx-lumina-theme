@@ -3,6 +3,8 @@
 > Sphinx Lumina Theme  documentation
 
 
+2026, Lumina contributors
+
 ## Pages in this subsection
 
 - [Reference](index.html.md): Visual showcase and syntax reference for every content type Lumina styles.
