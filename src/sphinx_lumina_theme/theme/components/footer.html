@@ -1,35 +1,45 @@
-<footer class="mt-10 border-t border-lumina-border pt-6">
-    {# Prev/Next navigation #}
-    {% if prev or next %}
-        <nav class="flex justify-between gap-4 mb-8"
-             aria-label="{{ _('Page navigation') }}">
-            {% if prev %}
-                <a href="{{ prev.link }}"
-                   class="group flex flex-col items-start gap-1 rounded-lg border border-lumina-border p-4 no-underline hover:border-lumina-accent hover:bg-lumina-bg-secondary active:bg-lumina-accent-light transition-colors duration-150 flex-1">
-                    <span class="text-xs text-lumina-text-muted">{{ _("Previous") }}</span>
-                    <span class="text-sm font-medium text-lumina-text group-hover:text-lumina-accent transition-colors"><span class="inline-block rtl:-scale-x-100">←</span> {{ prev.title }}</span>
-                </a>
-            {% else %}
-                <div class="flex-1"></div>
-            {% endif %}
-            {% if next %}
-                <a href="{{ next.link }}"
-                   class="group flex flex-col items-end gap-1 rounded-lg border border-lumina-border p-4 no-underline hover:border-lumina-accent hover:bg-lumina-bg-secondary active:bg-lumina-accent-light transition-colors duration-150 flex-1">
-                    <span class="text-xs text-lumina-text-muted">{{ _("Next") }}</span>
-                    <span class="text-sm font-medium text-lumina-text group-hover:text-lumina-accent transition-colors">{{ next.title }} <span class="inline-block rtl:-scale-x-100">→</span></span>
-                </a>
-            {% endif %}
-        </nav>
-    {% endif %}
-    {# Last updated #}
-    {% if last_updated %}
-        <p class="mb-4 flex items-center gap-1.5 text-xs text-lumina-text-muted">
-            {{ lumina_icon("clock", size=14, css_class="shrink-0") }}
-            {{ _("Last updated") }} <time>{{ last_updated }}</time>
-        </p>
-    {% endif %}
-    {# Footer text #}
-    {% if theme_footer_text and theme_footer_text != "" %}
-        <div class="text-center text-sm text-lumina-text-muted pb-6">{{ theme_footer_text }}</div>
-    {% endif %}
-</footer>
+{% set has_nav = theme_show_prev_next == "true" and (prev or next) %}
+{% set has_copyright = show_copyright and copyright %}
+{% set has_meta = last_updated or theme_footer_text or has_copyright %}
+{% if has_nav or has_meta %}
+    <footer class="lumina-page-footer">
+        {% if has_nav %}
+            <nav class="lumina-page-nav" aria-label="{{ _('Page navigation') }}">
+                {% if prev %}
+                    <a href="{{ prev.link }}" rel="prev" class="group lumina-page-nav-prev">
+                        <span class="lumina-page-nav-label">{{ _("Previous") }}</span>
+                        <span class="lumina-page-nav-title">
+                            {{ lumina_icon("arrow-left", size=16, stroke_width=2, css_class="lumina-page-nav-arrow rtl:-scale-x-100") }}
+                            <span>{{ prev.title }}</span>
+                        </span>
+                    </a>
+                {% endif %}
+                {% if next %}
+                    <a href="{{ next.link }}" rel="next" class="group lumina-page-nav-next">
+                        <span class="lumina-page-nav-label">{{ _("Next") }}</span>
+                        <span class="lumina-page-nav-title">
+                            <span>{{ next.title }}</span>
+                            {{ lumina_icon("arrow-right", size=16, stroke_width=2, css_class="lumina-page-nav-arrow rtl:-scale-x-100") }}
+                        </span>
+                    </a>
+                {% endif %}
+            </nav>
+        {% endif %}
+        {% if has_meta %}
+            <div class="lumina-page-meta">
+                {% if last_updated %}
+                    <p class="lumina-page-meta-updated">
+                        {{ lumina_icon("clock", size=14, css_class="shrink-0") }}
+                        {{ _("Last updated") }} <time>{{ last_updated }}</time>
+                    </p>
+                {% endif %}
+                {% if has_copyright %}
+                    <p class="lumina-page-meta-copyright">
+                        © {{ copyright if copyright is string else copyright | join(", ") }}
+                    </p>
+                {% endif %}
+                {% if theme_footer_text %}<div class="lumina-page-meta-text">{{ theme_footer_text }}</div>{% endif %}
+            </div>
+        {% endif %}
+    </footer>
+{% endif %}

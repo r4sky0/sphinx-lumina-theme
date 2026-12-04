@@ -128,7 +128,7 @@ Lucide icons are designed on a 24×24 grid with 2-unit-wide strokes. When a Luci
 * - `show_prev_next`
   - string
   - `"true"`
-  - Show or hide previous/next page navigation at the bottom.
+  - Show or hide previous/next page navigation at the bottom. The rest of the page footer stays visible.
 * - `show_attribution`
   - string
   - `"true"`
@@ -371,6 +371,15 @@ These options enable the "Edit on GitHub" link in the table of contents sidebar.
   - Custom text displayed in the page footer.
 ```
 
+The page footer also shows Sphinx's own `copyright` value. It is a standard `conf.py` setting, not a theme option:
+
+```python
+copyright = "2026, Your Name"
+html_show_copyright = True  # set to False to hide the copyright line
+```
+
+The footer text, copyright, and "Last updated" date appear even when `show_prev_next` is `"false"`.
+
 ### SEO and social previews
 
 See {doc}`/guides/seo` for the full picture, including per-page front-matter overrides and the `html_baseurl` requirement for canonical URLs and the sitemap.
@@ -581,7 +590,7 @@ html_theme_options = {
     "social_links": [
         {"icon": "github", "url": "https://github.com/you/project"},
     ],
-    "footer_text": "Built with Sphinx and Lumina.",
+    "footer_text": "Content licensed under CC BY 4.0.",
 }
 ```
 

@@ -4,6 +4,7 @@ from sphinx_lumina_theme import __version__
 
 project = "Sphinx Lumina Theme"
 html_short_title = "Lumina"
+copyright = "%Y, Lumina contributors"
 extensions = [
     "myst_parser",
     "sphinx_design",

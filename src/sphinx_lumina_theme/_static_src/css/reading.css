@@ -182,9 +182,6 @@ div.highlight pre, pre.highlight { padding: 1.125rem 3rem 1.125rem 1.25rem; font
 .lumina-toc-nav > ul > li > ul { padding-inline-start: 0; }
 .lumina-toc-nav ul ul a { font-size: 0.8125rem; padding-block: 0.4375rem; }
 .lumina-toc-nav a.lumina-toc-active { color: var(--lumina-link); }
-#lumina-content footer { margin-top: 2.5rem; }
-#lumina-content footer nav a { border: 0; padding-inline: 0; background: transparent; }
-#lumina-content footer nav a:hover { background: transparent; }
 #lumina-search-modal > .relative { background: var(--lumina-floating-bg); }
 #lumina-search-modal .text-lumina-accent { color: var(--lumina-link); }
 #lumina-search-modal .bg-lumina-accent { background: var(--lumina-link); color: var(--lumina-bg); opacity: 1; }

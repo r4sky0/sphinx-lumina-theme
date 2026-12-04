@@ -250,16 +250,11 @@
 
                 </div>
             </article>
-            {% if theme_show_prev_next == "true" %}
+            <div data-pagefind-ignore>
 
-                <div data-pagefind-ignore>
+                {% include "components/footer.html" %}
 
-                    {% include "components/footer.html" %}
-
-                </div>
-
-
-            {% endif %}
+            </div>
         </main>
         {% if theme_show_toc == "true" %}
             <aside id="lumina-toc">
