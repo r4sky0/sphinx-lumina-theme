@@ -7,13 +7,13 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <meta property="article:modified_time" content="2026-12-04T07:14:34+00:00" />
+    <meta property="article:modified_time" content="2026-12-04T07:15:37+00:00" />
 <link rel="alternate" type="text/markdown" href="configuration.html.md">
 <link rel="describedby" href="llms.txt">
     <title>Configuration &#8212; Sphinx Lumina Theme  documentation</title>
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=91618d8e" />
     <link id="pygments_dark_css" media="(prefers-color-scheme: dark)" rel="stylesheet" type="text/css" href="../_static/pygments_dark.css?v=4f7d4ba8" />
-    <link rel="stylesheet" type="text/css" href="../_static/lumina.css?v=95c3a25e" />
+    <link rel="stylesheet" type="text/css" href="../_static/lumina.css?v=78806935" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx_js.css" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
@@ -533,19 +533,21 @@
 
         
 
-
     <div class="lumina-sidebar-footer">
         Built with
-        
-            <a href="https://www.sphinx-doc.org/" target="_blank" rel="noopener">Sphinx</a>
-        
-        &amp;
-        
-            <a href="https://github.com/r4sky0/sphinx-lumina-theme"
-               target="_blank"
-               rel="noopener">Lumina</a>
-            <span class="lumina-sidebar-footer-version">v2.24.0</span>
-        
+        <a href="https://github.com/r4sky0/sphinx-lumina-theme"
+           target="_blank"
+           rel="noopener">
+            <svg class="lumina-sidebar-footer-icon"
+                 viewBox="0 0 32 32"
+                 fill="none"
+                 aria-hidden="true">
+                <path d="M16 3L28 27H4L16 3Z" stroke="currentColor" stroke-width="2.5" fill="none" />
+                <path d="M16 10L8 27H16" fill="currentColor" opacity="0.15" />
+                <path d="M16 10L24 27H16" fill="currentColor" opacity="0.3" />
+            </svg>
+        Lumina</a>
+        <span class="lumina-sidebar-footer-version">v2.24.0</span>
     </div>
 
 
@@ -726,19 +728,21 @@
 
                 
 
-
     <div class="lumina-sidebar-footer">
         Built with
-        
-            <a href="https://www.sphinx-doc.org/" target="_blank" rel="noopener">Sphinx</a>
-        
-        &amp;
-        
-            <a href="https://github.com/r4sky0/sphinx-lumina-theme"
-               target="_blank"
-               rel="noopener">Lumina</a>
-            <span class="lumina-sidebar-footer-version">v2.24.0</span>
-        
+        <a href="https://github.com/r4sky0/sphinx-lumina-theme"
+           target="_blank"
+           rel="noopener">
+            <svg class="lumina-sidebar-footer-icon"
+                 viewBox="0 0 32 32"
+                 fill="none"
+                 aria-hidden="true">
+                <path d="M16 3L28 27H4L16 3Z" stroke="currentColor" stroke-width="2.5" fill="none" />
+                <path d="M16 10L8 27H16" fill="currentColor" opacity="0.15" />
+                <path d="M16 10L24 27H16" fill="currentColor" opacity="0.3" />
+            </svg>
+        Lumina</a>
+        <span class="lumina-sidebar-footer-version">v2.24.0</span>
     </div>
 
 
@@ -1013,7 +1017,7 @@ Lucide icons are designed on a 24×24 grid with 2-unit-wide strokes. When a Luci
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">show_attribution</span></code></p></td>
 <td><p>string</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">&quot;true&quot;</span></code></p></td>
-<td><p>Show or hide the Lumina part of the “Built with Sphinx &amp; Lumina” credit in the sidebar footer. <code class="docutils literal notranslate"><span class="pre">html_show_sphinx</span></code> controls the Sphinx part.</p></td>
+<td><p>Show or hide the “Built with Lumina” attribution link in the sidebar footer.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">show_back_to_top</span></code></p></td>
 <td><p>string</p></td>
@@ -1336,10 +1340,9 @@ Lucide icons are designed on a 24×24 grid with 2-unit-wide strokes. When a Luci
 </tr>
 </tbody>
 </table>
-<p>The page footer also shows Sphinx’s own <code class="docutils literal notranslate"><span class="pre">copyright</span></code> value, and the sidebar credit reads “Built with Sphinx &amp; Lumina”. The Sphinx parts are standard <code class="docutils literal notranslate"><span class="pre">conf.py</span></code> settings, not theme options:</p>
+<p>The page footer also shows Sphinx’s own <code class="docutils literal notranslate"><span class="pre">copyright</span></code> value. It is a standard <code class="docutils literal notranslate"><span class="pre">conf.py</span></code> setting, not a theme option:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">copyright</span> <span class="o">=</span> <span class="s2">&quot;2026, Your Name&quot;</span>
 <span class="n">html_show_copyright</span> <span class="o">=</span> <span class="kc">True</span>  <span class="c1"># set to False to hide the copyright line</span>
-<span class="n">html_show_sphinx</span> <span class="o">=</span> <span class="kc">True</span>  <span class="c1"># set to False to drop &quot;Sphinx&quot; from the sidebar credit</span>
 </pre></div>
 </div>
 <p>The footer text, copyright, and “Last updated” date appear even when <code class="docutils literal notranslate"><span class="pre">show_prev_next</span></code> is <code class="docutils literal notranslate"><span class="pre">&quot;false&quot;</span></code>.</p>

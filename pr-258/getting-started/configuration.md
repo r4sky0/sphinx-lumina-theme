@@ -55,7 +55,7 @@ All options go in `html_theme_options` in your `conf.py`. Every option has a sen
 | `show_toc`         | string | `"true"`  | Show or hide the right-side page table of contents.                                                                                                                                                                                                                                                                    |
 | `show_breadcrumbs` | string | `"true"`  | Show or hide the breadcrumb trail above the content. It is never shown on the root page; hide it on any other page with `hide_breadcrumbs: true` in the front matter.                                                                                                                                                  |
 | `show_prev_next`   | string | `"true"`  | Show or hide previous/next page navigation at the bottom. The rest of the page footer stays visible.                                                                                                                                                                                                                   |
-| `show_attribution` | string | `"true"`  | Show or hide the Lumina part of the “Built with Sphinx & Lumina” credit in the sidebar footer. `html_show_sphinx` controls the Sphinx part.                                                                                                                                                                            |
+| `show_attribution` | string | `"true"`  | Show or hide the “Built with Lumina” attribution link in the sidebar footer.                                                                                                                                                                                                                                           |
 | `show_back_to_top` | string | `"true"`  | Show or hide the back-to-top button that appears when scrolling up.                                                                                                                                                                                                                                                    |
 
 ### Code Blocks
@@ -173,12 +173,11 @@ These options enable the “Edit on GitHub” link in the table of contents side
 | `social_links` | list   | `[]`      | Icon links in the header. Each item needs a `url` plus an `icon` (`"github"` or any [Lucide icon](../reference/icons.md) name) or an `image` (a static path or URL). Optional `label` sets the tooltip and accessible name. See [Navigation](../guides/navigation.md). |
 | `footer_text`  | string | `""`      | Custom text displayed in the page footer.                                                                                                                                                                                                                                                                        |
 
-The page footer also shows Sphinx’s own `copyright` value, and the sidebar credit reads “Built with Sphinx & Lumina”. The Sphinx parts are standard `conf.py` settings, not theme options:
+The page footer also shows Sphinx’s own `copyright` value. It is a standard `conf.py` setting, not a theme option:
 
 ```python
 copyright = "2026, Your Name"
 html_show_copyright = True  # set to False to hide the copyright line
-html_show_sphinx = True  # set to False to drop "Sphinx" from the sidebar credit
 ```
 
 The footer text, copyright, and “Last updated” date appear even when `show_prev_next` is `"false"`.
