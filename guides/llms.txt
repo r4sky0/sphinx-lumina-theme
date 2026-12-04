@@ -3,6 +3,8 @@
 > Sphinx Lumina Theme  documentation
 
 
+2026, Lumina contributors
+
 ## Pages in this subsection
 
 - [Guides](index.html.md): Go deeper with Lumina — search, styling, navigation, and development workflows.

@@ -3,6 +3,8 @@
 > Sphinx Lumina Theme  documentation
 
 
+2026, Lumina contributors
+
 ## Pages in this subsection
 
 - [Contributing](index.html.md): How to set up a development environment and contribute to the Sphinx Lumina Theme.

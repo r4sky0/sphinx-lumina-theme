@@ -3,6 +3,8 @@
 > Sphinx Lumina Theme  documentation
 
 
+2026, Lumina contributors
+
 ## Pages in this subsection
 
 - [Extensions](index.html.md): Lumina is designed to work with extensions that target standard Sphinx output. These are the ones we...

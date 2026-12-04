@@ -3,6 +3,8 @@
 > Sphinx Lumina Theme  documentation
 
 
+2026, Lumina contributors
+
 ## Pages in this subsection
 
 - [Getting Started](index.html.md): Get Lumina running in your Sphinx project in under five minutes.

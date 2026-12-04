@@ -3,6 +3,8 @@
 > Sphinx Lumina Theme  documentation
 
 
+2026, Lumina contributors
+
 ## Pages
 
 - [Sphinx Lumina Theme](index.html.md): Main documentation page
