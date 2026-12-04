@@ -2,6 +2,15 @@
 
 <!-- releases -->
 
+## v2.25.0 (2026-12-04)
+
+### Features
+
+- **footer**: Show copyright and restyle the page footer
+  ([#258](https://github.com/r4sky0/sphinx-lumina-theme/pull/258),
+  [`214269f`](https://github.com/r4sky0/sphinx-lumina-theme/commit/214269fac0c0cfb3b5bfe937ad9598694600a8f1))
+
+
 ## v2.24.0 (2026-11-30)
 
 ### Features
