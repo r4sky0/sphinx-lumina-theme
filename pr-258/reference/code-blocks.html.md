@@ -301,7 +301,7 @@ from sphinx_lumina_theme import __version__
 
 project = "Sphinx Lumina Theme"
 html_short_title = "Lumina"
-copyright = "Lumina contributors"
+copyright = "%Y, Lumina contributors"
 extensions = [
 ```
 
