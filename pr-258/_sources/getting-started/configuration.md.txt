@@ -132,7 +132,7 @@ Lucide icons are designed on a 24×24 grid with 2-unit-wide strokes. When a Luci
 * - `show_attribution`
   - string
   - `"true"`
-  - Show or hide the "Built with Lumina" attribution link in the sidebar footer.
+  - Show or hide the Lumina part of the "Built with Sphinx & Lumina" credit in the sidebar footer. `html_show_sphinx` controls the Sphinx part.
 * - `show_back_to_top`
   - string
   - `"true"`
@@ -371,12 +371,12 @@ These options enable the "Edit on GitHub" link in the table of contents sidebar.
   - Custom text displayed in the page footer.
 ```
 
-The page footer also shows Sphinx's own `copyright` value and a "Built with Sphinx" credit. They are standard `conf.py` settings, not theme options:
+The page footer also shows Sphinx's own `copyright` value, and the sidebar credit reads "Built with Sphinx & Lumina". The Sphinx parts are standard `conf.py` settings, not theme options:
 
 ```python
 copyright = "2026, Your Name"
 html_show_copyright = True  # set to False to hide the copyright line
-html_show_sphinx = True  # set to False to hide the Sphinx credit
+html_show_sphinx = True  # set to False to drop "Sphinx" from the sidebar credit
 ```
 
 The footer text, copyright, and "Last updated" date appear even when `show_prev_next` is `"false"`.
@@ -591,7 +591,7 @@ html_theme_options = {
     "social_links": [
         {"icon": "github", "url": "https://github.com/you/project"},
     ],
-    "footer_text": "Built with Sphinx and Lumina.",
+    "footer_text": "Content licensed under CC BY 4.0.",
 }
 ```
 
