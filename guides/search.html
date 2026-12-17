@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <meta property="article:modified_time" content="2026-11-07T15:34:09+00:00" />
+    <meta property="article:modified_time" content="2026-12-17T11:25:22+00:00" />
 <link rel="alternate" type="text/markdown" href="search.html.md">
 <link rel="describedby" href="llms.txt">
     <title>Search &#8212; Sphinx Lumina Theme  documentation</title>
@@ -23,7 +23,7 @@
     <script defer="defer" src="../_static/clipboard.min.js?v=a7894cd8"></script>
     <script defer="defer" src="../_static/copybutton.js?v=f281be69"></script>
     <script defer="defer" data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
-    <script defer="defer" src="../_static/lumina.js?v=0e982811"></script>
+    <script defer="defer" src="../_static/lumina.js?v=2926d331"></script>
     <link rel="canonical" href="https://r4sky0.github.io/sphinx-lumina-theme/guides/search.html" />
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
@@ -83,7 +83,7 @@
             <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Sphinx Lumina Theme", "item": "https://r4sky0.github.io/sphinx-lumina-theme/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://r4sky0.github.io/sphinx-lumina-theme/guides/index.html"}, {"@type": "ListItem", "position": 3, "name": "Search", "item": "https://r4sky0.github.io/sphinx-lumina-theme/guides/search.html"}]}</script>
         
         
-            <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Search", "author": {"@type": "Person", "name": "Sphinx Lumina Theme"}, "publisher": {"@type": "Organization", "name": "Sphinx Lumina Theme", "logo": {"@type": "ImageObject", "url": "https://r4sky0.github.io/sphinx-lumina-theme/_static/logo-square.png"}}, "description": "Configure how readers search your documentation: Pagefind for fast client-side search with section filters and heading results, or Sphinx’s built-in search.", "url": "https://r4sky0.github.io/sphinx-lumina-theme/guides/search.html", "mainEntityOfPage": "https://r4sky0.github.io/sphinx-lumina-theme/guides/search.html", "image": "https://r4sky0.github.io/sphinx-lumina-theme/_static/og-card.png", "datePublished": "2026-11-07T00:00:00+00:00", "dateModified": "2026-11-07T00:00:00+00:00"}</script>
+            <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Search", "author": {"@type": "Person", "name": "Sphinx Lumina Theme"}, "publisher": {"@type": "Organization", "name": "Sphinx Lumina Theme", "logo": {"@type": "ImageObject", "url": "https://r4sky0.github.io/sphinx-lumina-theme/_static/logo-square.png"}}, "description": "Configure how readers search your documentation: Pagefind for fast client-side search with section filters and heading results, or Sphinx’s built-in search.", "url": "https://r4sky0.github.io/sphinx-lumina-theme/guides/search.html", "mainEntityOfPage": "https://r4sky0.github.io/sphinx-lumina-theme/guides/search.html", "image": "https://r4sky0.github.io/sphinx-lumina-theme/_static/og-card.png", "datePublished": "2026-12-17T00:00:00+00:00", "dateModified": "2026-12-17T00:00:00+00:00"}</script>
         
         
     
@@ -916,8 +916,10 @@ such as <code class="docutils literal notranslate"><span class="pre">guides/sear
 </div>
 </div>
 <p>The built-in search works without any additional setup. It searches all pages
-and does not provide section filters or heading results in the dialog. If
-Pagefind cannot load or a query fails, Lumina offers a link to this search page.</p>
+and does not provide section filters or heading results in the dialog.
+If some Pagefind results fail to load, Lumina shows the results it received.
+If Pagefind cannot load or the entire query fails, Lumina offers a link to
+the built-in search page.</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p><strong>Search during development:</strong> Pagefind indexes your content during full builds. During live preview with <code class="docutils literal notranslate"><span class="pre">sphinx-autobuild</span></code>, search may not be available. Use <kbd class="kbd docutils literal notranslate">⌘F</kbd> / <kbd class="kbd docutils literal notranslate">Ctrl</kbd>+<kbd class="kbd docutils literal notranslate">F</kbd> for in-page search instead.</p>
@@ -964,7 +966,7 @@ Pagefind cannot load or a query fails, Lumina offers a link to this search page.
                 
                     <p class="lumina-page-meta-updated">
                         <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0" aria-hidden="true"><circle cx="12" cy="12" r="10" /><path d="M12 6v6l4 2" /></svg>
-                        Last updated <time>November 7, 2026</time>
+                        Last updated <time>December 17, 2026</time>
                     </p>
                 
                 
@@ -1110,7 +1112,7 @@ Pagefind cannot load or a query fails, Lumina offers a link to this search page.
                        data-search-result
                        class="flex flex-col gap-1 rounded-lg px-3 py-2.5 no-underline transition-colors focus-visible:outline-2 focus-visible:outline-lumina-accent"
                        :class="[index === selectedIndex ? 'bg-lumina-accent-light text-lumina-accent' : 'hover:bg-lumina-bg-secondary text-lumina-text', result.isHeading ? 'ms-4 border-s border-lumina-border' : 'mt-1']"
-                       @click="rememberQuery()"
+                       @click="rememberQuery(result.url, $event)"
                        @mouseenter="selectedIndex = index"
                        @focus="selectedIndex = index">
                         <template x-if="result.breadcrumb">

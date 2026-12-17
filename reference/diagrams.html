@@ -381,7 +381,7 @@ mermaid.initialize(
 
 window.addEventListener("load", load);
 window.runMermaid = runMermaid;</script>
-    <script defer="defer" src="../_static/lumina.js?v=0e982811"></script>
+    <script defer="defer" src="../_static/lumina.js?v=2926d331"></script>
     <link rel="canonical" href="https://r4sky0.github.io/sphinx-lumina-theme/reference/diagrams.html" />
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
@@ -1758,7 +1758,7 @@ mindmap
                        data-search-result
                        class="flex flex-col gap-1 rounded-lg px-3 py-2.5 no-underline transition-colors focus-visible:outline-2 focus-visible:outline-lumina-accent"
                        :class="[index === selectedIndex ? 'bg-lumina-accent-light text-lumina-accent' : 'hover:bg-lumina-bg-secondary text-lumina-text', result.isHeading ? 'ms-4 border-s border-lumina-border' : 'mt-1']"
-                       @click="rememberQuery()"
+                       @click="rememberQuery(result.url, $event)"
                        @mouseenter="selectedIndex = index"
                        @focus="selectedIndex = index">
                         <template x-if="result.breadcrumb">

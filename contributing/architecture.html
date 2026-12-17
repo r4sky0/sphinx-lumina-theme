@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <meta property="article:modified_time" content="2026-11-28T13:57:48+00:00" />
+    <meta property="article:modified_time" content="2026-12-17T11:25:22+00:00" />
 <link rel="alternate" type="text/markdown" href="architecture.html.md">
 <link rel="describedby" href="llms.txt">
     <title>Architecture &#8212; Sphinx Lumina Theme  documentation</title>
@@ -23,7 +23,7 @@
     <script defer="defer" src="../_static/clipboard.min.js?v=a7894cd8"></script>
     <script defer="defer" src="../_static/copybutton.js?v=f281be69"></script>
     <script defer="defer" data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
-    <script defer="defer" src="../_static/lumina.js?v=0e982811"></script>
+    <script defer="defer" src="../_static/lumina.js?v=2926d331"></script>
     <link rel="canonical" href="https://r4sky0.github.io/sphinx-lumina-theme/contributing/architecture.html" />
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
@@ -83,7 +83,7 @@
             <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Sphinx Lumina Theme", "item": "https://r4sky0.github.io/sphinx-lumina-theme/"}, {"@type": "ListItem", "position": 2, "name": "Contributing", "item": "https://r4sky0.github.io/sphinx-lumina-theme/contributing/index.html"}, {"@type": "ListItem", "position": 3, "name": "Architecture", "item": "https://r4sky0.github.io/sphinx-lumina-theme/contributing/architecture.html"}]}</script>
         
         
-            <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Architecture", "author": {"@type": "Person", "name": "Sphinx Lumina Theme"}, "publisher": {"@type": "Organization", "name": "Sphinx Lumina Theme", "logo": {"@type": "ImageObject", "url": "https://r4sky0.github.io/sphinx-lumina-theme/_static/logo-square.png"}}, "description": "How the Sphinx Lumina Theme is structured internally.", "url": "https://r4sky0.github.io/sphinx-lumina-theme/contributing/architecture.html", "mainEntityOfPage": "https://r4sky0.github.io/sphinx-lumina-theme/contributing/architecture.html", "image": "https://r4sky0.github.io/sphinx-lumina-theme/_static/og-card.png", "datePublished": "2026-11-28T00:00:00+00:00", "dateModified": "2026-11-28T00:00:00+00:00"}</script>
+            <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Architecture", "author": {"@type": "Person", "name": "Sphinx Lumina Theme"}, "publisher": {"@type": "Organization", "name": "Sphinx Lumina Theme", "logo": {"@type": "ImageObject", "url": "https://r4sky0.github.io/sphinx-lumina-theme/_static/logo-square.png"}}, "description": "How the Sphinx Lumina Theme is structured internally.", "url": "https://r4sky0.github.io/sphinx-lumina-theme/contributing/architecture.html", "mainEntityOfPage": "https://r4sky0.github.io/sphinx-lumina-theme/contributing/architecture.html", "image": "https://r4sky0.github.io/sphinx-lumina-theme/_static/og-card.png", "datePublished": "2026-12-17T00:00:00+00:00", "dateModified": "2026-12-17T00:00:00+00:00"}</script>
         
         
     
@@ -849,14 +849,18 @@ for Pagefind’s sub-results. Existing section IDs and permalink URLs stay intac
 The <code class="docutils literal notranslate"><span class="pre">build-finished</span></code> hook indexes the rendered HTML as before.</p>
 <p>The <code class="docutils literal notranslate"><span class="pre">searchModal</span></code> Alpine component loads available filters from Pagefind and
 keys its bounded cache by query and scope. Request IDs discard outdated
-responses, including responses arriving after the dialog closes. The dialog
-lists up to ten pages with up to three heading links per page; all links share
-one keyboard navigation sequence. Excerpts are sanitized before rendering.</p>
+responses, including responses arriving after the dialog closes. Enter runs
+the current query immediately or waits for the matching request in progress.
+The dialog lists up to ten pages with up to three heading links per page.
+All links share one keyboard navigation sequence. Excerpts are sanitized
+before rendering.</p>
 <p>Opening a result stores the query under <code class="docutils literal notranslate"><span class="pre">sphinx_highlight_terms</span></code> in
 localStorage, the hand-off Sphinx’s own search page uses. Sphinx’s
 <code class="docutils literal notranslate"><span class="pre">sphinx_highlight.js</span></code> then marks the terms on the next page. A result on the
-current page only changes the hash, so the search modal marks them on
-<code class="docutils literal notranslate"><span class="pre">hashchange</span></code> instead. Sphinx searches only inside <code class="docutils literal notranslate"><span class="pre">div.body</span></code>, so <code class="docutils literal notranslate"><span class="pre">layout.html</span></code>
+current page triggers highlighting on <code class="docutils literal notranslate"><span class="pre">hashchange</span></code>. When the selected heading
+already matches the URL fragment, the dialog closes and marks the terms
+directly because the browser emits no event.</p>
+<p>Sphinx searches only inside <code class="docutils literal notranslate"><span class="pre">div.body</span></code>, so <code class="docutils literal notranslate"><span class="pre">layout.html</span></code>
 and <code class="docutils literal notranslate"><span class="pre">landing.html</span></code> wrap the page content in <code class="docutils literal notranslate"><span class="pre">&lt;div</span> <span class="pre">class=&quot;body&quot;&gt;</span></code> inside
 <code class="docutils literal notranslate"><span class="pre">.lumina-article</span></code>; without it the sidebar, header and hero would be marked too.</p>
 </section>
@@ -929,7 +933,7 @@ uv<span class="w"> </span>run<span class="w"> </span>pytest<span class="w"> </sp
                 
                     <p class="lumina-page-meta-updated">
                         <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0" aria-hidden="true"><circle cx="12" cy="12" r="10" /><path d="M12 6v6l4 2" /></svg>
-                        Last updated <time>November 28, 2026</time>
+                        Last updated <time>December 17, 2026</time>
                     </p>
                 
                 
@@ -1085,7 +1089,7 @@ uv<span class="w"> </span>run<span class="w"> </span>pytest<span class="w"> </sp
                        data-search-result
                        class="flex flex-col gap-1 rounded-lg px-3 py-2.5 no-underline transition-colors focus-visible:outline-2 focus-visible:outline-lumina-accent"
                        :class="[index === selectedIndex ? 'bg-lumina-accent-light text-lumina-accent' : 'hover:bg-lumina-bg-secondary text-lumina-text', result.isHeading ? 'ms-4 border-s border-lumina-border' : 'mt-1']"
-                       @click="rememberQuery()"
+                       @click="rememberQuery(result.url, $event)"
                        @mouseenter="selectedIndex = index"
                        @focus="selectedIndex = index">
                         <template x-if="result.breadcrumb">

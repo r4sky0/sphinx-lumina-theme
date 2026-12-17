@@ -104,15 +104,20 @@ The `build-finished` hook indexes the rendered HTML as before.
 
 The `searchModal` Alpine component loads available filters from Pagefind and
 keys its bounded cache by query and scope. Request IDs discard outdated
-responses, including responses arriving after the dialog closes. The dialog
-lists up to ten pages with up to three heading links per page; all links share
-one keyboard navigation sequence. Excerpts are sanitized before rendering.
+responses, including responses arriving after the dialog closes. Enter runs
+the current query immediately or waits for the matching request in progress.
+The dialog lists up to ten pages with up to three heading links per page.
+All links share one keyboard navigation sequence. Excerpts are sanitized
+before rendering.
 
 Opening a result stores the query under `sphinx_highlight_terms` in
 localStorage, the hand-off Sphinx’s own search page uses. Sphinx’s
 `sphinx_highlight.js` then marks the terms on the next page. A result on the
-current page only changes the hash, so the search modal marks them on
-`hashchange` instead. Sphinx searches only inside `div.body`, so `layout.html`
+current page triggers highlighting on `hashchange`. When the selected heading
+already matches the URL fragment, the dialog closes and marks the terms
+directly because the browser emits no event.
+
+Sphinx searches only inside `div.body`, so `layout.html`
 and `landing.html` wrap the page content in `<div class="body">` inside
 `.lumina-article`; without it the sidebar, header and hero would be marked too.
 
