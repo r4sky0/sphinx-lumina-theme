@@ -4,8 +4,8 @@ import copy
 import glob
 import hashlib
 import os
-import posixpath
 import re
+from html import escape
 from pathlib import Path
 from urllib.parse import urlsplit
 
@@ -186,41 +186,25 @@ def _apply_code_style(app):
     app.builder.dark_highlighter = PygmentsBridge("html", dark)
 
 
-def _build_page_icons(app):
-    """Build a mapping of pagename → icon name from page metadata."""
+def _build_page_icons(app, pagename):
+    """Key icons by the same relative links Sphinx writes in the toctree."""
     icons = {}
-    for pagename, meta in app.env.metadata.items():
+    for docname, meta in app.env.metadata.items():
         icon = meta.get("icon", "")
         if icon:
-            icons[pagename] = icon
+            href = app.builder.get_relative_uri(pagename, docname)
+            icons[escape(href) or "#"] = icon
     return icons
 
 
-def _resolve_href_to_pagename(href, pagename):
-    """Best-effort mapping from a toctree link href back to a Sphinx pagename."""
-    if href == "#" or href == "":
-        return pagename
-    target = re.sub(r"\.html$", "", href)
-    target = re.sub(r"/$", "/index", target)
-    if not target.startswith("/") and "/" in pagename:
-        base = pagename.rsplit("/", 1)[0]
-        target = base + "/" + target
-    return posixpath.normpath(target)
-
-
-def _add_sidebar_icons(toctree_html, page_icons, pagename, get_icon_fn):
+def _add_sidebar_icons(toctree_html, page_icons, get_icon_fn):
     """Post-process toctree HTML to inject icon SVGs into sidebar links."""
     if not page_icons:
         return toctree_html
 
     def _replace_link(match):
         full_match = match.group(0)
-        href = match.group(1)
-        if href == "#" or href == "":
-            icon_name = page_icons.get(pagename, "")
-        else:
-            target = _resolve_href_to_pagename(href, pagename)
-            icon_name = page_icons.get(target, "")
+        icon_name = page_icons.get(match.group(1) or "#")
         if not icon_name:
             return full_match
         svg = get_icon_fn(icon_name, size=16, css_class="lumina-sidebar-icon")
@@ -644,10 +628,10 @@ def _add_context(app, pagename, templatename, context, doctree):
     context["lumina_icon"] = get_icon_svg
     context["lumina_icon_inner"] = get_icon_inner
 
-    page_icons = _build_page_icons(app)
+    page_icons = _build_page_icons(app, pagename)
 
     def _post_process_sidebar(html):
-        html = _add_sidebar_icons(html, page_icons, pagename, get_icon_svg)
+        html = _add_sidebar_icons(html, page_icons, get_icon_svg)
         return _add_name_breaks(html)
 
     context["add_sidebar_icons"] = _post_process_sidebar
