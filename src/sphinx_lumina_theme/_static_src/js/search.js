@@ -210,8 +210,17 @@ export default function searchModal() {
           `${this.baseUrl}_pagefind/pagefind.js`,
           document.baseURI,
         ).href;
-        // Race the dynamic import against a timeout so a slow/missing index
-        // doesn't leave the modal stuck on "Loading…".
+        const initialize = async () => {
+          const engine = await import(pagefindUrl);
+          await engine.init();
+          // Older indexes can still provide full-text search without filters.
+          let scopes = [];
+          try {
+            const filters = await engine.filters();
+            scopes = Object.keys(filters.section || {});
+          } catch {}
+          return { engine, scopes };
+        };
         let timer;
         const timeout = new Promise((_, reject) => {
           timer = setTimeout(
@@ -220,17 +229,11 @@ export default function searchModal() {
           );
         });
         try {
-          this.pagefind = await Promise.race([import(pagefindUrl), timeout]);
+          const { engine, scopes } = await Promise.race([initialize(), timeout]);
+          this.pagefind = engine;
+          this.scopes = scopes;
         } finally {
           clearTimeout(timer);
-        }
-        await this.pagefind.init();
-        try {
-          const filters = await this.pagefind.filters();
-          this.scopes = Object.keys(filters.section || {});
-        } catch {
-          // An older index can still provide ordinary full-text search.
-          this.scopes = [];
         }
       } catch (e) {
         this.pagefind = null;

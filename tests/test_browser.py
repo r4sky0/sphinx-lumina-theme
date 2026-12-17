@@ -1342,6 +1342,27 @@ def test_search_ignores_stale_scope_and_query_responses(page: Page):
     }
 
 
+@pytest.mark.parametrize("stage", ["init", "filters"])
+def test_search_falls_back_when_pagefind_stalls(page: Page, stage):
+    page.route(
+        "**/_pagefind/pagefind.js",
+        lambda route: route.fulfill(
+            content_type="text/javascript",
+            body=f"""
+                const stall = () => new Promise(() => {{}});
+                export function init() {{ if ("{stage}" === "init") return stall(); }}
+                export function filters() {{ if ("{stage}" === "filters") return stall(); }}
+            """,
+        ),
+    )
+    page.click("[data-search-trigger]")
+    modal = page.locator("#lumina-search-modal")
+    modal.locator("input").fill("hello")
+    expect(modal.get_by_role("option", name='Search for "hello"')).to_have_attribute(
+        "href", "search.html?q=hello", timeout=8000
+    )
+
+
 def test_search_fallback_when_pagefind_unavailable(page: Page):
     page.route("**/_pagefind/**", lambda route: route.abort())
     page.click("[data-search-trigger]")
