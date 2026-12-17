@@ -286,6 +286,14 @@ def _detect_section(pagename, sections):
     return default
 
 
+def _search_section(app, docname):
+    sections = app.builder.theme_options.get("doc_sections")
+    if sections:
+        section = _detect_section(docname, sections)
+        return section.get("name", "") if section else ""
+    return getattr(app, "_lumina_search_sections", {}).get(docname, "")
+
+
 def _prepare_search_sections(app, env):
     """Map documents to their first root-toctree branch, once per build."""
     sections = {}
@@ -671,12 +679,7 @@ def _add_context(app, pagename, templatename, context, doctree):
                 context["lumina_section_toctree"] = section_html
 
     # Index the same section names and document titles readers see in navigation.
-    if sections:
-        section = _detect_section(pagename, sections)
-        search_section = section.get("name", "") if section else ""
-    else:
-        search_section = getattr(app, "_lumina_search_sections", {}).get(pagename, "")
-    context["lumina_search_section"] = search_section
+    context["lumina_search_section"] = _search_section(app, pagename)
     context["lumina_search_breadcrumb"] = " › ".join(
         _seo.plain_title(parent["title"]) for parent in context.get("parents", [])
     )
@@ -903,7 +906,6 @@ def _write_search_symbols(app, exception):
     import json
 
     env = app.env
-    sections = getattr(app, "_lumina_search_sections", {})
     rows = set()
     for domain in env.domains.values():
         for _, dispname, objtype, docname, anchor, priority in domain.get_objects():
@@ -915,7 +917,7 @@ def _write_search_symbols(app, exception):
             prefix = dispname.split("(", 1)[0].rpartition(".")[0]
             name = dispname[len(prefix) + 1 :] if prefix else dispname
             uri = app.builder.get_target_uri(docname)
-            rows.add((name, prefix, kind, uri, sections.get(docname, ""), anchor))
+            rows.add((name, prefix, kind, uri, _search_section(app, docname), anchor))
 
     pages, kinds, symbols = {}, {}, []
     for name, prefix, kind, uri, section, anchor in sorted(rows):
