@@ -101,7 +101,7 @@ icon: rocket
 # Getting Started
 ````
 
-The icon appears next to the page title in the sidebar. Pages without an `icon` field are unaffected — no empty space, no layout shift.
+The icon appears next to the page title in the sidebar with both the `html` and `dirhtml` builders. Pages without an `icon` field are unaffected — no empty space, no layout shift.
 
 :::{tip}
 Sidebar icons work best on top-level section pages. Adding icons to every nested page creates visual clutter.

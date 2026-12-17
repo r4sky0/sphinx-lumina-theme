@@ -178,8 +178,19 @@ def test_sidebar_icon_not_shared_by_file_name():
 
     html = _add_sidebar_icons(
         '<a href="guides/index.html">Guides</a>',
-        {"index": "house"},
-        "index",
+        {"#": "house"},
         get_icon_svg,
     )
     assert "<svg" not in html
+
+
+def test_dirhtml_sidebar_icons(tmp_path):
+    from conftest import SAMPLE_DOCS
+    from sphinx.application import Sphinx
+
+    app = Sphinx(SAMPLE_DOCS, SAMPLE_DOCS, tmp_path, tmp_path / ".doctrees", "dirhtml")
+    app.build()
+    for path, href in [("index.html", "icons-test/"), ("icons-test/index.html", "#")]:
+        soup = BeautifulSoup((tmp_path / path).read_text(), "html.parser")
+        link = soup.find("nav", class_="lumina-sidebar-nav").find("a", href=href)
+        assert link.find("svg", class_="lumina-sidebar-icon")
