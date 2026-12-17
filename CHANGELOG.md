@@ -2,6 +2,27 @@
 
 <!-- releases -->
 
+## v2.25.2 (2026-12-17)
+
+### Bug Fixes
+
+- **icons**: Resolve sidebar links with the Sphinx builder
+  ([#268](https://github.com/r4sky0/sphinx-lumina-theme/pull/268),
+  [`2b4b2bc`](https://github.com/r4sky0/sphinx-lumina-theme/commit/2b4b2bc201ebde1092ccd340b5010e00a4fa263e))
+
+- **search**: Bound Pagefind initialization and filter loading
+  ([#267](https://github.com/r4sky0/sphinx-lumina-theme/pull/267),
+  [`4cb6114`](https://github.com/r4sky0/sphinx-lumina-theme/commit/4cb61141a550606f1a81d46fdcc157f26c369ddf))
+
+- **search**: Use configured sections for API symbols
+  ([#269](https://github.com/r4sky0/sphinx-lumina-theme/pull/269),
+  [`50e59d7`](https://github.com/r4sky0/sphinx-lumina-theme/commit/50e59d72561613d5983c64a0b0bfbf60feff7d50))
+
+- **seo**: Refresh generated robots.txt on rebuilds
+  ([#270](https://github.com/r4sky0/sphinx-lumina-theme/pull/270),
+  [`8ef8078`](https://github.com/r4sky0/sphinx-lumina-theme/commit/8ef80785b9772e848c4c644c4affa5993557802d))
+
+
 ## v2.25.1 (2026-12-17)
 
 ### Bug Fixes
