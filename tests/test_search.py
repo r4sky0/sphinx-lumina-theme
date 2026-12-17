@@ -130,6 +130,25 @@ def test_search_configured_sections(tmp_path):
         )
 
 
+def test_search_symbols_use_configured_section(tmp_path):
+    import json
+
+    from conftest import sphinx_app
+
+    (tmp_path / "conf.py").write_text(
+        'html_theme = "lumina"\n'
+        'html_theme_options = {"doc_sections": [{"name": "Reference", "path": "api"}]}\n'
+    )
+    (tmp_path / "index.rst").write_text("Home\n====\n\n.. toctree::\n\n   api\n")
+    (tmp_path / "api.rst").write_text(
+        "Python API\n==========\n\n.. py:function:: widget()\n"
+    )
+    out = tmp_path / "_build"
+    sphinx_app(tmp_path, out).build()
+    data = json.loads((out / "_static/lumina-symbols.json").read_text())
+    assert ["api.html", "Reference"] in data["pages"]
+
+
 def test_search_heading_alias_collision():
     from types import SimpleNamespace
 
