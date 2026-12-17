@@ -68,3 +68,6 @@ html_css_files = ["custom.css"]
     max-width: 70rem;
 }
 ```
+
+#### TIP
+Wide layout pairs well with code-heavy documentation. For prose-focused sites, the default width provides a better reading experience.

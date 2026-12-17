@@ -266,3 +266,6 @@ Create a `.md` or `.rst` file and use the `automodule`, `autoclass`, or `autofun
 | `:show-inheritance:`  | Show base classes.                                              |
 | `:inherited-members:` | Include members inherited from base classes.                    |
 | `:exclude-members:`   | Comma-separated list of members to skip.                        |
+
+#### TIP
+Combine autodoc with Napoleon for clean, readable docstrings. Write Google-style docstrings in your code and let Napoleon convert them to Sphinx format automatically.

@@ -171,3 +171,8 @@ $$
 | $\Rightarrow$     | `\Rightarrow`     | $\Leftarrow$      | `\Leftarrow`      |
 | $\leftrightarrow$ | `\leftrightarrow` | $\Leftrightarrow$ | `\Leftrightarrow` |
 | $\mapsto$         | `\mapsto`         | $\implies$        | `\implies`        |
+
+#### TIP
+- Use `\text{}` to include words inside math: $P(\text{error}) < 0.05$
+- Use `\mathbf{}` for bold vectors: $\mathbf{v} = (v_1, v_2, v_3)$
+- Use `\,` for thin spacing and `\quad` for wider spacing inside equations

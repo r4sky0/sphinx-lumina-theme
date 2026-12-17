@@ -2,6 +2,9 @@
 
 Embedding and formatting visual content in your documentation.
 
+#### TIP
+Click any image on this page to view it full-size in an overlay. The lightbox is **opt-in** — enable it site-wide with `image_lightbox = "true"`. Once enabled, opt out per-image with the `no-lightbox` CSS class or the `data-no-lightbox` attribute. User-defined links wrapping images keep their navigation behaviour.
+
 ## Basic Images
 
 Use standard Markdown syntax to embed an image.
@@ -13,6 +16,9 @@ The MyST syntax:
 ```markdown
 ![Alt text](path/to/image.png)
 ```
+
+#### TIP
+Always include descriptive alt text. It improves accessibility for screen reader users and appears as fallback text if the image fails to load.
 
 ## Image Directive
 
@@ -86,6 +92,9 @@ Caption text with **Markdown** support.
 ```
 ```
 
+#### TIP
+Use figures instead of bare images when you need a caption. Figures are also the correct semantic choice for diagrams, screenshots, and charts — anything that the text refers to by number or name.
+
 ## Scaled Images
 
 Control image size as a percentage of the containing block’s width.
@@ -114,7 +123,7 @@ You can use percentages, pixels, or any CSS length unit:
 
 Wrap an image in a link to make it clickable.
 
-[![Placeholder image](reference/_images/placeholder-square.svg)](_images/placeholder-wide.svg)
+[![Placeholder image](reference/_images/placeholder-square.svg)](_downloads/96ea19f06e44cff643af6146ba8b1802/placeholder-wide.svg)
 
 The MyST syntax:
 
@@ -141,3 +150,6 @@ Choose the right format for your images:
 | **PNG**  | Screenshots, UI captures | Lossless compression. Good for images with text, sharp edges, or transparency.                                                   |
 | **WebP** | Photos, complex images   | Modern format with excellent compression. Supported by all current browsers.                                                     |
 | **JPEG** | Photos (fallback)        | Wide compatibility. Use WebP instead when possible for smaller files.                                                            |
+
+#### TIP
+Store images in a `_images/` subdirectory within your docs folder to keep things organized. Reference them with relative paths: `_images/my-screenshot.png`.

@@ -2,7 +2,7 @@
 
 Browse endpoints, inspect parameters, and send requests directly from your documentation.
 
-[Setup and configuration](../extensions/openapi.md) · [`Download the example spec`](openapi-petstore.yml)
+[Setup and configuration](../extensions/openapi.md) · [`Download the example spec`](_downloads/13426272a379eb0b4476fe606652ece6/openapi-petstore.yml)
 
 ## From an OpenAPI Spec
 
@@ -389,6 +389,9 @@ The public demo server’s availability and CORS settings may vary.
 ## Manual HTTP Directives
 
 For individual endpoints or when you need more control, use the HTTP domain directives directly. These examples use `api.example.com`, a placeholder server. Change **Server URL** to your own API before sending a request.
+
+#### TIP
+Write request and response fields with the `reqjson`, `resjson`, `reqheader` and `resheader` field names. sphinxcontrib-httpdomain 2.1 swapped the meaning of the arrow shorthands, so `:<json` now documents a *response* field. **Try it out** fills the request body from request JSON fields only.
 
 <div data-api-base-url="https://api.example.com/v1">
 

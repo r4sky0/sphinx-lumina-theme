@@ -106,3 +106,6 @@ Welcome to {{project_name}} version {{version}}.
 | `deflist`      | Definition lists with `Term\n: Definition` syntax.                    |
 | `fieldlist`    | `:Key: Value` metadata lists.                                         |
 | `substitution` | `{{variable}}` template replacements defined in `conf.py`.            |
+
+#### TIP
+For installation and configuration details, see [MyST Parser](../extensions/myst-parser.md).

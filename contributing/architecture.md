@@ -18,6 +18,9 @@ src/sphinx_lumina_theme/
     └── static/              # Compiled CSS/JS + fonts (DO NOT edit directly)
 ```
 
+#### DANGER
+Never edit files in `theme/static/` directly — they are compiled outputs and **your edits will be overwritten** on the next build. Edit the sources in `_static_src/` and run `pnpm run build`.
+
 ## Asset Build Pipeline
 
 Source files in `_static_src/` are compiled into `theme/static/`:

@@ -53,6 +53,9 @@ Tests use pytest with BeautifulSoup for HTML assertions. The `build_output` fixt
 5. Run tests: `uv run pytest`
 6. Commit with a descriptive message
 
+#### TIP
+For a live-reloading workflow while editing docs, run `uv run sphinx-autobuild docs docs/_build/html --open-browser` in one terminal and `pnpm run dev` in another if editing theme assets.
+
 ## Pull Requests
 
 - Keep PRs focused on a single change

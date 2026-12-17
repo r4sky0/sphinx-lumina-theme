@@ -2,6 +2,9 @@
 
 Lumina supports [Mermaid](https://mermaid.js.org/) diagrams via the `sphinxcontrib-mermaid` extension. Diagrams automatically adapt to the current light or dark theme.
 
+#### TIP
+See [Mermaid Diagrams](../extensions/mermaid.md) for installation and setup instructions. Use the **fullscreen ⛶ button** to inspect a dense diagram at a larger size. Press **Escape** to return to the page.
+
 ## Choosing a Diagram Type
 
 | You want to show…               | Use this         | Example                          |
@@ -111,3 +114,10 @@ mindmap
 ```
 
 ## Tips for Writing Diagrams
+
+#### TIP
+- **Add a text alternative.** Use `accTitle` and `accDescr` in supported diagram types, and explain the conclusion in the surrounding prose.
+- **Keep diagrams simple.** If a diagram has more than 15 nodes, consider splitting it into multiple diagrams.
+- **Use meaningful labels.** `Auth Service` is better than `S2`.
+- **Choose the right direction.** `LR` (left-right) works well for workflows; `TB` (top-bottom) for hierarchies.
+- **Test in both themes.** Lumina auto-switches colors, but verify your diagrams are readable in both light and dark modes.

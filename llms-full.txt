@@ -25,6 +25,9 @@ src/sphinx_lumina_theme/
     └── static/              # Compiled CSS/JS + fonts (DO NOT edit directly)
 ```
 
+#### DANGER
+Never edit files in `theme/static/` directly — they are compiled outputs and **your edits will be overwritten** on the next build. Edit the sources in `_static_src/` and run `pnpm run build`.
+
 ## Asset Build Pipeline
 
 Source files in `_static_src/` are compiled into `theme/static/`:
@@ -213,6 +216,9 @@ Tests use pytest with BeautifulSoup for HTML assertions. The `build_output` fixt
 4. Build docs to verify: `uv run sphinx-build docs docs/_build/html`
 5. Run tests: `uv run pytest`
 6. Commit with a descriptive message
+
+#### TIP
+For a live-reloading workflow while editing docs, run `uv run sphinx-autobuild docs docs/_build/html --open-browser` in one terminal and `pnpm run dev` in another if editing theme assets.
 
 ## Pull Requests
 
@@ -995,6 +1001,9 @@ Create a JSDoc configuration file at the project root:
 }
 ```
 
+#### DANGER
+Do **not** enable JSDoc’s `plugins/markdown` plugin. It converts descriptions to HTML before sphinx-js sees them, causing raw HTML tags to appear in the rendered output. sphinx-js expects plain text and handles formatting natively via reStructuredText.
+
 ## Writing JSDoc Comments
 
 Add JSDoc blocks above your exported functions. sphinx-js picks up `@function`, `@returns`, `@param`, and description text.
@@ -1046,6 +1055,9 @@ export default function themeToggle() {
   };
 }
 ```
+
+#### TIP
+Use double backticks (````) for inline code in JSDoc descriptions — this is reStructuredText syntax, which sphinx-js renders natively. Single backticks produce hyperlink references in RST, not code formatting.
 
 ## Usage in Documentation
 
@@ -1250,6 +1262,9 @@ html_theme_options = {
 }
 ```
 
+#### TIP
+See [Custom Styling](guides/custom-styling.html.md) for CSS custom properties, custom fonts, and template overrides.
+
 ## Theme Options Reference
 
 All options go in `html_theme_options` in your `conf.py`. Every option has a sensible default, so you only need to set what you want to change. On/off options take `"true"` and `"false"`, or Python’s `True` and `False`.
@@ -1267,6 +1282,10 @@ All options go in `html_theme_options` in your `conf.py`. Every option has a sen
 | `dark_logo`         | string | `""`        | Logo image for dark mode (path relative to `_static`). When set alone, displays in both modes. Set both `light_logo` and `dark_logo` for automatic switching.                                                                                                                                                                                                                                                     |
 | `logo_icon`         | string | `""`        | Use a [Lucide icon](https://lucide.dev/icons/) as the site logo instead of an image. Pass the icon name (e.g. `"hexagon"`). Only used when no image logo is configured. When set, the browser favicon is automatically derived from the same icon and colored with `accent_color`, unless you also set Sphinx’s `html_favicon`, which takes precedence. See [Icons](guides/icons.html.md). |
 | `logo_icon_size`    | string | `"24"`      | Display size in pixels for `logo_icon`. Lucide icons are pixel-perfect at multiples of 24 (24, 48, 72, …); other sizes appear fuzzy because the 2-unit strokes can’t align to whole device pixels. Stick to 24 unless you deliberately want a larger logo.                                                                                                                                                        |
+
+#### TIP
+Why 24 and not 28?
+Lucide icons are designed on a 24×24 grid with 2-unit-wide strokes. When a Lucide icon is rendered at a size that isn’t a clean multiple of 24, those strokes land on fractional device pixels and the browser anti-aliases them across two columns of pixels — the icon looks subtly fuzzy. Stick to 24, 48, or 72 for a crisp logo.
 
 ### Announcement
 
@@ -1654,6 +1673,9 @@ sphinx-build docs docs/_build/html
 
 Open `docs/_build/html/index.html` in your browser.
 
+#### TIP
+Press `⌘K` / `Ctrl`+`K` to search your docs once Pagefind has indexed them. Search works after a full build — see [Search](guides/search.html.md) for details.
+
 ## Next Steps
 
 You’ve got Lumina running. Next, tune it for your project or explore what it can do.
@@ -1930,6 +1952,9 @@ html_theme_options = {
 }
 ```
 
+#### TIP
+Preview all available Pygments styles at [pygments.org/styles](https://pygments.org/styles/).
+
 ## Styling by Section
 
 Pages inside a directory carry that directory’s name on `<body>` as `data-lumina-section`. A page at `guides/install.md` renders `<body data-lumina-section="guides">`; root-level pages such as `index` have no attribute. Use it to style one part of the docs differently:
@@ -2053,6 +2078,9 @@ Then override the dark mode properties:
 }
 ```
 
+#### TIP
+See [Custom Styling](guides/custom-styling.html.md) for the full list of CSS custom properties including light mode colors and admonition colors.
+
 
 # guides/development-workflow.html.md
 
@@ -2099,6 +2127,9 @@ This recompiles the theme’s CSS and JavaScript on every change. You don’t ne
 # Icons
 
 Make your docs easier to scan by adding icons to cards, sidebar navigation, and your site logo. Lumina includes all 1900+ [Lucide](https://lucide.dev/icons/) icons — rendered as inline SVG at build time with zero runtime cost.
+
+#### TIP
+Not sure what’s available? The [Icon Browser](reference/icons.html.md) page has an interactive browser — search by name and click any icon to copy it.
 
 ## Card Icons
 
@@ -2164,6 +2195,9 @@ icon: rocket
 ```
 
 The icon appears next to the page title in the sidebar. Pages without an `icon` field are unaffected — no empty space, no layout shift.
+
+#### TIP
+Sidebar icons work best on top-level section pages. Adding icons to every nested page creates visual clutter.
 
 ## Logo Icon
 
@@ -2380,6 +2414,9 @@ MIT license. Contributions welcome.
 - A landing page can be used for any page, not just the root `index.md`.
 - The secondary button detects external URLs automatically — any URL containing `://` opens in a new tab with `rel="noopener"`.
 
+#### CAUTION
+`hero_primary_url` expects a **doc name** — the same format used in Sphinx `:doc:` references. Use `getting-started/installation`, not `getting-started/installation.md` or `../getting-started/installation.html`.
+
 
 # guides/myst-markdown.html.md
 
@@ -2491,6 +2528,9 @@ Welcome to {{project_name}} version {{version}}.
 | `deflist`      | Definition lists with `Term\n: Definition` syntax.                    |
 | `fieldlist`    | `:Key: Value` metadata lists.                                         |
 | `substitution` | `{{variable}}` template replacements defined in `conf.py`.            |
+
+#### TIP
+For installation and configuration details, see [MyST Parser](extensions/myst-parser.html.md).
 
 
 # guides/navigation.html.md
@@ -2812,6 +2852,16 @@ python:
 
 Change `docs/conf.py` if your configuration lives elsewhere. Commit the file and push.
 
+#### TIP
+If you use `sphinx-last-updated-by-git`, Read the Docs’ shallow clone gives every page the same date. Fetch the full history before the build:
+
+```yaml
+build:
+  jobs:
+    post_checkout:
+      - git fetch --unshallow || true
+```
+
 ### Import the project
 
 1. Sign in to [Read the Docs](https://app.readthedocs.org/) and import your repository from the dashboard. If it isn’t listed, enter its URL manually.
@@ -2903,6 +2953,9 @@ html_theme_options = {
     "search_backend": "pagefind",
 }
 ```
+
+#### TIP
+If `search_backend` is `"pagefind"` but the extra is not installed, the build warns and uses Sphinx’s built-in search instead.
 
 ## Search within a section
 
@@ -3171,6 +3224,9 @@ html_css_files = ["custom.css"]
 }
 ```
 
+#### TIP
+Wide layout pairs well with code-heavy documentation. For prose-focused sites, the default width provides a better reading experience.
+
 
 # introduction.html.md
 
@@ -3237,6 +3293,9 @@ The theme extends Sphinx’s built-in `basic` theme, so it inherits all of Sphin
 
 Ready to try it? Head to the [Getting Started](getting-started/index.html.md) guide to install Lumina and configure it for your project.
 
+#### TIP
+Try dark mode now — click the sun/moon button in the header. Your preference persists across sessions, and the docs you’re reading are built with Lumina themselves.
+
 
 # reference/admonitions.html.md
 
@@ -3253,6 +3312,9 @@ This is a **note** admonition. Use it for supplementary information the reader m
 
 ### Tip
 
+#### TIP
+This is a **tip** admonition. Use it for helpful suggestions and best practices.
+
 ### Warning
 
 #### WARNING
@@ -3260,12 +3322,18 @@ This is a **warning** admonition. Use it to alert readers about potential pitfal
 
 ### Danger
 
+#### DANGER
+This is a **danger** admonition. Use it for critical warnings that could cause data loss or security issues.
+
 ### Important
 
 #### IMPORTANT
 This is an **important** admonition. Use it for key information the reader must not miss.
 
 ### Caution
+
+#### CAUTION
+This is a **caution** admonition. Use it for actions that need care but aren’t dangerous.
 
 ### See Also
 
@@ -3278,6 +3346,9 @@ Check out the [Typography](reference/typography.html.md) page for text formattin
 This is a **hint** admonition. Use it for subtle guidance or clues.
 
 ### Error
+
+#### ERROR
+This is an **error** admonition. Use it to document error conditions or common failure modes.
 
 ### Attention
 
@@ -3313,12 +3384,30 @@ This uses danger styling with a custom title.
 
 Admonitions can contain any content — code blocks, lists, tables, and more.
 
+#### TIP
+Here’s a configuration example inside an admonition:
+
+```python
+html_theme_options = {
+    "accent_color": "#10b981",
+    "dark_mode_default": "auto",
+}
+```
+
+Key points:
+
+- Use `accent_color` to customize the primary color
+- Set `dark_mode_default` to `"auto"` for system preference detection
+
 ## Nested Admonitions
 
 Admonitions can be nested by increasing the number of colons.
 
 #### WARNING
 This is an outer warning.
+
+#### TIP
+This tip is nested inside the warning. Use nested admonitions sparingly — they can be hard to follow.
 
 The MyST syntax (note the extra colon on the outer directive):
 
@@ -3694,6 +3783,9 @@ Create a `.md` or `.rst` file and use the `automodule`, `autoclass`, or `autofun
 | `:inherited-members:` | Include members inherited from base classes.                    |
 | `:exclude-members:`   | Comma-separated list of members to skip.                        |
 
+#### TIP
+Combine autodoc with Napoleon for clean, readable docstrings. Write Google-style docstrings in your code and let Napoleon convert them to Sphinx format automatically.
+
 
 # reference/badges-and-buttons.html.md
 
@@ -3834,6 +3926,12 @@ Use primary buttons for the main action and outline buttons for alternatives:
 [Get Started](getting-started/installation.html.md)
 
 [View Configuration](getting-started/configuration.html.md)
+
+#### TIP
+- Use **badges** for inline labels — status, versions, categories
+- Use **buttons** for navigation — “Get Started”, “View Source”, “Download”
+- Use **primary** color for the single most important action on a page
+- Use **outline** or **secondary** for supplementary actions
 
 
 # reference/cards-and-grids.html.md
@@ -4018,6 +4116,11 @@ Use a plain 2-column grid for before/after or comparison layouts:
 :::
 ::::
 ```
+
+#### TIP
+- Use **card grids** (`grid-item-card`) when each item is a self-contained block with a title
+- Use **plain grids** (`grid-item`) for side-by-side content without visual borders
+- Keep grid items concise — long content inside small cards creates awkward layouts
 
 
 # reference/code-blocks.html.md
@@ -4350,6 +4453,16 @@ The MyST syntax:
 | `:start-after:`     | Include content after a matching string (exclusive).                        |
 | `:end-before:`      | Include content before a matching string (exclusive).                       |
 
+#### TIP
+Use `:start-after:` and `:end-before:` with comment markers for resilient includes that won’t break when line numbers change:
+
+```markdown
+```{literalinclude} ../src/config.py
+:start-after: # -- theme options start --
+:end-before: # -- theme options end --
+```
+```
+
 ## Copy Button
 
 All code blocks include a copy-to-clipboard button provided by `sphinx-copybutton`. Hover over any code block to see it appear in the top-right corner. No configuration needed — it works automatically.
@@ -4398,6 +4511,9 @@ The core surface and text tokens. These are the variables you’ll override most
 | `--lumina-code-bg`       | `#f6f7f6`            | `#1b211e`      | Inline code and code block background                                                                                      |
 | `--lumina-font-sans`     | Source Sans 3 stack  | Same as light  | Body text, UI labels, API documentation, and diagrams. See [Custom Styling](guides/custom-styling.html.md).  |
 | `--lumina-font-mono`     | JetBrains Mono stack | Same as light  | Code blocks, inline code, and API signatures. See [Custom Styling](guides/custom-styling.html.md).           |
+
+#### TIP
+Set the accent through the theme option rather than overriding the variable directly — `accent_color` also derives `--lumina-link` and `--lumina-accent-light` using `color-mix()`. When overriding tokens directly, set them separately for light and dark mode and check contrast against your backgrounds.
 
 ## Admonition tokens
 
@@ -4485,6 +4601,9 @@ For non-color customization (fonts, page elements, syntax highlighting), see [Cu
 # Diagrams
 
 Lumina supports [Mermaid](https://mermaid.js.org/) diagrams via the `sphinxcontrib-mermaid` extension. Diagrams automatically adapt to the current light or dark theme.
+
+#### TIP
+See [Mermaid Diagrams](extensions/mermaid.html.md) for installation and setup instructions. Use the **fullscreen ⛶ button** to inspect a dense diagram at a larger size. Press **Escape** to return to the page.
 
 ## Choosing a Diagram Type
 
@@ -4596,6 +4715,13 @@ mindmap
 
 ## Tips for Writing Diagrams
 
+#### TIP
+- **Add a text alternative.** Use `accTitle` and `accDescr` in supported diagram types, and explain the conclusion in the surrounding prose.
+- **Keep diagrams simple.** If a diagram has more than 15 nodes, consider splitting it into multiple diagrams.
+- **Use meaningful labels.** `Auth Service` is better than `S2`.
+- **Choose the right direction.** `LR` (left-right) works well for workflows; `TB` (top-bottom) for hierarchies.
+- **Test in both themes.** Lumina auto-switches colors, but verify your diagrams are readable in both light and dark modes.
+
 
 # reference/footnotes-and-references.html.md
 
@@ -4690,7 +4816,7 @@ Reference it with {term}`Term`.
 
 Provide downloadable files with the `{download}` role.
 
-Download the sample configuration: [`example.json`](example.json).
+Download the sample configuration: [`example.json`](_downloads/4c1553ed040dc924a0406d5ae4219b55/example.json).
 
 The MyST syntax:
 
@@ -4783,6 +4909,9 @@ Read about {doc}`sphinx:usage/configuration` for conf.py options.
 The {py:func}`python:json.dumps` function serializes Python objects to JSON.
 ```
 
+#### TIP
+Use `python:` as a prefix to avoid conflicts when your own project defines objects with the same name as Python built-ins.
+
 ### Finding Available References
 
 List all objects available from an intersphinx mapping:
@@ -4804,7 +4933,7 @@ This outputs every referenceable object, which you can search for the exact role
 
 Browse endpoints, inspect parameters, and send requests directly from your documentation.
 
-[Setup and configuration](extensions/openapi.html.md) · [`Download the example spec`](openapi-petstore.yml)
+[Setup and configuration](extensions/openapi.html.md) · [`Download the example spec`](_downloads/13426272a379eb0b4476fe606652ece6/openapi-petstore.yml)
 
 ## From an OpenAPI Spec
 
@@ -5192,6 +5321,9 @@ The public demo server’s availability and CORS settings may vary.
 
 For individual endpoints or when you need more control, use the HTTP domain directives directly. These examples use `api.example.com`, a placeholder server. Change **Server URL** to your own API before sending a request.
 
+#### TIP
+Write request and response fields with the `reqjson`, `resjson`, `reqheader` and `resheader` field names. sphinxcontrib-httpdomain 2.1 swapped the meaning of the arrow shorthands, so `:<json` now documents a *response* field. **Try it out** fills the request body from request JSON fields only.
+
 <div data-api-base-url="https://api.example.com/v1">
 
 ### GET Request
@@ -5333,6 +5465,9 @@ The syntax:
 
 Embedding and formatting visual content in your documentation.
 
+#### TIP
+Click any image on this page to view it full-size in an overlay. The lightbox is **opt-in** — enable it site-wide with `image_lightbox = "true"`. Once enabled, opt out per-image with the `no-lightbox` CSS class or the `data-no-lightbox` attribute. User-defined links wrapping images keep their navigation behaviour.
+
 ## Basic Images
 
 Use standard Markdown syntax to embed an image.
@@ -5344,6 +5479,9 @@ The MyST syntax:
 ```markdown
 ![Alt text](path/to/image.png)
 ```
+
+#### TIP
+Always include descriptive alt text. It improves accessibility for screen reader users and appears as fallback text if the image fails to load.
 
 ## Image Directive
 
@@ -5417,6 +5555,9 @@ Caption text with **Markdown** support.
 ```
 ```
 
+#### TIP
+Use figures instead of bare images when you need a caption. Figures are also the correct semantic choice for diagrams, screenshots, and charts — anything that the text refers to by number or name.
+
 ## Scaled Images
 
 Control image size as a percentage of the containing block’s width.
@@ -5445,7 +5586,7 @@ You can use percentages, pixels, or any CSS length unit:
 
 Wrap an image in a link to make it clickable.
 
-[![Placeholder image](reference/_images/placeholder-square.svg)](_images/placeholder-wide.svg)
+[![Placeholder image](reference/_images/placeholder-square.svg)](_downloads/96ea19f06e44cff643af6146ba8b1802/placeholder-wide.svg)
 
 The MyST syntax:
 
@@ -5472,6 +5613,9 @@ Choose the right format for your images:
 | **PNG**  | Screenshots, UI captures | Lossless compression. Good for images with text, sharp edges, or transparency.                                                   |
 | **WebP** | Photos, complex images   | Modern format with excellent compression. Supported by all current browsers.                                                     |
 | **JPEG** | Photos (fallback)        | Wide compatibility. Use WebP instead when possible for smaller files.                                                            |
+
+#### TIP
+Store images in a `_images/` subdirectory within your docs folder to keep things organized. Reference them with relative paths: `_images/my-screenshot.png`.
 
 
 # reference/index.html.md
@@ -5581,6 +5725,9 @@ List items can contain paragraphs, code blocks, and other block elements.
    ```bash
    uv run sphinx-build docs docs/_build/html
    ```
+
+   #### TIP
+   Add `-W` to treat warnings as errors during CI builds.
 3. Finally, open the output in your browser.
 
 ## Tables
@@ -5735,6 +5882,9 @@ Code blocks inside a table keep the table within the page: long lines scroll ins
 |----------|--------------------------------------------------------------------------------------------------------------------|
 | PyPI     | ```bash<br/>pip install sphinx-lumina-theme<br/>```                                                                |
 | Git      | ```bash<br/>pip install "sphinx-lumina-theme @ git+https://github.com/r4sky0/sphinx-lumina-theme.git@main"<br/>``` |
+
+#### TIP
+Use `:widths:` to control column proportions. Values are relative — `20 20 60` gives the third column three times the width of each first two.
 
 
 # reference/math.html.md
@@ -5913,6 +6063,11 @@ $$
 | $\leftrightarrow$ | `\leftrightarrow` | $\Leftrightarrow$ | `\Leftrightarrow` |
 | $\mapsto$         | `\mapsto`         | $\implies$        | `\implies`        |
 
+#### TIP
+- Use `\text{}` to include words inside math: $P(\text{error}) < 0.05$
+- Use `\mathbf{}` for bold vectors: $\mathbf{v} = (v_1, v_2, v_3)$
+- Use `\,` for thin spacing and `\quad` for wider spacing inside equations
+
 
 # reference/typography.html.md
 
@@ -5942,6 +6097,9 @@ The MyST syntax:
 ##### Heading 5
 
 ###### Heading 6
+
+#### TIP
+Use heading level 1 for the page title only — one per page. Start sections with h2, and sub-sections with h3. Lumina’s right-side table of contents displays h2 and h3 by default.
 
 ## Steps
 
@@ -6222,6 +6380,13 @@ The MyST syntax:
 See [Footnotes & References](reference/footnotes-and-references.html.md) for the full cross-referencing guide.
 
 ## Formatting Best Practices
+
+#### TIP
+- Use **bold** for key terms on first introduction and UI element names
+- Use *italic* for emphasis and introducing concepts
+- Use `code` for file names, commands, configuration keys, and values
+- Use admonitions for important callouts instead of bold paragraphs — they’re more scannable
+- Use definition lists for option references instead of tables when definitions are long
 
 
 # releases.html.md

@@ -25,6 +25,9 @@ The MyST syntax:
 
 ###### Heading 6
 
+#### TIP
+Use heading level 1 for the page title only — one per page. Start sections with h2, and sub-sections with h3. Lumina’s right-side table of contents displays h2 and h3 by default.
+
 ## Steps
 
 Number a procedure on a connecting rail, for setup guides and tutorials. There are two forms with the same look:
@@ -304,3 +307,10 @@ The MyST syntax:
 See [Footnotes & References](footnotes-and-references.html.md) for the full cross-referencing guide.
 
 ## Formatting Best Practices
+
+#### TIP
+- Use **bold** for key terms on first introduction and UI element names
+- Use *italic* for emphasis and introducing concepts
+- Use `code` for file names, commands, configuration keys, and values
+- Use admonitions for important callouts instead of bold paragraphs — they’re more scannable
+- Use definition lists for option references instead of tables when definitions are long

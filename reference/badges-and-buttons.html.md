@@ -135,3 +135,9 @@ Use primary buttons for the main action and outline buttons for alternatives:
 [Get Started](../getting-started/installation.html.md)
 
 [View Configuration](../getting-started/configuration.html.md)
+
+#### TIP
+- Use **badges** for inline labels — status, versions, categories
+- Use **buttons** for navigation — “Get Started”, “View Source”, “Download”
+- Use **primary** color for the single most important action on a page
+- Use **outline** or **secondary** for supplementary actions

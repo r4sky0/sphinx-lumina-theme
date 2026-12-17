@@ -68,6 +68,9 @@ List items can contain paragraphs, code blocks, and other block elements.
    ```bash
    uv run sphinx-build docs docs/_build/html
    ```
+
+   #### TIP
+   Add `-W` to treat warnings as errors during CI builds.
 3. Finally, open the output in your browser.
 
 ## Tables
@@ -222,3 +225,6 @@ Code blocks inside a table keep the table within the page: long lines scroll ins
 |----------|--------------------------------------------------------------------------------------------------------------------|
 | PyPI     | ```bash<br/>pip install sphinx-lumina-theme<br/>```                                                                |
 | Git      | ```bash<br/>pip install "sphinx-lumina-theme @ git+https://github.com/r4sky0/sphinx-lumina-theme.git@main"<br/>``` |
+
+#### TIP
+Use `:widths:` to control column proportions. Values are relative — `20 20 60` gives the third column three times the width of each first two.

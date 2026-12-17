@@ -91,3 +91,6 @@ MIT license. Contributions welcome.
 - When a page has a `hero_title`, the hero is the page’s `h1`, and the page’s own title renders as an `h2`.
 - A landing page can be used for any page, not just the root `index.md`.
 - The secondary button detects external URLs automatically — any URL containing `://` opens in a new tab with `rel="noopener"`.
+
+#### CAUTION
+`hero_primary_url` expects a **doc name** — the same format used in Sphinx `:doc:` references. Use `getting-started/installation`, not `getting-started/installation.md` or `../getting-started/installation.html`.

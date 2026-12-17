@@ -89,7 +89,7 @@ Reference it with {term}`Term`.
 
 Provide downloadable files with the `{download}` role.
 
-Download the sample configuration: [`example.json`](example.json).
+Download the sample configuration: [`example.json`](_downloads/4c1553ed040dc924a0406d5ae4219b55/example.json).
 
 The MyST syntax:
 
@@ -181,6 +181,9 @@ Read about {doc}`sphinx:usage/configuration` for conf.py options.
 
 The {py:func}`python:json.dumps` function serializes Python objects to JSON.
 ```
+
+#### TIP
+Use `python:` as a prefix to avoid conflicts when your own project defines objects with the same name as Python built-ins.
 
 ### Finding Available References
 

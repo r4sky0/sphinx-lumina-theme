@@ -60,3 +60,6 @@ The theme extends Sphinx’s built-in `basic` theme, so it inherits all of Sphin
 ## Getting started
 
 Ready to try it? Head to the [Getting Started](getting-started/index.md) guide to install Lumina and configure it for your project.
+
+#### TIP
+Try dark mode now — click the sun/moon button in the header. Your preference persists across sessions, and the docs you’re reading are built with Lumina themselves.

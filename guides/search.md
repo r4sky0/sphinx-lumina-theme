@@ -30,6 +30,9 @@ html_theme_options = {
 }
 ```
 
+#### TIP
+If `search_backend` is `"pagefind"` but the extra is not installed, the build warns and uses Sphinx’s built-in search instead.
+
 ## Search within a section
 
 Use **Search in** below the search field to narrow results to one section, or

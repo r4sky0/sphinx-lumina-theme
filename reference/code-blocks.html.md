@@ -326,6 +326,16 @@ The MyST syntax:
 | `:start-after:`     | Include content after a matching string (exclusive).                        |
 | `:end-before:`      | Include content before a matching string (exclusive).                       |
 
+#### TIP
+Use `:start-after:` and `:end-before:` with comment markers for resilient includes that won’t break when line numbers change:
+
+```markdown
+```{literalinclude} ../src/config.py
+:start-after: # -- theme options start --
+:end-before: # -- theme options end --
+```
+```
+
 ## Copy Button
 
 All code blocks include a copy-to-clipboard button provided by `sphinx-copybutton`. Hover over any code block to see it appear in the top-right corner. No configuration needed — it works automatically.

@@ -24,6 +24,9 @@ The core surface and text tokens. These are the variables you’ll override most
 | `--lumina-font-sans`     | Source Sans 3 stack  | Same as light  | Body text, UI labels, API documentation, and diagrams. See [Custom Styling](../guides/custom-styling.md).  |
 | `--lumina-font-mono`     | JetBrains Mono stack | Same as light  | Code blocks, inline code, and API signatures. See [Custom Styling](../guides/custom-styling.md).           |
 
+#### TIP
+Set the accent through the theme option rather than overriding the variable directly — `accent_color` also derives `--lumina-link` and `--lumina-accent-light` using `color-mix()`. When overriding tokens directly, set them separately for light and dark mode and check contrast against your backgrounds.
+
 ## Admonition tokens
 
 One color per admonition type, plus a darker variant for the warning text where the regular hue would clip on light backgrounds.

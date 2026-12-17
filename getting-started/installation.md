@@ -65,6 +65,9 @@ sphinx-build docs docs/_build/html
 
 Open `docs/_build/html/index.html` in your browser.
 
+#### TIP
+Press `⌘K` / `Ctrl`+`K` to search your docs once Pagefind has indexed them. Search works after a full build — see [Search](../guides/search.md) for details.
+
 ## Next Steps
 
 You’ve got Lumina running. Next, tune it for your project or explore what it can do.

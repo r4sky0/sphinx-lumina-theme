@@ -261,6 +261,9 @@ html_theme_options = {
 }
 ```
 
+#### TIP
+Preview all available Pygments styles at [pygments.org/styles](https://pygments.org/styles/).
+
 ## Styling by Section
 
 Pages inside a directory carry that directory’s name on `<body>` as `data-lumina-section`. A page at `guides/install.md` renders `<body data-lumina-section="guides">`; root-level pages such as `index` have no attribute. Use it to style one part of the docs differently:

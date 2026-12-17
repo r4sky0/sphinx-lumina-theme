@@ -11,6 +11,9 @@ This is a **note** admonition. Use it for supplementary information the reader m
 
 ### Tip
 
+#### TIP
+This is a **tip** admonition. Use it for helpful suggestions and best practices.
+
 ### Warning
 
 #### WARNING
@@ -18,12 +21,18 @@ This is a **warning** admonition. Use it to alert readers about potential pitfal
 
 ### Danger
 
+#### DANGER
+This is a **danger** admonition. Use it for critical warnings that could cause data loss or security issues.
+
 ### Important
 
 #### IMPORTANT
 This is an **important** admonition. Use it for key information the reader must not miss.
 
 ### Caution
+
+#### CAUTION
+This is a **caution** admonition. Use it for actions that need care but aren’t dangerous.
 
 ### See Also
 
@@ -36,6 +45,9 @@ Check out the [Typography](typography.md) page for text formatting options.
 This is a **hint** admonition. Use it for subtle guidance or clues.
 
 ### Error
+
+#### ERROR
+This is an **error** admonition. Use it to document error conditions or common failure modes.
 
 ### Attention
 
@@ -71,12 +83,30 @@ This uses danger styling with a custom title.
 
 Admonitions can contain any content — code blocks, lists, tables, and more.
 
+#### TIP
+Here’s a configuration example inside an admonition:
+
+```python
+html_theme_options = {
+    "accent_color": "#10b981",
+    "dark_mode_default": "auto",
+}
+```
+
+Key points:
+
+- Use `accent_color` to customize the primary color
+- Set `dark_mode_default` to `"auto"` for system preference detection
+
 ## Nested Admonitions
 
 Admonitions can be nested by increasing the number of colons.
 
 #### WARNING
 This is an outer warning.
+
+#### TIP
+This tip is nested inside the warning. Use nested admonitions sparingly — they can be hard to follow.
 
 The MyST syntax (note the extra colon on the outer directive):
 

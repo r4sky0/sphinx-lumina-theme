@@ -55,3 +55,6 @@ Then override the dark mode properties:
     --lumina-code-bg: #1c1c20;
 }
 ```
+
+#### TIP
+See [Custom Styling](custom-styling.html.md) for the full list of CSS custom properties including light mode colors and admonition colors.

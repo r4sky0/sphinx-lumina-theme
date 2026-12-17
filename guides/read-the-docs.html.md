@@ -83,6 +83,16 @@ python:
 
 Change `docs/conf.py` if your configuration lives elsewhere. Commit the file and push.
 
+#### TIP
+If you use `sphinx-last-updated-by-git`, Read the Docs’ shallow clone gives every page the same date. Fetch the full history before the build:
+
+```yaml
+build:
+  jobs:
+    post_checkout:
+      - git fetch --unshallow || true
+```
+
 ### Import the project
 
 1. Sign in to [Read the Docs](https://app.readthedocs.org/) and import your repository from the dashboard. If it isn’t listed, enter its URL manually.

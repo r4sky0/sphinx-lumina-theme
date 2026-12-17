@@ -178,3 +178,8 @@ Use a plain 2-column grid for before/after or comparison layouts:
 :::
 ::::
 ```
+
+#### TIP
+- Use **card grids** (`grid-item-card`) when each item is a self-contained block with a title
+- Use **plain grids** (`grid-item`) for side-by-side content without visual borders
+- Keep grid items concise — long content inside small cards creates awkward layouts

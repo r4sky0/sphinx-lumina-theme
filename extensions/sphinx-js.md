@@ -34,6 +34,9 @@ Create a JSDoc configuration file at the project root:
 }
 ```
 
+#### DANGER
+Do **not** enable JSDoc’s `plugins/markdown` plugin. It converts descriptions to HTML before sphinx-js sees them, causing raw HTML tags to appear in the rendered output. sphinx-js expects plain text and handles formatting natively via reStructuredText.
+
 ## Writing JSDoc Comments
 
 Add JSDoc blocks above your exported functions. sphinx-js picks up `@function`, `@returns`, `@param`, and description text.
@@ -85,6 +88,9 @@ export default function themeToggle() {
   };
 }
 ```
+
+#### TIP
+Use double backticks (````) for inline code in JSDoc descriptions — this is reStructuredText syntax, which sphinx-js renders natively. Single backticks produce hyperlink references in RST, not code formatting.
 
 ## Usage in Documentation
 

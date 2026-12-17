@@ -2,6 +2,9 @@
 
 Make your docs easier to scan by adding icons to cards, sidebar navigation, and your site logo. Lumina includes all 1900+ [Lucide](https://lucide.dev/icons/) icons — rendered as inline SVG at build time with zero runtime cost.
 
+#### TIP
+Not sure what’s available? The [Icon Browser](../reference/icons.md) page has an interactive browser — search by name and click any icon to copy it.
+
 ## Card Icons
 
 Add an `:icon:` option to any `{card}` or `{grid-item-card}` directive:
@@ -66,6 +69,9 @@ icon: rocket
 ```
 
 The icon appears next to the page title in the sidebar. Pages without an `icon` field are unaffected — no empty space, no layout shift.
+
+#### TIP
+Sidebar icons work best on top-level section pages. Adding icons to every nested page creates visual clutter.
 
 ## Logo Icon
 
