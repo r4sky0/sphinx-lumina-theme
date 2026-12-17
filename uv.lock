@@ -1374,7 +1374,7 @@ wheels = [
 
 [[package]]
 name = "sphinx-lumina-theme"
-version = "2.25.0"
+version = "2.25.1"
 source = { editable = "." }
 dependencies = [
     { name = "babel" },

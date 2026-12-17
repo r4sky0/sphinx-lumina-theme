@@ -20,7 +20,7 @@ from . import _seo
 logger = logging.getLogger(__name__)
 _ = get_translation("sphinx")
 
-__version__ = "2.25.0"
+__version__ = "2.25.1"
 
 _CODE_STYLE_PRESETS = {
     "default": ("default", "monokai"),
