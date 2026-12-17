@@ -847,26 +847,25 @@ def _exclude_noindex_from_sitemap(app, env):
 
 
 def _write_robots_txt(app, exception):
-    """Write a default robots.txt to the build output.
-
-    Honors a user-supplied robots.txt placed via html_extra_path: by the
-    time this build-finished handler runs, html_extra_path has already
-    copied user files to the output dir, so we just check and skip.
-    """
-    if exception:
-        return
-    if app.builder.format != "html":
-        return
-    if not _seo.should_emit_seo(app.builder.theme_options):
+    """Refresh only files that still match Lumina's last generated robots.txt."""
+    if exception or app.builder.format != "html":
         return
 
     robots_path = Path(app.outdir) / "robots.txt"
-    if robots_path.exists():
-        return  # User override already in place.
+    previous = Path(app.doctreedir) / "lumina-robots.txt"
+    if robots_path.exists() and (
+        not previous.exists() or robots_path.read_bytes() != previous.read_bytes()
+    ):
+        # Preserve html_extra_path overrides and manual edits.
+        previous.unlink(missing_ok=True)
+        return
 
     baseurl = (app.config.html_baseurl or "").strip()
-    # Crawlers only read robots.txt at the host root, so a sub-path copy is dead weight.
-    if urlsplit(baseurl).path.strip("/"):
+    if not _seo.should_emit_seo(app.builder.theme_options) or urlsplit(
+        baseurl
+    ).path.strip("/"):
+        robots_path.unlink(missing_ok=True)
+        previous.unlink(missing_ok=True)
         return
 
     lines = ["User-agent: *", "Allow: /", ""]
@@ -875,7 +874,9 @@ def _write_robots_txt(app, exception):
         sitemap_url = baseurl.rstrip("/") + "/" + sitemap_filename
         lines.append(f"Sitemap: {sitemap_url}")
 
-    robots_path.write_text("\n".join(lines).rstrip() + "\n", encoding="utf-8")
+    content = ("\n".join(lines).rstrip() + "\n").encode()
+    robots_path.write_bytes(content)
+    previous.write_bytes(content)
 
 
 def _write_search_symbols(app, exception):
