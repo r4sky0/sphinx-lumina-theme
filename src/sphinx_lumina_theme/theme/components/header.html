@@ -9,7 +9,7 @@
         {# Logo + project name; a long title truncates instead of pushing into the search box. #}
         <div class="flex min-w-0 items-center gap-3">
             <a href="{{ pathto(root_doc) }}"
-               {% if show_version_label %}aria-label="{{ project_title }}"{% endif %}
+               {% if show_version_label or theme_logo_only == "true" %}aria-label="{{ project_title }}"{% endif %}
                class="flex {{ 'shrink-0' if show_version_label else 'min-w-0' }} items-center gap-2 text-lumina-text no-underline hover:opacity-80 transition-opacity">
                 {% if lumina_light_logo is defined and lumina_dark_logo is defined and lumina_light_logo and lumina_dark_logo %}
                     <img src="{{ lumina_light_logo }}"
