@@ -1,6 +1,7 @@
 """Sphinx Lumina Theme — a modern documentation theme."""
 
 import copy
+import glob
 import hashlib
 import os
 import posixpath
@@ -838,7 +839,11 @@ def _exclude_noindex_from_sitemap(app, env):
     """
     if not _seo.should_emit_seo(app.builder.theme_options):
         return
-    suffix = app.config.html_file_suffix or ".html"
+    import sphinx_sitemap
+
+    suffix = app.config.html_file_suffix
+    if suffix is None:
+        suffix = ".html"
     excluded = [
         app.builder.get_target_uri(docname)
         if app.builder.name == "dirhtml"
@@ -846,6 +851,10 @@ def _exclude_noindex_from_sitemap(app, env):
         for docname, meta in env.metadata.items()
         if _seo.is_noindex(meta)
     ]
+    # Older sphinx-sitemap releases compare literal strings. Only escape the
+    # generated links for versions with the wildcard matcher.
+    if hasattr(sphinx_sitemap, "is_excluded"):
+        excluded = [glob.escape(link) for link in excluded]
     # A new list: the config default is shared by every app in the process.
     app.config.sitemap_excludes = [*app.config.sitemap_excludes, *excluded]
 
