@@ -582,6 +582,23 @@ def test_robots_txt_generated(tmp_path):
     assert "Sitemap: https://example.com/sitemap.xml" in text
 
 
+def test_robots_txt_refreshes_only_generated_files(tmp_path):
+    out = _build(tmp_path, baseurl="https://old.example/")
+    robots = out / "robots.txt"
+
+    def rebuild(url):
+        sphinx_app(tmp_path / "conf", out, confoverrides={"html_baseurl": url}).build()
+
+    rebuild("https://new.example/")
+    assert "Sitemap: https://new.example/sitemap.xml" in robots.read_text()
+    rebuild("https://new.example/docs/")
+    assert not robots.exists()
+    rebuild("https://new.example/")
+    robots.write_text("User-agent: *\nDisallow: /\n")
+    rebuild("https://other.example/")
+    assert robots.read_text() == "User-agent: *\nDisallow: /\n"
+
+
 def test_robots_txt_skips_sitemap_line_without_baseurl(tmp_path):
     """robots.txt still generated, but no Sitemap line if no baseurl."""
     out = _build(tmp_path)
