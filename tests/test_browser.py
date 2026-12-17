@@ -1872,3 +1872,46 @@ def test_sphinx_design_steps_and_accordion(page: Page, live_server: str):
     assert items.nth(1).evaluate(style, "borderTopWidth") == "1px"
     assert items.nth(1).evaluate(style, "borderTopLeftRadius") == "0px"
     assert items.nth(1).locator("summary").evaluate(style, "borderLeftWidth") == "0px"
+
+
+def test_search_enter_before_debounce(page: Page, sphinx_search_server: str):
+    """Enter immediately after editing must use the new query."""
+    page.goto(f"{sphinx_search_server}/index.html")
+    page.click("[data-search-trigger]")
+    field = page.locator("#lumina-search-modal input")
+    field.fill("previous")
+    expect(page.locator("[data-search-result]").first).to_have_attribute(
+        "href", re.compile(r"q=previous$")
+    )
+    field.fill("replacement")
+    field.press("Enter")
+    expect(page).to_have_url(re.compile(r"search\.html\?q=replacement$"))
+
+
+@pytest.mark.parametrize("keyboard", [True, False])
+def test_search_current_fragment(page: Page, live_server: str, keyboard: bool):
+    """Following the current heading again does not fire hashchange."""
+    fragment = "#lumina-search-pagefind"
+    page.goto(f"{live_server}/guides/search.html{fragment}")
+    page.click("[data-search-trigger]")
+    modal = page.locator("#lumina-search-modal")
+    field = modal.locator("input")
+    field.fill("pagefind")
+    target = modal.locator(f'a[href$="{fragment}"]').first
+    expect(target).to_be_visible()
+    if keyboard:
+        for _ in range(target.evaluate("el => Number(el.id.split('-').pop())")):
+            field.press("ArrowDown")
+        field.press("Enter")
+    else:
+        target.click()
+    expect(modal).to_be_hidden()
+    assert page.evaluate("localStorage.getItem('sphinx_highlight_terms')") is None
+    expect(page.locator(".lumina-article span.highlighted").first).to_be_visible()
+
+
+def test_search_keeps_results_when_one_fragment_fails(page: Page):
+    page.route("**/_pagefind/fragment/*", lambda route: route.abort(), times=1)
+    page.click("[data-search-trigger]")
+    page.locator("#lumina-search-modal input").fill("pagefind")
+    expect(page.locator('[data-search-result][href*="#"]').first).to_be_visible()
