@@ -60,7 +60,7 @@ All options go in `html_theme_options` in your `conf.py`. Every option has a sen
 * - `logo_only`
   - string
   - `"false"`
-  - When `"true"`, hides the project name in the header and shows only the logo.
+  - When `"true"`, shows only the logo in the header. The home link keeps the project title as its accessible name.
 * - `light_logo`
   - string
   - `""`

@@ -170,3 +170,18 @@ def test_social_links_string_warns(tmp_path):
     assert "social_links must be a list" in warnings.getvalue()
     soup = BeautifulSoup((tmp_path / "out/index.html").read_text(), "html.parser")
     assert not soup.select("header a[target=_blank]")
+
+
+def test_logo_only_home_link_has_name(tmp_path):
+    src = tmp_path / "src"
+    src.mkdir()
+    (src / "conf.py").write_text('project = "Atlas"\nhtml_theme = "lumina"\n')
+    (src / "index.rst").write_text("Home\n====\n")
+    for icon in ("", "hexagon"):
+        out = tmp_path / (icon or "default")
+        options = {"logo_only": "true", "logo_icon": icon}
+        sphinx_app(src, out, confoverrides={"html_theme_options": options}).build()
+        html = BeautifulSoup((out / "index.html").read_text(), "html.parser")
+        home = html.select_one("header a")
+        assert not home.get_text(strip=True)
+        assert home["aria-label"] == "Atlas"
