@@ -87,6 +87,7 @@ function matchSymbols(symbols, query, scope) {
 export default function searchModal() {
   // Thousands of entries on API sites; kept outside Alpine's reactive state.
   let symbols = [];
+  let pending;
   return {
     query: "",
     results: [],
@@ -114,16 +115,12 @@ export default function searchModal() {
 
       // A result on the current page only changes the hash; close so the target shows,
       // and mark the stored terms now instead of on the next page opened.
-      window.addEventListener("hashchange", () => {
-        if (this.$el.open) this.close();
-        // sphinx_highlight.js declares a top-level const, not a window property.
-        if (typeof SphinxHighlight !== "undefined") SphinxHighlight.highlightSearchWords();
-      });
+      window.addEventListener("hashchange", () => this.highlightOnPage());
 
       // "/" shortcut — open search when not typing in an input
       document.addEventListener("keydown", (e) => {
         if (e.key !== "/") return;
-        if (this.$el.open) return;
+        if (this.$root.open) return;
         const tag = document.activeElement?.tagName;
         const editable = document.activeElement?.isContentEditable;
         if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || editable) return;
@@ -140,11 +137,11 @@ export default function searchModal() {
     },
 
     toggle(trigger) {
-      this.$el.open ? this.close() : this.openModal(trigger);
+      this.$root.open ? this.close() : this.openModal(trigger);
     },
 
     async openModal(trigger) {
-      if (this.$el.open) return;
+      if (this.$root.open) return;
       this._trigger = trigger || document.activeElement;
       this.query = "";
       this.scope = "";
@@ -155,19 +152,19 @@ export default function searchModal() {
       this.selectedIndex = 0;
       this.error = null;
 
-      this.$el.showModal();
+      this.$root.showModal();
       await this.$nextTick();
       this.$refs.searchInput?.focus();
 
       if (!this.loaded) {
         await this.loadSearchEngine();
       }
-      if (this.$el.open) await this.search();
+      if (this.$root.open) await this.search();
     },
 
     close() {
       this._requestId++;
-      if (this.$el.open) this.$el.close();
+      if (this.$root.open) this.$root.close();
       this._trigger?.focus();
       this._trigger = null;
     },
@@ -248,8 +245,20 @@ export default function searchModal() {
       // Opening the modal and the debounced input can both search for the same
       // text. Re-running it must not reset a selection the reader already moved.
       if (key === this._shownKey && this.results.length) return;
+      // Enter, the debounced input and modal initialization can overlap.
+      if (pending?.key === key && pending.id === this._requestId) return pending.promise;
+      const id = ++this._requestId;
+      const promise = this._runSearch(query, scope, key, id);
+      pending = { key, id, promise };
+      try {
+        await promise;
+      } finally {
+        if (pending?.id === id) pending = null;
+      }
+    },
+
+    async _runSearch(query, scope, key, requestId) {
       this.error = null;
-      const requestId = ++this._requestId;
       this._shownKey = null;
       this.selectedIndex = 0;
       this.searching = false;
@@ -272,9 +281,11 @@ export default function searchModal() {
           const search = await this.pagefind.search(query, {
             filters: scope ? { section: scope } : {},
           });
-          const data = await Promise.all(
+          const fragments = await Promise.allSettled(
             search.results.slice(0, 10).map((r) => r.data()),
           );
+          const data = fragments.filter((r) => r.status === "fulfilled").map((r) => r.value);
+          if (fragments.length && !data.length) throw fragments[0].reason;
           results = data.flatMap((r) => {
             const page = {
               title: r.meta?.title || t("Untitled"),
@@ -296,7 +307,7 @@ export default function searchModal() {
             return [page, ...headings];
           });
           results = [...matchSymbols(symbols, query, scope), ...results];
-          this._cacheResults(key, results);
+          if (data.length === fragments.length) this._cacheResults(key, results);
         } else {
           if (this.backend === "pagefind") {
             this.error = t("Instant search is unavailable. Use Sphinx search below.");
@@ -310,6 +321,7 @@ export default function searchModal() {
         if (requestId !== this._requestId || query !== this.query.trim() || scope !== this.scope) return;
         this.error = t("Instant search is unavailable. Sphinx search covers all docs.");
         this.results = [...matchSymbols(symbols, query, scope), ...this.fallbackResults(query)];
+        this._shownKey = key;
       } finally {
         if (requestId === this._requestId) this.searching = false;
       }
@@ -355,26 +367,44 @@ export default function searchModal() {
 
     scrollToSelected() {
       this.$nextTick(() => {
-        this.$el.querySelectorAll("[data-search-result]")[this.selectedIndex]
+        this.$root.querySelectorAll("[data-search-result]")[this.selectedIndex]
           ?.scrollIntoView({ block: "nearest" });
       });
     },
 
+    highlightOnPage() {
+      if (this.$root.open) this.close();
+      // sphinx_highlight.js declares a top-level const, not a window property.
+      if (typeof SphinxHighlight !== "undefined") SphinxHighlight.highlightSearchWords();
+    },
+
     /* Sphinx's sphinx_highlight.js marks these terms on the page that opens next,
        the same hand-off its own search page uses. */
-    rememberQuery() {
+    rememberQuery(url, event) {
       try {
         localStorage.setItem("sphinx_highlight_terms", this.query.trim());
       } catch {
         // Highlighting is optional when storage is blocked.
       }
+      // Following the current fragment again does not fire hashchange.
+      if (event?.ctrlKey || event?.metaKey || event?.shiftKey || event?.altKey) return;
+      if (location.hash && new URL(url, document.baseURI).href === location.href) {
+        this.highlightOnPage();
+      }
     },
 
-    goToSelected() {
-      if (this.results[this.selectedIndex]) {
-        this.rememberQuery();
-        window.location.href = this.results[this.selectedIndex].url;
-      }
+    async goToSelected() {
+      // Flush the debounce before following a result. A later edit or close
+      // while the request runs cancels this navigation.
+      const search = this.search();
+      const requestId = this._requestId;
+      await search;
+      if (!this.$root.open || requestId !== this._requestId) return;
+      if (this._shownKey !== JSON.stringify([this.query.trim(), this.scope])) return;
+      const result = this.results[this.selectedIndex];
+      if (!result) return;
+      this.rememberQuery(result.url);
+      window.location.href = result.url;
     },
   };
 }

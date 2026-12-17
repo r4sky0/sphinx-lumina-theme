@@ -91,8 +91,10 @@ html_theme_options = {
 ```
 
 The built-in search works without any additional setup. It searches all pages
-and does not provide section filters or heading results in the dialog. If
-Pagefind cannot load or a query fails, Lumina offers a link to this search page.
+and does not provide section filters or heading results in the dialog.
+If some Pagefind results fail to load, Lumina shows the results it received.
+If Pagefind cannot load or the entire query fails, Lumina offers a link to
+the built-in search page.
 
 :::{note}
 **Search during development:** Pagefind indexes your content during full builds. During live preview with `sphinx-autobuild`, search may not be available. Use {kbd}`⌘F` / {kbd}`Ctrl+F` for in-page search instead.
