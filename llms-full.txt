@@ -2194,7 +2194,7 @@ icon: rocket
 # Getting Started
 ```
 
-The icon appears next to the page title in the sidebar. Pages without an `icon` field are unaffected — no empty space, no layout shift.
+The icon appears next to the page title in the sidebar with both the `html` and `dirhtml` builders. Pages without an `icon` field are unaffected — no empty space, no layout shift.
 
 #### TIP
 Sidebar icons work best on top-level section pages. Adding icons to every nested page creates visual clutter.
@@ -2964,7 +2964,7 @@ choose **All docs** to search the whole documentation build. Opening the dialog
 starts with **All docs** each time. When a section has no matches, **Search all
 docs** broadens the search without changing your query.
 
-Scopes come from your [doc sections](guides/navigation.html.md) configuration,
+Page results and API symbols share the same scopes. These come from your [doc sections](guides/navigation.html.md) configuration,
 including multi-path and default sections. Without `doc_sections`, Lumina uses
 the root toctree’s document titles and includes each entry’s descendants. A page
 listed under several branches belongs to the first one. Pages outside those
@@ -3125,7 +3125,7 @@ This is for niche cases — internal-only sites that don’t want to leak struct
 
 ## Replacing `robots.txt`
 
-Lumina only writes `robots.txt` if one isn’t already at the build root. Drop your own into a directory and point `html_extra_path` at it:
+Lumina refreshes its generated `robots.txt` on rebuilds while the Sphinx cache retains a matching copy. It preserves custom files and manual edits. Drop your own into a directory and point `html_extra_path` at it:
 
 ```python
 html_extra_path = ["public"]  # public/robots.txt will win

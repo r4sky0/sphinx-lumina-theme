@@ -103,7 +103,7 @@ This is for niche cases — internal-only sites that don’t want to leak struct
 
 ## Replacing `robots.txt`
 
-Lumina only writes `robots.txt` if one isn’t already at the build root. Drop your own into a directory and point `html_extra_path` at it:
+Lumina refreshes its generated `robots.txt` on rebuilds while the Sphinx cache retains a matching copy. It preserves custom files and manual edits. Drop your own into a directory and point `html_extra_path` at it:
 
 ```python
 html_extra_path = ["public"]  # public/robots.txt will win
