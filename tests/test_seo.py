@@ -2,6 +2,7 @@
 
 import json
 
+import pytest
 from bs4 import BeautifulSoup
 from conftest import copy_sample_docs, sphinx_app
 
@@ -986,3 +987,21 @@ def test_noindex_page_keeps_same_named_pages_in_sitemap(tmp_path):
     sitemap = (tmp_path / "out/sitemap.xml").read_text()
     assert "https://example.com/changelog.html" not in sitemap
     assert "https://example.com/api/changelog.html" in sitemap
+
+
+@pytest.mark.parametrize("suffix", [".html", ""])
+def test_noindex_excludes_literal_docname(tmp_path, suffix):
+    src = tmp_path / "src"
+    src.mkdir()
+    (src / "conf.py").write_text(
+        'html_theme = "lumina"\nhtml_baseurl = "https://example.com/"\n'
+    )
+    (src / "index.rst").write_text("Home\n====\n\n.. toctree::\n\n   [id]\n   i\n")
+    (src / "[id].rst").write_text(":noindex: true\n\nPrivate\n=======\n")
+    (src / "i.rst").write_text("Public\n======\n")
+    sphinx_app(
+        src, tmp_path / "out", confoverrides={"html_file_suffix": suffix}
+    ).build()
+    sitemap = (tmp_path / "out/sitemap.xml").read_text()
+    assert f"https://example.com/i{suffix}</loc>" in sitemap
+    assert "[id]" not in sitemap
