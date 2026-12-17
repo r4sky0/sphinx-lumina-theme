@@ -1,5 +1,39 @@
 # Releases
 
+## v2.25.1 (2026-12-17)
+
+### Bug Fixes
+
+- **header**: Name the home link in logo-only mode
+  ([#266](https://github.com/r4sky0/sphinx-lumina-theme/pull/266),
+  [`d3f287b`](https://github.com/r4sky0/sphinx-lumina-theme/commit/d3f287bf54c0e8f4c62c125b7d8f1b5342dcee8f))
+- **search**: Follow the current query and handle repeated heading selections
+  ([#264](https://github.com/r4sky0/sphinx-lumina-theme/pull/264),
+  [`5486c85`](https://github.com/r4sky0/sphinx-lumina-theme/commit/5486c85d00be2b6073c27ca607b10ecfff8a7e11))
+- **seo**: Match noindex sitemap exclusions literally
+  ([#265](https://github.com/r4sky0/sphinx-lumina-theme/pull/265),
+  [`6e7fb7b`](https://github.com/r4sky0/sphinx-lumina-theme/commit/6e7fb7b77c7cd24c73429ce192ece3601cb95407))
+
+<details>
+<summary>Maintenance</summary>
+
+#### Build System
+
+- **deps**: Bump actions/setup-node from 7.1.0 to 7.2.0 in the github-actions-minor group
+  ([#261](https://github.com/r4sky0/sphinx-lumina-theme/pull/261),
+  [`e6b1fdb`](https://github.com/r4sky0/sphinx-lumina-theme/commit/e6b1fdb1c0762ec6ce6a52638eea6dd171ccde30))
+- **deps**: Bump the npm-minor group across 1 directory with 6 updates
+  ([#262](https://github.com/r4sky0/sphinx-lumina-theme/pull/262),
+  [`291c6f1`](https://github.com/r4sky0/sphinx-lumina-theme/commit/291c6f1627cef2e19a8e5ba90881d4c017a0113b))
+- **deps**: Bump the uv-minor group across 1 directory with 5 updates
+  ([#257](https://github.com/r4sky0/sphinx-lumina-theme/pull/257),
+  [`42f6669`](https://github.com/r4sky0/sphinx-lumina-theme/commit/42f666981302316a3050397a7b89004270a844a1))
+- **deps**: Refresh Python and JavaScript dependencies and Lucide icons
+  ([#263](https://github.com/r4sky0/sphinx-lumina-theme/pull/263),
+  [`67cb1fb`](https://github.com/r4sky0/sphinx-lumina-theme/commit/67cb1fba6207362ccb82302377f6d8036ebd8815))
+
+</details>
+
 ## v2.25.0 (2026-12-04)
 
 ### Features
