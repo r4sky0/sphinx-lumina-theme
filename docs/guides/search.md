@@ -92,6 +92,7 @@ html_theme_options = {
 
 The built-in search works without any additional setup. It searches all pages
 and does not provide section filters or heading results in the dialog.
+If Pagefind takes more than five seconds to load, initialize, or fetch section filters, the dialog offers Sphinx search.
 If some Pagefind results fail to load, Lumina shows the results it received.
 If Pagefind cannot load or the entire query fails, Lumina offers a link to
 the built-in search page.
