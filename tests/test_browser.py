@@ -1270,7 +1270,8 @@ def test_search_scopes_and_heading_links(page: Page, live_server: str):
     for href in links.evaluate_all("els => els.map(el => el.getAttribute('href'))"):
         assert "/contributing/" in href
     expect(modal.get_by_text("Contributing", exact=True).first).to_be_visible()
-    heading = modal.locator('[data-search-result][href*="#"]').first
+    expect(modal.locator('[data-search-result][href$="#searchModal"]')).to_be_visible()
+    heading = modal.locator('[data-search-result][href*="#lumina-search-"]').first
     expect(heading).to_be_visible()
     href = heading.get_attribute("href")
     heading.click()
