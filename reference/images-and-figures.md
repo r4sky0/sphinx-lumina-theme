@@ -79,6 +79,9 @@ Text that wraps around the image.
 Figures wrap an image with a caption and optional legend. Use them when an image needs explanation or attribution.
 
 ![Wide placeholder image](reference/_images/placeholder-wide.svg)
+```rst
+**Figure 1.** A wide placeholder image demonstrating the figure directive. Figures support full Markdown in captions including **bold**, *italic*, and `code`.
+```
 
 The MyST syntax:
 

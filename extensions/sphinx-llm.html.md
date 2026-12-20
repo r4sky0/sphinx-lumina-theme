@@ -18,6 +18,10 @@ Lumina automatically adds a `<link rel="alternate">` tag in the HTML `<head>` po
 uv add sphinx-llm
 ```
 
+```rst
+conf.py
+```
+
 ```python
 extensions = ["sphinx_llm.txt"]
 ```
@@ -25,6 +29,10 @@ extensions = ["sphinx_llm.txt"]
 That’s it. On the next build, `llms.txt` and per-page `.md` files appear alongside your HTML output.
 
 Lumina’s own documentation builds with `-W` and also sets these options:
+
+```rst
+conf.py
+```
 
 ```python
 llms_txt_full_build = True

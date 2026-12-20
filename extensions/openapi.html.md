@@ -8,6 +8,10 @@
 uv add sphinxcontrib-openapi
 ```
 
+```rst
+conf.py
+```
+
 ```python
 extensions = ["sphinxcontrib.openapi"]
 openapi_default_renderer = "httpdomain"
@@ -39,6 +43,10 @@ To start with all definitions expanded, set `"api_expanded": "true"` in `html_th
 ## Interactive Features
 
 Set `api_base_url` in your theme options to activate two interactive features on every HTTP endpoint:
+
+```rst
+conf.py
+```
 
 ```python
 html_theme_options = {
@@ -143,6 +151,10 @@ Each signature shows its configured server hostname. The **Server URL** field an
 ### Disabling Try it out
 
 To keep the “Copy as curl” button but hide the interactive panel:
+
+```rst
+conf.py
+```
 
 ```python
 html_theme_options = {

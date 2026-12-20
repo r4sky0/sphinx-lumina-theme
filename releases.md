@@ -31,9 +31,6 @@
   ([#265](https://github.com/r4sky0/sphinx-lumina-theme/pull/265),
   [`6e7fb7b`](https://github.com/r4sky0/sphinx-lumina-theme/commit/6e7fb7b77c7cd24c73429ce192ece3601cb95407))
 
-<details>
-<summary>Maintenance</summary>
-
 #### Build System
 
 - **deps**: Bump actions/setup-node from 7.1.0 to 7.2.0 in the github-actions-minor group
@@ -48,8 +45,6 @@
 - **deps**: Refresh Python and JavaScript dependencies and Lucide icons
   ([#263](https://github.com/r4sky0/sphinx-lumina-theme/pull/263),
   [`67cb1fb`](https://github.com/r4sky0/sphinx-lumina-theme/commit/67cb1fba6207362ccb82302377f6d8036ebd8815))
-
-</details>
 
 ## v2.25.0 (2026-12-04)
 
@@ -75,9 +70,6 @@
   ([#256](https://github.com/r4sky0/sphinx-lumina-theme/pull/256),
   [`e7265d2`](https://github.com/r4sky0/sphinx-lumina-theme/commit/e7265d243ab71d2d3393e0f531209b9079b44185))
 
-<details>
-<summary>Maintenance</summary>
-
 #### Build System
 
 - **deps**: Bump mistune from 3.3.3 to 3.3.4
@@ -89,8 +81,6 @@
 - **deps**: Bump the npm-minor group across 1 directory with 5 updates
   ([#244](https://github.com/r4sky0/sphinx-lumina-theme/pull/244),
   [`d350160`](https://github.com/r4sky0/sphinx-lumina-theme/commit/d350160a7a4667ab76b081119ea2a4bc641c5e8c))
-
-</details>
 
 ## v2.23.0 (2026-11-28)
 
@@ -153,16 +143,11 @@
   ([#240](https://github.com/r4sky0/sphinx-lumina-theme/pull/240),
   [`6e6efc0`](https://github.com/r4sky0/sphinx-lumina-theme/commit/6e6efc0659f73ad3763f336014be912ca6e7c9e5))
 
-<details>
-<summary>Maintenance</summary>
-
 #### Continuous Integration
 
 - **release**: Publish and deploy the tagged commit; build sdist without pnpm
   ([#239](https://github.com/r4sky0/sphinx-lumina-theme/pull/239),
   [`5ac3f62`](https://github.com/r4sky0/sphinx-lumina-theme/commit/5ac3f626ed6cac3ff8f1063797a0f3f290256b80))
-
-</details>
 
 ## v2.21.1 (2026-11-10)
 
@@ -204,9 +189,6 @@
   ([#230](https://github.com/r4sky0/sphinx-lumina-theme/pull/230),
   [`2847629`](https://github.com/r4sky0/sphinx-lumina-theme/commit/28476298ee08bdf39d822914decf3c3c443665e8))
 
-<details>
-<summary>Maintenance</summary>
-
 #### Build System
 
 - **deps**: Bump the uv-minor group with 10 updates
@@ -221,8 +203,6 @@
 - Run extension tests on Python 3.14 and 3.15
   ([#232](https://github.com/r4sky0/sphinx-lumina-theme/pull/232),
   [`3c4ebc9`](https://github.com/r4sky0/sphinx-lumina-theme/commit/3c4ebc95dea8f7ea85c2582014864fdd26215300))
-
-</details>
 
 ## v2.19.4 (2026-11-07)
 
@@ -240,9 +220,6 @@
   ([#229](https://github.com/r4sky0/sphinx-lumina-theme/pull/229),
   [`5a79730`](https://github.com/r4sky0/sphinx-lumina-theme/commit/5a79730eacd5e24a0d4e6fffa642c6496291c0f1))
 
-<details>
-<summary>Maintenance</summary>
-
 #### Build System
 
 - **deps**: Bump pnpm/action-setup from 6.1.0 to 6.1.1 in the github-actions-minor group across 1
@@ -252,8 +229,6 @@
   ([#219](https://github.com/r4sky0/sphinx-lumina-theme/pull/219),
   [`9913256`](https://github.com/r4sky0/sphinx-lumina-theme/commit/99132561e75319aea7ba4e080bc0ee72ec657b58))
 
-</details>
-
 ## v2.19.2 (2026-11-07)
 
 ### Bug Fixes
@@ -261,9 +236,6 @@
 - **search**: Resolve fallback search link under dirhtml builds
   ([#220](https://github.com/r4sky0/sphinx-lumina-theme/pull/220),
   [`46d9dfc`](https://github.com/r4sky0/sphinx-lumina-theme/commit/46d9dfce32552646a7e8f938140614e4a4fd132f))
-
-<details>
-<summary>Maintenance</summary>
 
 #### Build System
 
@@ -292,8 +264,6 @@
 - Filter upstream deprecation warnings
   ([#223](https://github.com/r4sky0/sphinx-lumina-theme/pull/223),
   [`ccc2d81`](https://github.com/r4sky0/sphinx-lumina-theme/commit/ccc2d81f52704b63c9de4c58277669514ea06edf))
-
-</details>
 
 ## v2.19.1 (2026-11-04)
 
@@ -358,16 +328,11 @@
 - Add font tokens for custom fonts ([#210](https://github.com/r4sky0/sphinx-lumina-theme/pull/210),
   [`9506146`](https://github.com/r4sky0/sphinx-lumina-theme/commit/9506146db6aeea6901485f09b6868e9f269bdc32))
 
-<details>
-<summary>Maintenance</summary>
-
 #### Build System
 
 - **deps-dev**: Bump lucide-static from 1.61.0 to 1.62.0 in the npm-minor group
   ([#209](https://github.com/r4sky0/sphinx-lumina-theme/pull/209),
   [`97c2466`](https://github.com/r4sky0/sphinx-lumina-theme/commit/97c2466fd54e833e13b3780ea247ea7b51b60d21))
-
-</details>
 
 ## v2.14.2 (2026-10-29)
 
@@ -401,16 +366,11 @@
   ([#205](https://github.com/r4sky0/sphinx-lumina-theme/pull/205),
   [`3264243`](https://github.com/r4sky0/sphinx-lumina-theme/commit/326424359b7166d619a300e1e6650be00dac0397))
 
-<details>
-<summary>Maintenance</summary>
-
 #### Build System
 
 - **deps-dev**: Bump the npm-minor group with 4 updates
   ([#202](https://github.com/r4sky0/sphinx-lumina-theme/pull/202),
   [`d2555e3`](https://github.com/r4sky0/sphinx-lumina-theme/commit/d2555e3cb4361cac0660dbebc17f33e289597e2d))
-
-</details>
 
 ## v2.13.0 (2026-10-28)
 
@@ -434,16 +394,11 @@
   ([#199](https://github.com/r4sky0/sphinx-lumina-theme/pull/199),
   [`d44e4f4`](https://github.com/r4sky0/sphinx-lumina-theme/commit/d44e4f4ca4d15e5252c2c7fc19cf27bb6959a4e1))
 
-<details>
-<summary>Maintenance</summary>
-
 #### Continuous Integration
 
 - **release**: Comment on released pull requests and issues
   ([#204](https://github.com/r4sky0/sphinx-lumina-theme/pull/204),
   [`2c50674`](https://github.com/r4sky0/sphinx-lumina-theme/commit/2c506743409aefd2bd099466f31f4f41f348a379))
-
-</details>
 
 ## v2.12.2 (2026-10-28)
 
@@ -453,16 +408,11 @@
   ([#203](https://github.com/r4sky0/sphinx-lumina-theme/pull/203),
   [`872866d`](https://github.com/r4sky0/sphinx-lumina-theme/commit/872866dcf7108f5b43306ce497e830052881db09))
 
-<details>
-<summary>Maintenance</summary>
-
 #### Build System
 
 - **deps-dev**: Pin test mermaid to sphinxcontrib-mermaid’s default version
   ([#200](https://github.com/r4sky0/sphinx-lumina-theme/pull/200),
   [`0e6a74d`](https://github.com/r4sky0/sphinx-lumina-theme/commit/0e6a74dc1aa33e40be230d10523591a2140114b9))
-
-</details>
 
 ## v2.12.1 (2026-10-28)
 
@@ -471,9 +421,6 @@
 - **headings**: Space the permalink icon from heading text
   ([#198](https://github.com/r4sky0/sphinx-lumina-theme/pull/198),
   [`32164dc`](https://github.com/r4sky0/sphinx-lumina-theme/commit/32164dc67d5dd4be5d866370feb2f68bd75a6ce3))
-
-<details>
-<summary>Maintenance</summary>
 
 #### Build System
 
@@ -495,8 +442,6 @@
 - **deps**: Bump the uv group across 1 directory with 2 updates
   ([#191](https://github.com/r4sky0/sphinx-lumina-theme/pull/191),
   [`e4290d7`](https://github.com/r4sky0/sphinx-lumina-theme/commit/e4290d7afbb1e15e19f5dd2fe46d5376342d6b29))
-
-</details>
 
 ## v2.12.0 (2026-10-16)
 
@@ -594,9 +539,6 @@
   ([#173](https://github.com/r4sky0/sphinx-lumina-theme/pull/173),
   [`2ad1743`](https://github.com/r4sky0/sphinx-lumina-theme/commit/2ad1743c6cfb103376d6fa5534f019c42c49b1cb))
 
-<details>
-<summary>Maintenance</summary>
-
 #### Build System
 
 - **deps**: Bump fast-uri from 3.1.5 to 3.1.8
@@ -621,8 +563,6 @@
   ([#172](https://github.com/r4sky0/sphinx-lumina-theme/pull/172),
   [`78256b6`](https://github.com/r4sky0/sphinx-lumina-theme/commit/78256b64cc33a3db517196600b2069d4561f3e12))
 
-</details>
-
 ## v2.9.3 (2026-10-10)
 
 ### Bug Fixes
@@ -631,16 +571,11 @@
   ([#164](https://github.com/r4sky0/sphinx-lumina-theme/pull/164),
   [`1f72bde`](https://github.com/r4sky0/sphinx-lumina-theme/commit/1f72bde908af0482135e1ab2ab0d22bf49ec3e90))
 
-<details>
-<summary>Maintenance</summary>
-
 #### Build System
 
 - **deps**: Bump the uv group across 1 directory with 2 updates
   ([#166](https://github.com/r4sky0/sphinx-lumina-theme/pull/166),
   [`72e61a4`](https://github.com/r4sky0/sphinx-lumina-theme/commit/72e61a44db1e08004ae07b5df54f6aa7cac3be4b))
-
-</details>
 
 ## v2.9.2 (2026-10-10)
 
@@ -650,16 +585,11 @@
   ([#161](https://github.com/r4sky0/sphinx-lumina-theme/pull/161),
   [`42e9028`](https://github.com/r4sky0/sphinx-lumina-theme/commit/42e90284d00d8c172f01cf5d746ba2ffde7722d9))
 
-<details>
-<summary>Maintenance</summary>
-
 #### Build System
 
 - **deps**: Bump the npm-minor group with 3 updates
   ([#165](https://github.com/r4sky0/sphinx-lumina-theme/pull/165),
   [`7fd066b`](https://github.com/r4sky0/sphinx-lumina-theme/commit/7fd066bd14cb93f248b27d037c4eb757e15b9aed))
-
-</details>
 
 ## v2.9.1 (2026-09-28)
 
@@ -668,9 +598,6 @@
 - Prevent announcement overflow and mobile breadcrumb overlap
   ([#163](https://github.com/r4sky0/sphinx-lumina-theme/pull/163),
   [`f5c4e8d`](https://github.com/r4sky0/sphinx-lumina-theme/commit/f5c4e8d8a9c8b92863b2a2cdccdc9ed7a781b8a5))
-
-<details>
-<summary>Maintenance</summary>
 
 #### Build System
 
@@ -698,8 +625,6 @@
 
 - Stabilize browser checks ([#162](https://github.com/r4sky0/sphinx-lumina-theme/pull/162),
   [`88db9ad`](https://github.com/r4sky0/sphinx-lumina-theme/commit/88db9ad3289a37e62074e8272bbf848bb9641df6))
-
-</details>
 
 ## v2.9.0 (2026-09-25)
 
@@ -773,16 +698,11 @@
   ([#145](https://github.com/r4sky0/sphinx-lumina-theme/pull/145),
   [`6f4ea25`](https://github.com/r4sky0/sphinx-lumina-theme/commit/6f4ea2546b79b2a2e97cc708fcd5c72665352049))
 
-<details>
-<summary>Maintenance</summary>
-
 #### Documentation
 
 - Consolidate repository instructions
   ([#146](https://github.com/r4sky0/sphinx-lumina-theme/pull/146),
   [`770e3e5`](https://github.com/r4sky0/sphinx-lumina-theme/commit/770e3e5b95e95791547e5de5156e2a1af968313c))
-
-</details>
 
 ## v2.1.2 (2026-09-21)
 
@@ -829,9 +749,6 @@
   ([#140](https://github.com/r4sky0/sphinx-lumina-theme/pull/140),
   [`1d6cd54`](https://github.com/r4sky0/sphinx-lumina-theme/commit/1d6cd54f98b3adf0e8aa605ccec9e6fd4cc17894))
 
-<details>
-<summary>Maintenance</summary>
-
 #### Continuous Integration
 
 - Update checkout pin comments ([#138](https://github.com/r4sky0/sphinx-lumina-theme/pull/138),
@@ -841,8 +758,6 @@
 
 - Document uv workflow ([#139](https://github.com/r4sky0/sphinx-lumina-theme/pull/139),
   [`6ffff55`](https://github.com/r4sky0/sphinx-lumina-theme/commit/6ffff555e8cdb8619517563a6e36896b6228b162))
-
-</details>
 
 ## v1.44.1 (2026-09-20)
 
@@ -855,9 +770,6 @@
 - **release**: Set up build tools before semantic release
   ([`4642d5b`](https://github.com/r4sky0/sphinx-lumina-theme/commit/4642d5b7c0cad03e0628d1aa5f8f4bf09b9c00c7))
 
-<details>
-<summary>Maintenance</summary>
-
 #### Continuous Integration
 
 - Harden GitHub Actions workflows ([#135](https://github.com/r4sky0/sphinx-lumina-theme/pull/135),
@@ -868,8 +780,6 @@
 - Polish user-facing documentation ([#134](https://github.com/r4sky0/sphinx-lumina-theme/pull/134),
   [`f6593f0`](https://github.com/r4sky0/sphinx-lumina-theme/commit/f6593f0b2edf5e40c34a0fe99bddb5b4007a5522))
 
-</details>
-
 ## v1.44.0 (2026-09-19)
 
 ### Features
@@ -877,9 +787,6 @@
 - **docs**: Add Google site verification file
   ([#133](https://github.com/r4sky0/sphinx-lumina-theme/pull/133),
   [`40ab849`](https://github.com/r4sky0/sphinx-lumina-theme/commit/40ab8491151e9ea5bf6c506ac2f0a42771d4aa5f))
-
-<details>
-<summary>Maintenance</summary>
 
 #### Build System
 
@@ -911,8 +818,6 @@
   ([#125](https://github.com/r4sky0/sphinx-lumina-theme/pull/125),
   [`7c9dd39`](https://github.com/r4sky0/sphinx-lumina-theme/commit/7c9dd39c20e4603218918f44440858d6124a576b))
 
-</details>
-
 ## v1.43.0 (2026-06-11)
 
 ### Features
@@ -929,9 +834,6 @@
   ([#114](https://github.com/r4sky0/sphinx-lumina-theme/pull/114),
   [`debd271`](https://github.com/r4sky0/sphinx-lumina-theme/commit/debd27199c8c5c0ab65f992acf0425d5c080c3ed))
 
-<details>
-<summary>Maintenance</summary>
-
 #### Build System
 
 - **deps**: Bump mistune from 3.2.0 to 3.2.1 in the uv group across 1 directory
@@ -943,8 +845,6 @@
 - **deps**: Bump the github-actions-minor group across 1 directory with 2 updates
   ([#112](https://github.com/r4sky0/sphinx-lumina-theme/pull/112),
   [`d4cb2d4`](https://github.com/r4sky0/sphinx-lumina-theme/commit/d4cb2d4b86268d711fe1ad931f34261e64cbe12b))
-
-</details>
 
 ## v1.41.0 (2026-05-03)
 
@@ -977,9 +877,6 @@
 - Add per-block code line-wrap toggle ([#97](https://github.com/r4sky0/sphinx-lumina-theme/pull/97),
   [`273e884`](https://github.com/r4sky0/sphinx-lumina-theme/commit/273e884ca0fb37963e73c8c3b1c6d783d8148d0c))
 
-<details>
-<summary>Maintenance</summary>
-
 #### Build System
 
 - **deps**: Bump pnpm/action-setup from 6.0.3 to 6.0.4 in the github-actions-minor group
@@ -988,8 +885,6 @@
 - **deps**: Bump the npm-minor group with 5 updates
   ([#100](https://github.com/r4sky0/sphinx-lumina-theme/pull/100),
   [`85186b8`](https://github.com/r4sky0/sphinx-lumina-theme/commit/85186b83feb60c92dfee0476a17d8be34daa1302))
-
-</details>
 
 ## v1.38.0 (2026-05-01)
 
@@ -1005,15 +900,10 @@
   ([#95](https://github.com/r4sky0/sphinx-lumina-theme/pull/95),
   [`9ceb12e`](https://github.com/r4sky0/sphinx-lumina-theme/commit/9ceb12ea83de6741ef5ab06112deb02205107746))
 
-<details>
-<summary>Maintenance</summary>
-
 #### Documentation
 
 - Add CSS variables reference page ([#94](https://github.com/r4sky0/sphinx-lumina-theme/pull/94),
   [`f6ec452`](https://github.com/r4sky0/sphinx-lumina-theme/commit/f6ec452f1c8a9b9bee45fe24e6c0dd71530e79f2))
-
-</details>
 
 ## v1.37.0 (2026-05-01)
 
@@ -1060,9 +950,6 @@
   ([#87](https://github.com/r4sky0/sphinx-lumina-theme/pull/87),
   [`da1e37a`](https://github.com/r4sky0/sphinx-lumina-theme/commit/da1e37ab8957799461f77284694dbab87ef06a9a))
 
-<details>
-<summary>Maintenance</summary>
-
 #### Build System
 
 - **deps**: Bump actions/setup-node from 6.3.0 to 6.4.0 in the github-actions-minor group
@@ -1081,8 +968,6 @@
   ([#86](https://github.com/r4sky0/sphinx-lumina-theme/pull/86),
   [`3e487e0`](https://github.com/r4sky0/sphinx-lumina-theme/commit/3e487e0d526171fdb336006adc5837be1fe56342))
 
-</details>
-
 ## v1.35.0 (2026-04-16)
 
 ### Features
@@ -1099,16 +984,11 @@
   ([#78](https://github.com/r4sky0/sphinx-lumina-theme/pull/78),
   [`7871617`](https://github.com/r4sky0/sphinx-lumina-theme/commit/78716171b467c18a0ce74cb77d1985d0746184fe))
 
-<details>
-<summary>Maintenance</summary>
-
 #### Build System
 
 - **deps**: Bump dompurify from 3.3.3 to 3.4.0
   ([#73](https://github.com/r4sky0/sphinx-lumina-theme/pull/73),
   [`86c94c6`](https://github.com/r4sky0/sphinx-lumina-theme/commit/86c94c6558c5270d19476600581e6d110607c239))
-
-</details>
 
 ## v1.33.3 (2026-04-16)
 
@@ -1202,16 +1082,11 @@
 - Tighten tab component spacing ([#64](https://github.com/r4sky0/sphinx-lumina-theme/pull/64),
   [`58c5429`](https://github.com/r4sky0/sphinx-lumina-theme/commit/58c542983aa9aff1bcabadb1d712f9b3e97eed07))
 
-<details>
-<summary>Maintenance</summary>
-
 #### Build System
 
 - **deps-dev**: Bump pytest from 9.0.2 to 9.0.3 in the uv group across 1 directory
   ([#56](https://github.com/r4sky0/sphinx-lumina-theme/pull/56),
   [`d5b1bb7`](https://github.com/r4sky0/sphinx-lumina-theme/commit/d5b1bb754e49c83e0394e07d55c60f5f3b3476aa))
-
-</details>
 
 ## v1.28.0 (2026-04-14)
 
@@ -1253,9 +1128,6 @@
   ([#57](https://github.com/r4sky0/sphinx-lumina-theme/pull/57),
   [`853be35`](https://github.com/r4sky0/sphinx-lumina-theme/commit/853be35a0068b0d9bb63b76517f641c0791dba32))
 
-<details>
-<summary>Maintenance</summary>
-
 #### Build System
 
 - **deps**: Bump actions/github-script from 8.0.0 to 9.0.0
@@ -1265,8 +1137,6 @@
   ([#54](https://github.com/r4sky0/sphinx-lumina-theme/pull/54),
   [`c4f53c5`](https://github.com/r4sky0/sphinx-lumina-theme/commit/c4f53c5e7dc703eb48873e50057c6b980dc121a2))
 
-</details>
-
 ## v1.25.1 (2026-04-07)
 
 ### Bug Fixes
@@ -1275,16 +1145,11 @@
   ([#53](https://github.com/r4sky0/sphinx-lumina-theme/pull/53),
   [`8364262`](https://github.com/r4sky0/sphinx-lumina-theme/commit/8364262b1ec7642123babe30bcf47049510d90dc))
 
-<details>
-<summary>Maintenance</summary>
-
 #### Chores
 
 - Replace deprecated master_doc with root_doc in theme templates
   ([#52](https://github.com/r4sky0/sphinx-lumina-theme/pull/52),
   [`deb6985`](https://github.com/r4sky0/sphinx-lumina-theme/commit/deb6985c5e3351a5a76f02a639cb605ad6cbd4c5))
-
-</details>
 
 ## v1.25.0 (2026-04-06)
 
@@ -1293,9 +1158,6 @@
 - Add auto-generated JavaScript API documentation
   ([#51](https://github.com/r4sky0/sphinx-lumina-theme/pull/51),
   [`3214fee`](https://github.com/r4sky0/sphinx-lumina-theme/commit/3214fee0e37ea76249fe8573e9ce05c092b2b8b9))
-
-<details>
-<summary>Maintenance</summary>
 
 #### Chores
 
@@ -1315,8 +1177,6 @@
   ([#48](https://github.com/r4sky0/sphinx-lumina-theme/pull/48),
   [`795763c`](https://github.com/r4sky0/sphinx-lumina-theme/commit/795763ce15d700e3cfbfed42af665bc20f3a0ef8))
 
-</details>
-
 ## v1.24.0 (2026-04-04)
 
 ### Features
@@ -1332,9 +1192,6 @@
 - Add version switcher dropdown ([#41](https://github.com/r4sky0/sphinx-lumina-theme/pull/41),
   [`d4f09c1`](https://github.com/r4sky0/sphinx-lumina-theme/commit/d4f09c17e59e33c9e73088326077d2e390f06a10))
 
-<details>
-<summary>Maintenance</summary>
-
 #### Chores
 
 - Add PyPI classifiers, project URLs, author, and keywords
@@ -1347,8 +1204,6 @@
   [`5eadb1c`](https://github.com/r4sky0/sphinx-lumina-theme/commit/5eadb1c6688f17c10dafac7ab94ec673a6627448))
 - Update README demo GIF ([#46](https://github.com/r4sky0/sphinx-lumina-theme/pull/46),
   [`6c3ae46`](https://github.com/r4sky0/sphinx-lumina-theme/commit/6c3ae46d7bc9dffd4ba9ede7038ab4e33ecefca9))
-
-</details>
 
 ## v1.22.1 (2026-04-04)
 
@@ -1412,16 +1267,11 @@
   ([#34](https://github.com/r4sky0/sphinx-lumina-theme/pull/34),
   [`17414b6`](https://github.com/r4sky0/sphinx-lumina-theme/commit/17414b6071fc82c6387e662ec74cbd7752241b9d))
 
-<details>
-<summary>Maintenance</summary>
-
 #### Continuous Integration
 
 - Publish releases to PyPI via trusted publishers
   ([#33](https://github.com/r4sky0/sphinx-lumina-theme/pull/33),
   [`ae97887`](https://github.com/r4sky0/sphinx-lumina-theme/commit/ae97887b3f8cbe0cca901fd4c60f4ba6f22d8818))
-
-</details>
 
 ## v1.17.0 (2026-04-04)
 
@@ -1430,9 +1280,6 @@
 - Improve Pagefind search quality and result UX
   ([#31](https://github.com/r4sky0/sphinx-lumina-theme/pull/31),
   [`47826f6`](https://github.com/r4sky0/sphinx-lumina-theme/commit/47826f68d7a89b1a2bb5096d9269ec27dc9957fe))
-
-<details>
-<summary>Maintenance</summary>
 
 #### Continuous Integration
 
@@ -1444,8 +1291,6 @@
 
 - Document the landing page template ([#30](https://github.com/r4sky0/sphinx-lumina-theme/pull/30),
   [`b9a0c4a`](https://github.com/r4sky0/sphinx-lumina-theme/commit/b9a0c4a0a4e0b5472610e25915b5876002b80ec0))
-
-</details>
 
 ## v1.16.1 (2026-04-04)
 
@@ -1479,16 +1324,11 @@
   ([#26](https://github.com/r4sky0/sphinx-lumina-theme/pull/26),
   [`f95c495`](https://github.com/r4sky0/sphinx-lumina-theme/commit/f95c49578c34deb20da19e538913c7deb92fca81))
 
-<details>
-<summary>Maintenance</summary>
-
 #### Documentation
 
 - Remove Getting Started and Customization links from README nav
   ([#25](https://github.com/r4sky0/sphinx-lumina-theme/pull/25),
   [`f76b586`](https://github.com/r4sky0/sphinx-lumina-theme/commit/f76b586d0a467442157ae981e1c7d2240ecfd13c))
-
-</details>
 
 ## v1.13.0 (2026-04-04)
 
@@ -1562,15 +1402,10 @@
   ([#16](https://github.com/r4sky0/sphinx-lumina-theme/pull/16),
   [`5113486`](https://github.com/r4sky0/sphinx-lumina-theme/commit/51134861e5790087dcec49facab45c64ba661da5))
 
-<details>
-<summary>Maintenance</summary>
-
 #### Documentation
 
 - Add banner screenshot to README ([#15](https://github.com/r4sky0/sphinx-lumina-theme/pull/15),
   [`855f271`](https://github.com/r4sky0/sphinx-lumina-theme/commit/855f27168b70a6d9847c0909950e714530161dbb))
-
-</details>
 
 ## v1.8.9 (2026-04-03)
 
@@ -1596,9 +1431,6 @@
   ([#12](https://github.com/r4sky0/sphinx-lumina-theme/pull/12),
   [`d996ca9`](https://github.com/r4sky0/sphinx-lumina-theme/commit/d996ca920dfa62dccdb57078c2e3b1adc57b4577))
 
-<details>
-<summary>Maintenance</summary>
-
 #### Build System
 
 - **deps-dev**: Bump esbuild from 0.27.5 to 0.28.0
@@ -1610,8 +1442,6 @@
 - **deps**: Bump actions/github-script from 7 to 8
   ([#2](https://github.com/r4sky0/sphinx-lumina-theme/pull/2),
   [`eaa7d55`](https://github.com/r4sky0/sphinx-lumina-theme/commit/eaa7d5513beb7744b27e367f2a27898f89a54073))
-
-</details>
 
 ## v1.8.6 (2026-04-03)
 
@@ -1632,9 +1462,6 @@
   ([#6](https://github.com/r4sky0/sphinx-lumina-theme/pull/6),
   [`7955fdc`](https://github.com/r4sky0/sphinx-lumina-theme/commit/7955fdc5ad577ccdca4991f0cf3412c7c0205a56))
 
-<details>
-<summary>Maintenance</summary>
-
 #### Chores
 
 - Deployment preview in PRs ([#7](https://github.com/r4sky0/sphinx-lumina-theme/pull/7),
@@ -1643,8 +1470,6 @@
   [`a33986c`](https://github.com/r4sky0/sphinx-lumina-theme/commit/a33986c01711d548f6a1950a3e09927b547124fb))
 - Update site url ([#5](https://github.com/r4sky0/sphinx-lumina-theme/pull/5),
   [`ecc3434`](https://github.com/r4sky0/sphinx-lumina-theme/commit/ecc343494ca8029b32a71e4d552252983240c966))
-
-</details>
 
 ## v1.8.4 (2026-04-03)
 

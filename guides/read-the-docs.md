@@ -30,6 +30,10 @@ This updates `pyproject.toml` and `uv.lock`. Commit both files.
 
 Create a requirements file next to `conf.py`:
 
+```rst
+docs/requirements.txt
+```
+
 ```text
 sphinx
 sphinx-lumina-theme
@@ -43,6 +47,10 @@ Add any other Sphinx extensions your `conf.py` loads, such as `sphinx-design` or
 Create `.readthedocs.yaml` in the repository root:
 
 ### uv (recommended)
+
+```rst
+.readthedocs.yaml
+```
 
 ```yaml
 version: 2
@@ -64,6 +72,10 @@ python:
 ```
 
 ### pip
+
+```rst
+.readthedocs.yaml
+```
 
 ```yaml
 version: 2

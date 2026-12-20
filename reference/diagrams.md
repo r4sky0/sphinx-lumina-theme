@@ -22,6 +22,8 @@ See [Mermaid Diagrams](../extensions/mermaid.md) for installation and setup inst
 
 Show one decision at a time. This documentation pipeline makes the happy path and the revision loop easy to follow.
 
+``
+
 The MyST syntax:
 
 ```markdown
@@ -43,33 +45,51 @@ flowchart LR
 
 Mermaid supports different shapes to convey meaning:
 
+``
+
 ### Direction options
 
 Control layout direction with `TB` (top-bottom), `BT`, `LR` (left-right), or `RL`:
+
+``
 
 ## Sequence Diagram
 
 Show how systems communicate over time.
 
+``
+
 ### With activation and notes
+
+``
 
 ## Class Diagram
 
 Document object relationships, inheritance, and data models.
 
+``
+
 ### With inheritance
+
+``
 
 ## State Diagram
 
 Show how an entity transitions between states.
 
+``
+
 ## Gantt Chart
 
 Visualize project timelines and task dependencies.
 
+``
+
 ## Entity-Relationship Diagram
 
 Document database schema and table relationships.
+
+``
 
 ### Relationship notation
 
@@ -83,6 +103,8 @@ Document database schema and table relationships.
 ## Pie Chart
 
 Show proportional breakdowns. These illustrative counts use distinct colors and direct values so the proportions are easy to compare.
+
+``
 
 The MyST syntax:
 
@@ -98,6 +120,8 @@ pie title Chart Title
 ## Mindmap
 
 Organize ideas hierarchically.
+
+``
 
 The MyST syntax:
 

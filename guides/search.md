@@ -24,6 +24,10 @@ That’s all. With the default `search_backend = "auto"`, Lumina uses Pagefind w
 
 To require Pagefind explicitly, set it in `conf.py`:
 
+```rst
+conf.py
+```
+
 ```python
 html_theme_options = {
     "search_backend": "pagefind",
@@ -76,6 +80,10 @@ such as `guides/search.html?highlight=pagefind` opens with the term marked.
 ## Built-in Sphinx Search
 
 Without the `pagefind` extra, Lumina uses Sphinx’s built-in search. To use it even when Pagefind is installed, set:
+
+```rst
+conf.py
+```
 
 ```python
 html_theme_options = {

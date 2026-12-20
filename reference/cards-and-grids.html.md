@@ -6,7 +6,15 @@ Layout components from sphinx-design for visually organizing content into cards 
 
 A card with a title and body content.
 
+```rst
+Getting Started
+```
+
 Install the theme and configure your Sphinx project in under a minute.
+
+```rst
+Configuration Options
+```
 
 Customize colors, navigation depth, search backend, and more through `html_theme_options`.
 
@@ -23,6 +31,10 @@ Card body content here.
 Add structured sections to cards with the `card-header` and `card-footer` directives. Nest them inside the card, which then needs one more colon in its fence.
 
 Header content
+
+```rst
+Theme Features
+```
 
 The Lumina theme includes dark mode, Pagefind search, a three-column layout, and styled admonitions.
 
@@ -48,7 +60,17 @@ sphinx-design 0.8 deprecates the older `^^^` and `+++` separators.
 
 Make entire cards clickable by adding a `:link:` option.
 
+```rst
+Read the Getting Started Guide
+```
+
 Step-by-step instructions for installing and configuring the Lumina theme.
+
+```rst
+/getting-started/installation
+
+Installation
+```
 
 The MyST syntax:
 
@@ -64,15 +86,39 @@ Card body.
 
 Arrange cards in a responsive grid layout.
 
+```rst
+Typography
+```
+
 Headings, inline formatting, block quotes, definition lists, and more.
+
+```rst
+Admonitions
+```
 
 Note, tip, warning, danger, and 6 more callout types with custom styling.
 
+```rst
+Code Blocks
+```
+
 Syntax highlighting, line numbers, emphasis, captions, and diff views.
+
+```rst
+Lists & Tables
+```
 
 Ordered, unordered, and task lists. Markdown and list-table formats.
 
+```rst
+Images & Figures
+```
+
 Responsive images with captions, alignment, and sizing options.
+
+```rst
+Math
+```
 
 Inline and display equations powered by MathJax.
 

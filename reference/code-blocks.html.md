@@ -177,6 +177,10 @@ your code here
 
 Add a caption above the code block to describe its purpose.
 
+```rst
+conf.py — Minimal theme configuration
+```
+
 ```python
 html_theme = "lumina"
 html_theme_options = {
@@ -293,6 +297,10 @@ pip install sphinx-lumina-theme
 ## Including Code from Files
 
 The `literalinclude` directive pulls code directly from a file in your project. This keeps examples in sync with real code.
+
+```rst
+docs/conf.py
+```
 
 ```python
 """Sphinx-Lumina-Theme documentation."""

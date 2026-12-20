@@ -2,23 +2,121 @@
 
 Lumina is designed to work with extensions that target standard Sphinx output. These are the ones we recommend and style specifically.
 
+```rst
+MyST Parser recommended
+
+:bdg-success:`recommended`
+```
+
 Write documentation in Markdown with full Sphinx directive support.
+
+```rst
+myst-parser
+
+MyST Parser
+```
+
+```rst
+sphinx-design recommended
+
+:bdg-success:`recommended`
+```
 
 Cards, grids, tabs, badges, buttons, and dropdowns.
 
+```rst
+sphinx-design
+```
+
+```rst
+sphinx-copybutton recommended
+
+:bdg-success:`recommended`
+```
+
 Copy-to-clipboard button on every code block.
+
+```rst
+sphinx-copybutton
+```
+
+```rst
+Mermaid optional
+
+:bdg-secondary:`optional`
+```
 
 Flowcharts, sequence diagrams, class diagrams, and more.
 
+```rst
+mermaid
+
+Mermaid Diagrams
+```
+
+```rst
+OpenAPI optional
+
+:bdg-secondary:`optional`
+```
+
 Auto-generated HTTP API docs from OpenAPI specs.
+
+```rst
+openapi
+
+OpenAPI
+```
+
+```rst
+sphinx-js optional
+
+:bdg-secondary:`optional`
+```
 
 Auto-generated JavaScript API docs from JSDoc comments.
 
+```rst
+sphinx-js
+```
+
+```rst
+sphinx-llm optional
+
+:bdg-secondary:`optional`
+```
+
 LLM-friendly docs following the llms.txt convention.
+
+```rst
+sphinx-llm
+```
+
+```rst
+sphinx-last-updated-by-git optional
+
+:bdg-secondary:`optional`
+```
 
 Show “Last updated” dates in the page footer from git history.
 
+```rst
+sphinx-last-updated-by-git
+```
+
+```rst
+MathJax built-in
+
+:bdg-secondary:`built-in`
+```
+
 LaTeX math rendering with MathJax.
+
+```rst
+mathjax
+
+MathJax
+```
 
 ## Other Compatible Extensions
 
@@ -36,6 +134,10 @@ Lumina inherits from Sphinx’s `basic` theme, so it works with any extension th
 ## Recommended `conf.py`
 
 A well-rounded configuration that includes all the recommended extensions:
+
+```rst
+conf.py — Recommended extensions setup
+```
 
 ```python
 extensions = [

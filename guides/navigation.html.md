@@ -6,6 +6,10 @@ Configure header links, social icons, sidebar depth, and breadcrumbs.
 
 Add links to your site header for quick access to key pages:
 
+```rst
+conf.py
+```
+
 ```python
 html_theme_options = {
     "nav_links": [
@@ -21,6 +25,10 @@ Write `url` as a document name, as in a toctree. Lumina turns it into a link tha
 ### Dropdown Menus
 
 Create dropdown navigation menus with the `children` key:
+
+```rst
+conf.py
+```
 
 ```python
 html_theme_options = {
@@ -45,6 +53,10 @@ Display icon links in the header. Each link takes a `url` and one of:
 
 `label` sets the tooltip and accessible name. It defaults to the capitalized `icon` name, or to the URL for an `image` link, so set it whenever you use `image`.
 
+```rst
+conf.py
+```
+
 ```python
 html_static_path = ["_static"]
 
@@ -62,6 +74,10 @@ html_theme_options = {
 ## Sidebar Depth
 
 Control how deep the sidebar table of contents tree expands:
+
+```rst
+conf.py
+```
 
 ```python
 html_theme_options = {
@@ -85,6 +101,10 @@ toggle that appears next to its label. Behavior:
 
 The breadcrumb trail above the content helps readers orient themselves. To hide it:
 
+```rst
+conf.py
+```
+
 ```python
 html_theme_options = {
     "show_breadcrumbs": "false",
@@ -93,6 +113,10 @@ html_theme_options = {
 
 The root page never shows breadcrumbs, because the trail would only repeat its own title.
 To hide them on a single page, add `hide_breadcrumbs` to its front matter:
+
+```rst
+page.md
+```
 
 ```markdown
 ---
@@ -108,6 +132,10 @@ It moves immediately when reduced motion is enabled.
 It switches when a heading reaches the reading line below the fixed header;
 at the bottom of the page, it selects the final section. To hide it:
 
+```rst
+conf.py
+```
+
 ```python
 html_theme_options = {
     "show_toc": "false",
@@ -117,6 +145,10 @@ html_theme_options = {
 ## Previous / Next Navigation
 
 Page-level previous/next links appear at the bottom of each page. To hide them:
+
+```rst
+conf.py
+```
 
 ```python
 html_theme_options = {
@@ -131,6 +163,10 @@ Group your documentation into distinct sections, each with its own icon, color, 
 ### Setup
 
 Define your sections in `html_theme_options`:
+
+```rst
+conf.py
+```
 
 ```python
 html_theme_options = {
@@ -184,6 +220,10 @@ Display a dropdown in the header that lets readers switch between documentation 
 
 1. **Create a `versions.json` file** and host it at a stable URL:
 
+```rst
+versions.json
+```
+
 ```json
 [
   {"version": "latest", "url": "https://example.com/en/latest/", "name": "dev (latest)"},
@@ -200,6 +240,10 @@ Each entry has:
 
 1. **Configure the theme** in your `conf.py`:
 
+```rst
+conf.py
+```
+
 ```python
 html_theme_options = {
     "version_switcher_json": "https://example.com/versions.json",
@@ -212,6 +256,10 @@ The `version_switcher_match` value should match a `version` field in your JSON. 
 ### Version label without a dropdown
 
 If you don’t host a `versions.json`, you can show the current version under the project title instead. It reads Sphinx’s `version` setting and can link to a page that lists your other versions:
+
+```rst
+conf.py
+```
 
 ```python
 version = "1.17"

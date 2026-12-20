@@ -8,6 +8,10 @@
 uv add sphinxcontrib-mermaid
 ```
 
+```rst
+conf.py
+```
+
 ```python
 extensions = ["sphinxcontrib.mermaid"]
 ```
@@ -34,6 +38,8 @@ flowchart LR
 ```
 
 **Result:**
+
+``
 
 ## Emphasize a node
 

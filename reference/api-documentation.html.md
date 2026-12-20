@@ -4,7 +4,7 @@ Browse functions, classes, and module members. Open a signature to inspect its p
 
 ## Functions
 
-### connect(host: str, port: int, , timeout: float = 30.0) → Connection
+### connect(host: str, port: int, `*`, timeout: float = 30.0) → Connection
 
 Connect to a remote server.
 
@@ -220,6 +220,10 @@ Render a linked card.
 For real projects, you’ll typically generate API docs from your source code using `sphinx.ext.autodoc` instead of writing signatures by hand.
 
 ### Setup
+
+```rst
+conf.py
+```
 
 ```python
 extensions = [

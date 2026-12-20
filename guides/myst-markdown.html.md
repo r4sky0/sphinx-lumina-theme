@@ -18,6 +18,10 @@ uv add myst-parser
 pip install myst-parser
 ```
 
+```rst
+conf.py
+```
+
 ```python
 extensions = ["myst_parser"]
 
@@ -81,6 +85,10 @@ Inner admonition.
 ## Substitutions
 
 Define reusable variables in `conf.py` and use them across pages:
+
+```rst
+conf.py
+```
 
 ```python
 myst_substitutions = {

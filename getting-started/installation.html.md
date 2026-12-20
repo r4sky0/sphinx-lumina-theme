@@ -45,6 +45,10 @@ For Pagefind search, install `sphinx-lumina-theme[pagefind]` instead. See [Searc
 
 Open your `conf.py` and set the theme:
 
+```rst
+conf.py
+```
+
 ```python
 html_theme = "lumina"
 ```
@@ -72,8 +76,38 @@ Press `⌘K` / `Ctrl`+`K` to search your docs once Pagefind has indexed them. Se
 
 You’ve got Lumina running. Next, tune it for your project or explore what it can do.
 
+```rst
+Configuration
+```
+
 Explore all theme options, accent colors, and the recommended setup.
+
+```rst
+configuration
+
+Configuration
+```
+
+```rst
+Guides
+```
 
 Set up search, dark mode, MyST Markdown, navigation, and more.
 
+```rst
+/guides/index
+
+Guides
+```
+
+```rst
+Reference
+```
+
 Browse the complete reference for typography, admonitions, code blocks, and more.
+
+```rst
+/reference/index
+
+Reference
+```

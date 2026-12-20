@@ -161,6 +161,10 @@ Link to objects in other Sphinx documentation projects — Python standard libra
 
 ### Setup
 
+```rst
+conf.py
+```
+
 ```python
 extensions = ["sphinx.ext.intersphinx"]
 

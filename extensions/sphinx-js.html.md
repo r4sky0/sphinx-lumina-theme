@@ -13,6 +13,10 @@ pnpm add -D jsdoc
 
 Add the extension to your Sphinx configuration:
 
+```rst
+conf.py
+```
+
 ```python
 extensions = ["sphinx_js"]
 
@@ -21,6 +25,10 @@ jsdoc_config_path = "../jsdoc.json"   # path to your JSDoc config
 ```
 
 Create a JSDoc configuration file at the project root:
+
+```rst
+jsdoc.json
+```
 
 ```json
 {

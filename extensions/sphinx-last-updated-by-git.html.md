@@ -8,6 +8,10 @@
 uv add sphinx-last-updated-by-git
 ```
 
+```rst
+conf.py
+```
+
 ```python
 extensions = ["sphinx_last_updated_by_git"]
 
@@ -20,6 +24,10 @@ The date appears in the footer of every page that has a git history. Pages witho
 
 By default, GitHub Actions performs a shallow clone (`fetch-depth: 1`). This causes the extension to return no date for most pages. Set `fetch-depth: 0` in your checkout step:
 
+```rst
+.github/workflows/docs.yml
+```
+
 ```yaml
 - uses: actions/checkout@v6
   with:
@@ -29,6 +37,10 @@ By default, GitHub Actions performs a shallow clone (`fetch-depth: 1`). This cau
 ## Suppressing Warnings
 
 If you build in shallow-clone environments (e.g., local preview builds), suppress the warning:
+
+```rst
+conf.py
+```
 
 ```python
 suppress_warnings = ["git.too_shallow"]

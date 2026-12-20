@@ -8,6 +8,10 @@
 uv add myst-parser
 ```
 
+```rst
+conf.py
+```
+
 ```python
 extensions = ["myst_parser"]
 

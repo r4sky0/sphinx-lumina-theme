@@ -8,6 +8,10 @@ On large screens, the navigation background extends to the left edge of the view
 
 Let readers choose between normal and wide layouts with a toggle button in the header:
 
+```rst
+conf.py
+```
+
 ```python
 html_theme_options = {
     "wide_layout": "toggle",
@@ -19,6 +23,10 @@ This adds a toggle button next to the dark mode switch. The toggle is only visib
 ## Always Wide
 
 Force wide mode permanently — no toggle, always wide:
+
+```rst
+conf.py
+```
 
 ```python
 html_theme_options = {
@@ -54,9 +62,17 @@ Paragraphs wrap at spaces by default. For automatic word separation at syllable 
 
 You can override the wide mode widths in a custom stylesheet:
 
+```rst
+conf.py
+```
+
 ```python
 html_static_path = ["_static"]
 html_css_files = ["custom.css"]
+```
+
+```rst
+docs/_static/custom.css
 ```
 
 ```css

@@ -393,8 +393,6 @@ For individual endpoints or when you need more control, use the HTTP domain dire
 #### TIP
 Write request and response fields with the `reqjson`, `resjson`, `reqheader` and `resheader` field names. sphinxcontrib-httpdomain 2.1 swapped the meaning of the arrow shorthands, so `:<json` now documents a *response* field. **Try it out** fills the request body from request JSON fields only.
 
-<div data-api-base-url="https://api.example.com/v1">
-
 ### GET Request
 
 ### GET /users
@@ -447,8 +445,6 @@ Permanently deletes a user account. This action cannot be undone.
 
 When some endpoints live on a different server than the global `api_base_url`, wrap their directives in a `<div data-api-base-url="...">`. The “Try it out” panel and curl commands for those endpoints will use the override URL.
 
-<div data-api-base-url="https://reports.api.example.com/v2">
-
 ### GET /reports
 
 Returns available reports for the current user.
@@ -473,8 +469,6 @@ Queues a new report for generation.
 * **Status Codes:**
   * [202 Accepted](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/202) – Report generation queued.
   * [422 Unprocessable Entity](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/422) – Validation failed.
-
-</div>
 
 The “Try it out” buttons above use `https://reports.api.example.com/v2` while the `/users` endpoints use `https://api.example.com/v1`. The MyST syntax:
 
@@ -505,8 +499,6 @@ The “Try it out” buttons above use `https://reports.api.example.com/v2` whil
    :status 200: Success response description.
 ```
 ```
-
-</div>
 
 ## Cross-Referencing
 

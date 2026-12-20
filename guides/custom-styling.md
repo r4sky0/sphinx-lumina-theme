@@ -6,6 +6,10 @@ Override CSS custom properties, fonts, syntax highlighting themes, and templates
 
 Create a CSS file and register it in your `conf.py`:
 
+```rst
+conf.py
+```
+
 ```python
 html_static_path = ["_static"]
 html_css_files = ["custom.css"]
@@ -18,6 +22,10 @@ Then create `docs/_static/custom.css` with your overrides.
 Lumina defines CSS custom properties for all visual tokens. Override them in your custom stylesheet. For a complete reference of every token, default value, and what each one controls, see [CSS Variables](../reference/css-variables.md).
 
 ### Core Colors
+
+```rst
+docs/_static/custom.css
+```
 
 ```css
 /* Light mode overrides */
@@ -95,35 +103,6 @@ To use your own fonts, load them from your docs or a font provider, then set the
 
 Choose a font to preview it on this page. The preview resets when you leave or reload. These fonts are examples hosted with this documentation, so they aren’t included in the theme. You can find them all on [Google Fonts](https://fonts.google.com/).
 
-<style>
-  @font-face { font-family: "Instrument Sans"; src: url("../_static/fonts/instrument-sans.woff2") format("woff2"); font-weight: 400 700; font-display: swap; }
-  @font-face { font-family: "Literata"; src: url("../_static/fonts/literata.woff2") format("woff2"); font-weight: 400 700; font-display: swap; }
-  @font-face { font-family: "Atkinson Hyperlegible Next"; src: url("../_static/fonts/atkinson-hyperlegible-next.woff2") format("woff2"); font-weight: 400 700; font-display: swap; }
-  @font-face { font-family: "Fira Code"; src: url("../_static/fonts/fira-code.woff2") format("woff2"); font-weight: 400 700; font-display: swap; }
-  @font-face { font-family: "Geist Mono"; src: url("../_static/fonts/geist-mono.woff2") format("woff2"); font-weight: 400 700; font-display: swap; }
-  .font-picker { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: .65rem; margin: .5rem 0 1.25rem; }
-  .font-picker button { min-height: 3rem; padding: .6rem .75rem; border: 1px solid var(--lumina-border); border-radius: .6rem; background: var(--lumina-bg-secondary); color: var(--lumina-text); text-align: left; cursor: pointer; }
-  .font-picker button:hover, .font-picker button[aria-pressed="true"] { border-color: var(--lumina-link); background: var(--lumina-accent-light); }
-  .font-picker button:focus-visible { outline: 2px solid var(--lumina-link); outline-offset: 2px; }
-  .font-picker small { display: block; color: var(--lumina-text-muted); font-size: .75rem; }
-</style>
-<div id="font-preview" x-data="{ sans: '', mono: '', pick(kind, stack) { this[kind] = stack; const style = document.documentElement.style; const token = '--lumina-font-' + kind; stack ? style.setProperty(token, stack) : style.removeProperty(token); } }">
-  <p id="font-preview-sans"><strong>Body text</strong></p>
-  <div class="font-picker" role="group" aria-labelledby="font-preview-sans">
-    <button type="button" x-on:click="pick('sans', '')" x-bind:aria-pressed="sans === ''">Source Sans 3<small>Default</small></button>
-    <button type="button" x-on:click="pick('sans', 'Instrument Sans, system-ui, sans-serif')" x-bind:aria-pressed="sans.startsWith('Instrument')">Instrument Sans<small>Modern sans-serif</small></button>
-    <button type="button" x-on:click="pick('sans', 'Literata, Georgia, serif')" x-bind:aria-pressed="sans.startsWith('Literata')">Literata<small>Book serif</small></button>
-    <button type="button" x-on:click="pick('sans', 'Atkinson Hyperlegible Next, system-ui, sans-serif')" x-bind:aria-pressed="sans.startsWith('Atkinson')">Atkinson Hyperlegible Next<small>Designed for legibility</small></button>
-  </div>
-  <p id="font-preview-mono"><strong>Code</strong></p>
-  <div class="font-picker" role="group" aria-labelledby="font-preview-mono">
-    <button type="button" x-on:click="pick('mono', '')" x-bind:aria-pressed="mono === ''">JetBrains Mono<small>Default</small></button>
-    <button type="button" x-on:click="pick('mono', 'Fira Code, ui-monospace, monospace')" x-bind:aria-pressed="mono.startsWith('Fira')">Fira Code<small>Coding ligatures</small></button>
-    <button type="button" x-on:click="pick('mono', 'Geist Mono, ui-monospace, monospace')" x-bind:aria-pressed="mono.startsWith('Geist')">Geist Mono<small>Clean and geometric</small></button>
-  </div>
-  <p x-show="sans || mono" style="display: none">Try in <code>custom.css</code>: <code x-text="':root { ' + (sans ? '--lumina-font-sans: ' + sans + '; ' : '') + (mono ? '--lumina-font-mono: ' + mono + '; ' : '') + '}'"></code></p>
-</div>
-
 ### Local font files
 
 Host a font with your docs when you want a font that isn’t on Google Fonts, or when readers’ browsers shouldn’t contact a third party. This example uses a font called `My Font` with regular and bold files.
@@ -139,11 +118,19 @@ Host a font with your docs when you want a font that isn’t on Google Fonts, or
            └── my-font-bold.woff2
    ```
 2. Register the stylesheet in `conf.py`:
+   ```rst
+   conf.py
+   ```
+
    ```python
    html_static_path = ["_static"]
    html_css_files = ["custom.css"]
    ```
 3. Declare each file with `@font-face`, then point Lumina at the font:
+   ```rst
+   docs/_static/custom.css
+   ```
+
    ```css
    @font-face {
        font-family: "My Font";
@@ -178,12 +165,20 @@ Keep these details in mind:
 
 Add the provider’s stylesheet to `html_css_files`, then set the font tokens in your custom CSS. This example loads Inter and Fira Code from [Google Fonts](https://fonts.google.com/):
 
+```rst
+conf.py
+```
+
 ```python
 html_static_path = ["_static"]
 html_css_files = [
     "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fira+Code:wght@400;500&display=swap",
     "custom.css",
 ]
+```
+
+```rst
+docs/_static/custom.css
 ```
 
 ```css
@@ -202,6 +197,10 @@ Paragraphs fill the center column and wrap at spaces. Long unbroken text, such a
 
 To let the browser hyphenate words at language-appropriate points, add this to your custom stylesheet:
 
+```rst
+docs/_static/custom.css
+```
+
 ```css
 .lumina-article {
     -webkit-hyphens: auto;
@@ -210,6 +209,10 @@ To let the browser hyphenate words at language-appropriate points, add this to y
 ```
 
 Set the document language in `conf.py` so Sphinx emits the matching HTML `lang` attribute:
+
+```rst
+conf.py
+```
 
 ```python
 language = "en"  # Use "de" for German, for example.
@@ -220,6 +223,10 @@ Hyphenation depends on the browser’s dictionaries for that language. Lumina ex
 ## Syntax Highlighting
 
 Lumina ships five syntax highlighting presets — curated light/dark pairs tested for contrast on the theme’s code block backgrounds. Set the `code_style` theme option to switch:
+
+```rst
+conf.py
+```
 
 ```python
 html_theme_options = {
@@ -242,6 +249,10 @@ html_theme_options = {
 
 For full control, set `code_style` to a `[light, dark]` pair. Each entry is a Pygments style name or the dotted path of your own `pygments.style.Style` subclass.
 
+```rst
+conf.py
+```
+
 ```python
 html_theme_options = {
     "code_style": ["friendly", "dracula"],
@@ -249,6 +260,10 @@ html_theme_options = {
 ```
 
 Your own classes work the same way. Put the module on `sys.path` (for example, a `_ext/` folder next to `conf.py`):
+
+```rst
+conf.py
+```
 
 ```python
 import os
@@ -268,6 +283,10 @@ Preview all available Pygments styles at [pygments.org/styles](https://pygments.
 
 Pages inside a directory carry that directory’s name on `<body>` as `data-lumina-section`. A page at `guides/install.md` renders `<body data-lumina-section="guides">`; root-level pages such as `index` have no attribute. Use it to style one part of the docs differently:
 
+```rst
+_static/custom.css
+```
+
 ```css
 body[data-lumina-section="tutorials"] {
     --lumina-accent: #0f766e;
@@ -286,6 +305,10 @@ body[data-lumina-section="tutorials"] .lumina-article h1::before {
 Selectively hide UI elements globally or per-page.
 
 ### Globally
+
+```rst
+conf.py
+```
 
 ```python
 html_theme_options = {
@@ -309,11 +332,19 @@ sd_hide_title: true    # Hide the page title (useful for landing pages)
 
 Lumina’s templates are designed for extension. To override a specific component, create a `_templates/` directory:
 
+```rst
+conf.py
+```
+
 ```python
 templates_path = ["_templates"]
 ```
 
 Then create a template that extends the original:
+
+```rst
+docs/_templates/layout.html
+```
 
 ```html+jinja
 {% extends "!layout.html" %}

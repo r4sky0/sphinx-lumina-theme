@@ -66,6 +66,22 @@ Content goes here with **Markdown** support.
 
 Override the default title with the `admonition` directive.
 
+```rst
+Sphinx supports over 10 built-in admonition types, and you can create custom ones with any title you like.
+
+Did You Know?
+```
+
+```rst
+You can also apply a type's styling to a custom-titled admonition using the `:class:` option.
+
+Breaking Change
+
+You can also apply a type's styling to a custom-titled admonition using the `:class:` option.
+
+You can also apply a type’s styling to a custom-titled admonition using the
+```
+
 The MyST syntax:
 
 ```markdown

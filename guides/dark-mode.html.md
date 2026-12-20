@@ -6,6 +6,10 @@ Lumina includes dark mode out of the box. Readers can toggle between light, dark
 
 Set the default color mode in your `conf.py`:
 
+```rst
+conf.py
+```
+
 ```python
 html_theme_options = {
     "dark_mode_default": "auto",   # "auto", "light", or "dark"
@@ -36,12 +40,20 @@ Override the dark mode color palette by targeting the `[data-theme="dark"]` sele
 
 First, add the stylesheet to your project:
 
+```rst
+conf.py
+```
+
 ```python
 html_static_path = ["_static"]
 html_css_files = ["custom.css"]
 ```
 
 Then override the dark mode properties:
+
+```rst
+docs/_static/custom.css
+```
 
 ```css
 [data-theme="dark"] {

@@ -4,6 +4,10 @@ Lumina’s interface text — navigation labels, the search modal, copy buttons,
 
 ## Set the language
 
+```rst
+conf.py
+```
+
 ```python
 language = "de"
 ```
@@ -36,9 +40,17 @@ When you add your own CSS, use logical properties such as `margin-inline-start` 
 
 To change a string for your project, add a catalog named `sphinx.po` to your own `locale_dirs`. Your catalog takes precedence over the one bundled with Lumina:
 
+```rst
+conf.py
+```
+
 ```python
 language = "de"
 locale_dirs = ["locale/"]
+```
+
+```rst
+locale/de/LC_MESSAGES/sphinx.po
 ```
 
 ```po

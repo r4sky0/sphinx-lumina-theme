@@ -22,27 +22,75 @@ Lumina produces a static site with self-hosted fonts, client-side search, and li
 
 ## Features
 
+```rst
+Three-Column Layout
+```
+
 A responsive layout that keeps sidebar navigation, content, and page outline all visible without crowding. Collapses gracefully on smaller screens.
+
+```rst
+Dark Mode
+```
 
 Light and dark themes designed together, with carefully chosen colors that maintain readability in both modes. Follows system preference by default.
 
+```rst
+Fast Search
+```
+
 Press `⌘K` / `Ctrl`+`K` to open instant full-text search powered by Pagefind. No external services, no API keys — the index ships with your docs.
+
+```rst
+Styled Admonitions
+```
 
 Ten admonition types with distinct colors and icons, plus custom titles, nested admonitions, and collapsible dropdowns.
 
+```rst
+Code Blocks
+```
+
 Syntax highlighting for 20+ languages, line numbers, line emphasis, captions, diff views, and automatic copy buttons.
+
+```rst
+Cards & Grids
+```
 
 Responsive card layouts, grids, tabs, badges, and buttons via sphinx-design — all styled to match the theme.
 
+```rst
+Mermaid Diagrams
+```
+
 Flowcharts, sequence diagrams, class diagrams, Gantt charts, and more — with automatic dark mode support.
+
+```rst
+LaTeX Math
+```
 
 Inline and display equations, labeled references, multi-line systems, and matrices via MathJax.
 
+```rst
+Interactive HTTP API
+```
+
 Document REST endpoints from OpenAPI specs or hand-written directives. Every endpoint gets a **Copy as curl** button and a collapsible **Try it out** panel — no Swagger UI required.
+
+```rst
+Version Switcher
+```
 
 Let readers switch between documentation versions with a dropdown loaded from a JSON file you host alongside your docs.
 
+```rst
+Self-Hosted Fonts
+```
+
 Source Sans 3 and JetBrains Mono are bundled with the theme. No external CDN requests, no privacy concerns.
+
+```rst
+Reading Time
+```
 
 Optional per-page reading-time estimate, computed from prose word count and ignoring code blocks. Per-page overrides via MyST front matter.
 

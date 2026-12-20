@@ -62,8 +62,38 @@ For a live-reloading workflow while editing docs, run `uv run sphinx-autobuild d
 - Include a clear description of what changed and why
 - Ensure all tests pass before requesting review
 
+```rst
+Architecture
+```
+
 Learn how the theme is structured — build pipeline, templates, Alpine.js components, and testing.
+
+```rst
+architecture
+
+Architecture
+```
+
+```rst
+JavaScript API
+```
 
 Auto-generated reference for every Alpine.js component in the theme.
 
+```rst
+javascript-api
+
+JavaScript API
+```
+
+```rst
+Translations
+```
+
 Fix or add a bundled translation and make new interface text translatable.
+
+```rst
+translations
+
+Translations
+```

@@ -6,6 +6,10 @@ Sphinx includes MathJax support by default. Combined with MyST’s `dollarmath` 
 
 No additional packages needed. Just enable the MyST extensions:
 
+```rst
+conf.py
+```
+
 ```python
 myst_enable_extensions = [
     "dollarmath",    # $E = mc^2$ inline, $$...$$ display

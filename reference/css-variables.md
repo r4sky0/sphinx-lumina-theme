@@ -1,3 +1,7 @@
+```rst
+Complete reference of all CSS custom properties (theme tokens) Lumina exposes for customization.
+```
+
 # CSS Variables
 
 Every visual surface in Lumina is driven by a CSS custom property. Override any of these in your own stylesheet to retheme the docs without forking the theme. For step-by-step instructions on adding a custom stylesheet, see [Custom Styling](../guides/custom-styling.md).

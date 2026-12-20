@@ -9,6 +9,10 @@ Not sure what’s available? The [Icon Browser](../reference/icons.md) page has 
 
 Add an `:icon:` option to any `{card}` or `{grid-item-card}` directive:
 
+```rst
+docs/index.md
+```
+
 ```markdown
 :::{card} Getting Started
 :icon: rocket
@@ -19,11 +23,19 @@ Install and configure Lumina in minutes.
 
 **Result:**
 
+```rst
+Getting Started
+```
+
 Install and configure Lumina in minutes.
 
 ### Featured Style
 
 For landing pages or feature showcases, the **featured** style places a larger icon in a tinted pill above the title:
+
+```rst
+docs/index.md
+```
 
 ```markdown
 :::{card} Getting Started
@@ -36,15 +48,31 @@ Install and configure Lumina in minutes.
 
 **Result:**
 
+```rst
+Getting Started
+```
+
 Install and configure Lumina in minutes.
 
 ### Grid Cards
 
 Both styles work with `{grid-item-card}`:
 
+```rst
+Guides
+```
+
 Step-by-step tutorials.
 
+```rst
+Reference
+```
+
 API documentation.
+
+```rst
+FAQ
+```
 
 Common questions.
 
@@ -61,6 +89,10 @@ Cards without `:icon:` render exactly as before.
 
 Add an `icon` field to a page’s frontmatter to display it in the sidebar:
 
+```rst
+docs/getting-started/index.md
+```
+
 ```yaml
 ---
 icon: rocket
@@ -76,6 +108,10 @@ Sidebar icons work best on top-level section pages. Adding icons to every nested
 ## Logo Icon
 
 Use a Lucide icon as your site logo instead of a custom image:
+
+```rst
+conf.py
+```
 
 ```python
 html_theme_options = {

@@ -8,6 +8,10 @@
 uv add sphinx-copybutton
 ```
 
+```rst
+conf.py
+```
+
 ```python
 extensions = ["sphinx_copybutton"]
 ```
@@ -17,6 +21,10 @@ No additional configuration needed. The button appears on hover in the top-right
 ## Filtering Prompt Characters
 
 If your code blocks include shell prompts (e.g., `$` for bash, `>>>` for Python REPL), configure the extension to strip them when copying:
+
+```rst
+conf.py
+```
 
 ```python
 copybutton_prompt_text = r">>> |\.\.\. |\$ |> "

@@ -2,7 +2,6 @@
 
 > Sphinx Lumina Theme  documentation
 
-
 2026, Lumina contributors
 
 ## Pages in this subsection
@@ -16,7 +15,7 @@
 - [sphinx-llm](sphinx-llm.html.md): Make your docs readable by AI assistants and coding tools. sphinx-llm generates LLM-friendly version...
 - [sphinx-js](sphinx-js.html.md): sphinx-js auto-generates JavaScript API documentation from JSDoc comments in your source code. It ru...
 - [sphinx-last-updated-by-git](sphinx-last-updated-by-git.html.md): sphinx-last-updated-by-git adds a “Last updated” date to each page, pulled from git commit history. ...
-- [MathJax](mathjax.html.md): Sphinx includes MathJax support by default. Combined with MyST’s &#96;dollarmath&#96; and &#96;amsmath&#96; extensio...
+- [MathJax](mathjax.html.md): Sphinx includes MathJax support by default. Combined with MyST’s dollarmath and amsmath extensions, ...
 
 ## Optional
 
