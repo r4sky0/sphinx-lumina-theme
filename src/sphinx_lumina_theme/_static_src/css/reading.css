@@ -19,11 +19,11 @@
 }
 .lumina-header-inner > div:last-child > a { display: flex; align-items: center; }
 .lumina-header-inner [data-search-trigger] {
-  min-height: 2.25rem;
+  font-size: 0.875rem;
   background: var(--lumina-bg-secondary);
-  border-color: transparent;
   margin-inline-end: 0.5rem;
 }
+.lumina-header-inner [data-search-trigger]:hover { border-color: var(--lumina-link); }
 
 .lumina-sidebar-desktop { background: var(--lumina-navigation-bg); padding: 2rem 1rem; }
 .lumina-section-switcher { margin-bottom: 1.25rem; padding-bottom: 0; border-bottom: 0; }
@@ -94,8 +94,9 @@
 /* Without a trail, float the actions beside the title instead of spending a row on them. */
 .lumina-content-toolbar.is-bare { float: inline-end; margin: 0; margin-inline-start: 1rem; }
 .lumina-content-toolbar.is-bare ~ .lumina-article > .body > section:first-of-type > h1:first-of-type { clear: none; }
-.lumina-content-toolbar nav { display: flex; align-items: center; gap: 0.5rem; font-size: 0.8125rem; color: var(--lumina-text-muted); }
-.lumina-content-toolbar nav a { color: var(--lumina-link); text-decoration: none; }
+.lumina-content-toolbar nav a { color: var(--lumina-link); line-height: 2.75rem; text-decoration: none; }
+.lumina-content-toolbar nav a:hover { text-decoration: underline; text-underline-offset: 0.2em; }
+.lumina-content-toolbar nav a:focus-visible { outline-offset: -2px; }
 .lumina-content-toolbar nav svg { opacity: 0.5; }
 .lumina-page-actions { position: relative; margin-inline-start: auto; flex-shrink: 0; }
 .lumina-page-actions summary {
@@ -156,10 +157,6 @@
 .sd-tab-set.sd-tab-set > input:checked + label { color: var(--lumina-text); border-bottom-color: var(--lumina-accent); }
 .lumina-article .sd-tab-set > label:focus-visible { outline-color: var(--lumina-link); }
 .sd-tab-set > .sd-tab-content { border-top-color: var(--lumina-border); }
-div.highlight pre, pre.highlight { padding: 1.125rem 3rem 1.125rem 1.25rem; font-size: 0.875rem; line-height: 1.75; }
-.lumina-article .highlight button.copybtn { opacity: 1; background: var(--lumina-code-bg); border-color: transparent; width: 2rem; height: 2rem; }
-.lumina-article .highlight button.copybtn svg { width: 1rem; height: 1rem; }
-.highlight button.copybtn:hover { border-color: var(--lumina-border); color: var(--lumina-link); }
 .code-block-caption { background: var(--lumina-bg-secondary); border-bottom-color: var(--lumina-border); }
 
 .lumina-link-list .sd-row { flex-direction: column; margin: 0 !important; }
@@ -177,10 +174,10 @@ div.highlight pre, pre.highlight { padding: 1.125rem 3rem 1.125rem 1.25rem; font
 .lumina-link-list .sd-card-text { font-size: 0.9375rem; }
 
 .lumina-toc-container { padding-top: 3rem; }
-.lumina-toc-container > p { text-transform: none; letter-spacing: 0; font-size: 0.8125rem; font-weight: 600; color: var(--lumina-text); }
+.lumina-toc-container > p { text-transform: none; letter-spacing: 0; font-size: 0.875rem; font-weight: 600; color: var(--lumina-text); }
 .lumina-toc-nav > ul > li:has(> ul) > a { display: none; }
 .lumina-toc-nav > ul > li > ul { padding-inline-start: 0; }
-.lumina-toc-nav ul ul a { font-size: 0.8125rem; padding-block: 0.4375rem; }
+.lumina-toc-nav ul ul a { font-size: 0.875rem; padding-block: 0.4375rem; }
 .lumina-toc-nav a.lumina-toc-active { color: var(--lumina-link); }
 #lumina-search-modal > .relative { background: var(--lumina-floating-bg); }
 #lumina-search-modal .text-lumina-accent { color: var(--lumina-link); }
@@ -190,27 +187,29 @@ div.highlight pre, pre.highlight { padding: 1.125rem 3rem 1.125rem 1.25rem; font
 .lumina-back-to-top { position: fixed; inset-inline-end: 1.25rem; bottom: 1.25rem; width: 2.75rem; height: 2.75rem; display: grid; place-items: center; border: 1px solid var(--lumina-border); border-radius: 0.5rem; background: var(--lumina-floating-bg); color: var(--lumina-text); cursor: pointer; }
 
 @media (min-width: 1024px) {
-  .lumina-header-inner [data-search-trigger] { min-width: 15rem; }
+  .lumina-header-inner [data-search-trigger] { min-width: 15rem; min-height: 2.25rem; }
 }
 @media (max-width: 1279px) {
-  .lumina-mobile-outline { display: block; margin-bottom: 1.5rem; font-size: 0.8125rem; color: var(--lumina-text-muted); }
-  .lumina-mobile-outline summary { display: flex; align-items: center; gap: 0.5rem; min-height: 2.75rem; cursor: pointer; list-style: none; }
+  .lumina-content-toolbar:has(+ .lumina-mobile-outline) { margin-bottom: 0; }
+  .lumina-mobile-outline { display: block; margin-bottom: 1rem; font-size: 0.875rem; color: var(--lumina-text-muted); }
+  .lumina-mobile-outline summary { display: flex; align-items: center; gap: 0.5rem; min-height: 2.75rem; cursor: pointer; list-style: none; font-weight: 600; }
+  .lumina-mobile-outline summary:hover, .lumina-mobile-outline[open] summary { color: var(--lumina-link); }
+  .lumina-mobile-outline[open] summary svg { transform: rotate(180deg); }
   .lumina-mobile-outline summary::-webkit-details-marker { display: none; }
   .lumina-mobile-outline nav { padding: 0.5rem 1rem; border-inline-start: 1px solid var(--lumina-border); }
   .lumina-mobile-outline nav > ul > li:has(> ul) > a { display: none; }
-  .lumina-mobile-outline nav a { display: block; padding-block: 0.5rem; color: var(--lumina-link); }
+  .lumina-mobile-outline nav ul ul ul { padding-inline-start: 1rem; }
+  .lumina-mobile-outline nav a { display: block; padding-block: 0.625rem; overflow-wrap: anywhere; color: var(--lumina-link); }
+  .lumina-mobile-outline nav a:hover { text-decoration: underline; }
 }
 @media (max-width: 639px) {
-  .lumina-header-inner { padding-inline: 1rem; }
-  .lumina-header-inner > div:first-child { gap: 0; }
+  .lumina-header-inner { padding-inline: 1rem 0.5rem; gap: 0.5rem; }
+  .lumina-header-inner > div:first-child, .lumina-header-inner > div:last-child { gap: 0; }
   #lumina-version-switcher { margin-inline-start: 0.5rem; }
-  .lumina-header-inner [data-search-trigger] { min-height: 2.75rem; margin-inline-end: 0; }
+  .lumina-header-inner [data-search-trigger] { margin-inline-end: 0; }
   #lumina-content { padding: 1rem 1.25rem 3rem; }
   .lumina-content-toolbar { margin-bottom: 0; }
-  .lumina-mobile-outline { margin-bottom: 1rem; }
   .lumina-sidebar-nav a { min-height: 2.75rem; }
+  .lumina-sidebar-nav-toggle { min-width: 2.75rem; min-height: 2.75rem; }
   #lumina-search-modal > .relative { margin-inline: 0.75rem; }
-  .lumina-article .highlight button.copybtn { min-width: 2.75rem; min-height: 2.75rem; top: 0.25rem; right: 0.25rem; }
-  .highlight .lumina-wrap-toggle { right: 0.25rem; }
-  .highlight:has(> button.copybtn) .lumina-wrap-toggle { right: 3.25rem; }
 }

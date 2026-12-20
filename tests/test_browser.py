@@ -615,6 +615,11 @@ def test_navigation_wraps_long_names(page: Page, live_server: str, width):
     page.set_viewport_size({"width": width, "height": 844})
     page.goto(f"{live_server}/getting-started/installation.html")
     if width < 1024:
+        outline = page.locator(".lumina-mobile-outline")
+        outline.locator("summary").click()
+        link = outline.locator("a:visible").first
+        link.evaluate("a => a.textContent = 'LongSectionName'.repeat(6)")
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
         page.locator("[data-sidebar-toggle]").click()
         links = [page.locator("#lumina-sidebar-drawer li.has-children > a").first]
     else:
@@ -1006,6 +1011,9 @@ def test_announcement_layout(page: Page, live_server: str, theme: str):
     page.evaluate("document.fonts.ready")
     banner = page.locator("#lumina-announcement")
     expect(banner).to_be_visible()
+    dismiss = banner.get_by_role("button", name="Dismiss announcement")
+    assert dismiss.bounding_box()["width"] >= 44
+    assert dismiss.bounding_box()["height"] >= 44
     for width, height in ((1440, 900), (768, 1024), (390, 844), (320, 568), (844, 390)):
         page.set_viewport_size({"width": width, "height": height})
         page.wait_for_function("""() => {
@@ -1019,6 +1027,8 @@ def test_announcement_layout(page: Page, live_server: str, theme: str):
         # Visibility alone does not detect a fixed header covering the link.
         breadcrumb.get_by_role("link").first.click(trial=True)
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+        title = page.locator(".lumina-header-inner a > span.truncate").first
+        assert title.evaluate("el => el.scrollWidth <= el.clientWidth")
         if width < 1024:
             page.get_by_role("button", name="Toggle navigation").click()
             drawer = page.locator("#lumina-sidebar-drawer")
@@ -1030,7 +1040,7 @@ def test_announcement_layout(page: Page, live_server: str, theme: str):
             sidebar = page.locator(".lumina-sidebar-desktop").bounding_box()
             assert abs(sidebar["y"] + sidebar["height"] - height) <= 1
 
-    page.get_by_role("button", name="Dismiss announcement").click()
+    dismiss.click()
     expect(banner).to_be_hidden()
     page.reload()
     expect(banner).to_be_hidden()
@@ -1507,6 +1517,37 @@ def test_code_blocks_in_tables_scroll_inside_their_cell(
     assert sizes["narrowest"] >= 200
     assert sizes["page"] <= 0
     assert sizes["scrolls"]
+
+
+@pytest.mark.parametrize("width", [360, 1440])
+def test_code_controls_clear_the_text(page: Page, live_server: str, width):
+    page.set_viewport_size({"width": width, "height": 844})
+    page.goto(f"{live_server}/reference/code-blocks.html")
+    for selector in ("div.highlight", ".literal-block-wrapper div.highlight"):
+        block = page.locator(f".lumina-article {selector}").first
+        wrap = block.locator(".lumina-wrap-toggle")
+        copy = block.locator(".copybtn")
+        expect(copy).to_be_visible()
+        expect(wrap).to_have_css("opacity", "1")
+        assert block.evaluate("""el => {
+            const pre = el.querySelector('pre');
+            const text = pre.getBoundingClientRect();
+            const top = text.top + parseFloat(getComputedStyle(pre).paddingTop);
+            const wrap = el.querySelector('.lumina-wrap-toggle').getBoundingClientRect();
+            const copy = el.querySelector('.copybtn').getBoundingClientRect();
+            return wrap.right <= copy.left &&
+                (wrap.bottom <= top || wrap.left >= text.right);
+        }""")
+        wrap.press("Enter")
+        expect(block.locator("pre")).to_have_css("white-space", "pre-wrap")
+        expect(wrap).to_have_attribute("aria-pressed", "true")
+
+    caption = page.locator(".code-block-caption .caption-text").first
+    assert caption.evaluate("el => el.scrollWidth <= el.clientWidth")
+    page.emulate_media(media="print")
+    expect(page.locator(".lumina-wrap-toggle:visible, .copybtn:visible")).to_have_count(
+        0
+    )
 
 
 def test_code_wrap_toggle_takes_corner_without_copy_button(

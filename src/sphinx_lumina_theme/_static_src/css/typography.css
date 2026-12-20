@@ -82,6 +82,7 @@
 
 .lumina-article p {
   margin-bottom: 1.125rem;
+  text-wrap: pretty;
 }
 
 .lumina-article > .body > section > h1 + p {

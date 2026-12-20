@@ -10,12 +10,12 @@ pre.highlight {
 div.highlight pre,
 pre.highlight {
   background: var(--lumina-code-bg);
-  padding: 1rem 3rem 1rem 1.25rem;
+  padding: 1.125rem 1.25rem;
   margin: 0;
   overflow-x: auto;
   font-family: var(--lumina-font-mono);
   font-size: 0.875rem;
-  line-height: 1.7;
+  line-height: 1.75;
   font-variant-ligatures: none;
 }
 
@@ -47,106 +47,102 @@ div.highlight span.linenos {
   display: none;
 }
 
-.highlight button.copybtn {
+div.highlight {
+  position: relative;
+  background: var(--lumina-code-bg);
+}
+
+.highlight button.copybtn,
+.highlight .lumina-wrap-toggle {
   position: absolute;
-  top: 0.5rem;
-  right: 0.5rem;
+  top: 0.375rem;
+  inset-inline-end: 0.375rem;
   width: 2rem;
   height: 2rem;
   padding: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: var(--lumina-bg-secondary);
-  border: 1px solid var(--lumina-border);
+  display: grid;
+  place-items: center;
+  background: transparent;
+  border: 0;
   border-radius: 0.375rem;
   color: var(--lumina-text-muted);
   cursor: pointer;
-  opacity: 0;
+  opacity: 1;
   z-index: 1;
-  transition: opacity 0.15s, background-color 0.2s, color 0.2s, border-color 0.2s, transform 0.2s;
+  transition: background-color 0.15s, color 0.15s;
 }
 
-.highlight button.copybtn svg {
+.highlight button.copybtn svg,
+.highlight .lumina-wrap-toggle svg {
   width: 1rem;
   height: 1rem;
+  padding: 0;
   stroke: currentColor;
 }
 
-div.highlight:hover button.copybtn {
-  opacity: 1;
-}
-
-.highlight button.copybtn:hover {
-  background: var(--lumina-accent-light);
-  color: var(--lumina-accent);
-  border-color: var(--lumina-accent);
-}
-
-/* Success flash after copy — sphinx-copybutton adds .success */
-.highlight button.copybtn.success {
-  opacity: 1;
-  background: var(--lumina-accent);
-  color: #fff;
-  border-color: var(--lumina-accent);
-  transform: scale(1.05);
-}
-
-/* Reset scale after the brief pop */
-.highlight button.copybtn.success:not(:hover) {
-  transform: scale(1);
-  transition: opacity 0.15s, background-color 0.6s, color 0.6s, border-color 0.6s, transform 0.3s;
-}
-
-div.highlight {
-  position: relative;
-}
-
-/* ── Wrap-long-lines toggle button ──
-   Takes the corner on its own; moves left only when sphinx-copybutton
-   has added a copy button to the same block. */
-.highlight .lumina-wrap-toggle {
-  position: absolute;
-  top: 0.5rem;
-  right: 0.5rem;
-  width: 2rem;
-  height: 2rem;
-  padding: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: var(--lumina-bg-secondary);
-  border: 1px solid var(--lumina-border);
-  border-radius: 0.375rem;
-  color: var(--lumina-text-muted);
-  cursor: pointer;
-  opacity: 0;
-  z-index: 1;
-  transition: opacity 0.15s, background-color 0.2s, color 0.2s, border-color 0.2s;
-}
-
 .highlight:has(> button.copybtn) .lumina-wrap-toggle {
-  right: 2.75rem;
+  inset-inline-end: 2.625rem;
 }
 
-div.highlight:hover .lumina-wrap-toggle,
-.literal-block-wrapper:hover .lumina-wrap-toggle,
-.lumina-wrap-toggle:focus-visible {
-  opacity: 1;
+.highlight button.copybtn:focus-visible,
+.highlight .lumina-wrap-toggle:focus-visible {
+  outline: 2px solid var(--lumina-link);
+  outline-offset: -2px;
 }
 
-.lumina-wrap-toggle:hover {
+.highlight button.copybtn:is(:hover, :active, .success),
+.highlight .lumina-wrap-toggle:is(:hover, [aria-pressed="true"]) {
   background: var(--lumina-accent-light);
-  color: var(--lumina-accent);
-  border-color: var(--lumina-accent);
+  color: var(--lumina-link);
 }
 
-/* When wrap is on, keep the button visible to signal active state */
-.lumina-wrap-toggle[aria-pressed="true"] {
-  opacity: 1;
-  background: var(--lumina-accent-light);
-  color: var(--lumina-accent);
-  border-color: var(--lumina-accent);
+/* Put actions in the caption when there is one. Code is always LTR. */
+@media screen {
+  .literal-block-wrapper {
+    position: relative;
+  }
+
+  .literal-block-wrapper div.highlight {
+    position: static;
+  }
+
+  .literal-block-wrapper:has(.copybtn, .lumina-wrap-toggle) .code-block-caption {
+    min-height: 2.75rem;
+    padding-right: 2.75rem;
+  }
+
+  .literal-block-wrapper:has(.copybtn):has(.lumina-wrap-toggle) .code-block-caption {
+    padding-right: 5.5rem;
+  }
+}
+
+/* Reserve space outside the scrolling area, even for long first lines. */
+@media screen and (min-width: 640px) and (not (pointer: coarse)) {
+  div.highlight:not(.literal-block-wrapper *):has(> .copybtn, > .lumina-wrap-toggle) {
+    padding-inline-end: 2.75rem;
+  }
+
+  div.highlight:not(.literal-block-wrapper *):has(> .copybtn):has(> .lumina-wrap-toggle) {
+    padding-inline-end: 5rem;
+  }
+}
+
+@media screen and (max-width: 639px), screen and (pointer: coarse) {
+  .highlight button.copybtn,
+  .highlight .lumina-wrap-toggle {
+    top: 0;
+    inset-inline-end: 0;
+    width: 2.75rem;
+    height: 2.75rem;
+  }
+
+  .highlight:has(> button.copybtn) .lumina-wrap-toggle {
+    inset-inline-end: 2.75rem;
+  }
+
+  div.highlight:not(.literal-block-wrapper *):has(> .copybtn, > .lumina-wrap-toggle) > pre {
+    padding: 3rem 1rem 1rem;
+  }
 }
 
 /* ── Wrap-on state ── */
@@ -206,18 +202,11 @@ div.highlight[data-lumina-wrap="on"] .linenodiv pre {
 
 .code-block-caption .caption-text {
   min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  overflow-wrap: anywhere;
 }
 
 .code-block-caption .headerlink {
   display: none;
-}
-
-/* Show copy button when hovering anywhere on the captioned block, not just code area */
-.literal-block-wrapper:hover button.copybtn {
-  opacity: 1;
 }
 
 /* ── sphinx-design tabs ── */
@@ -470,8 +459,10 @@ html .sd-card .sd-stretched-link:focus-visible::after {
   padding-inline: 0;
 }
 
-.sd-col {
-  padding: 0.5rem !important;
+/* Let explicit sphinx-design gutters set both axes. */
+.sd-row:not([class*="sd-g-"], [class*="sd-gx-"], [class*="sd-gy-"]) {
+  --sd-gutter-x: 1rem;
+  --sd-gutter-y: 1rem;
 }
 
 /* ── Dropdown admonitions ── */
