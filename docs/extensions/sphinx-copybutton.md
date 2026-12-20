@@ -13,7 +13,7 @@ uv add sphinx-copybutton
 extensions = ["sphinx_copybutton"]
 ```
 
-No additional configuration needed. The button appears on hover in the top-right corner of any code block — try it on any example on this page.
+No additional configuration is needed. The copy button stays visible in the top-right corner of each code block. If the example has a caption, the button sits beside it. Try copying either example above.
 
 ## Filtering Prompt Characters
 

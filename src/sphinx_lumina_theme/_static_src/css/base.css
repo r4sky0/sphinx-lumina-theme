@@ -781,14 +781,14 @@ select:not([multiple], [size]) {
 
 /* ── Layout ── */
 /* Total height of the fixed header chrome: the 3.5rem header bar plus the
-   measured announcement banner (2.25rem before JS measures it). Every rule that clears
+   measured announcement banner (2.75rem before JS measures it). Every rule that clears
    or aligns to the fixed header derives from this single variable. */
 :root {
   --lumina-header-offset: 3.5rem;
 }
 
 html.has-announcement {
-  --lumina-header-offset: calc(3.5rem + var(--lumina-announcement-height, 2.25rem));
+  --lumina-header-offset: calc(3.5rem + var(--lumina-announcement-height, 2.75rem));
 }
 
 /* Anchor targets (headings, section ids, footnotes) must scroll into view
