@@ -434,19 +434,12 @@ def _section_toctree(app, pagename, section, maxdepth, collapse):
 _SPHINX_SITEMAP_DEFAULT_URL_SCHEME = "{lang}{version}{link}"
 
 
-def _apply_sitemap_defaults(app, config):
-    """Set sphinx-sitemap defaults the user hasn't overridden.
-
-    Runs at ``config-inited``, before the builder is created — so we read
-    theme options from ``config.html_theme_options`` rather than
-    ``app.builder.theme_options``. When SEO is disabled, returns early
-    without applying defaults; sphinx-sitemap's handlers are still wired,
-    but ``_suppress_sitemap_when_seo_disabled`` deletes the generated file.
-    """
-    theme_options = config.html_theme_options or {}
-    if not _seo.should_emit_seo(theme_options):
+def _configure_sitemap(app, config):
+    """Load sphinx-sitemap and apply Lumina defaults only when SEO is enabled."""
+    if not _seo.should_emit_seo(config.html_theme_options or {}):
         return
 
+    app.setup_extension("sphinx_sitemap")
     # When sphinx-sitemap is loaded, it registers ``sitemap_url_scheme``
     # with default ``{lang}{version}{link}``. Override that default to
     # ``{link}`` so single-language docs without a configured language
@@ -464,33 +457,6 @@ def _apply_sitemap_defaults(app, config):
     ) or "sitemap_show_lastmod" in getattr(config, "_overrides", {})
     if not user_set_lastmod:
         config.sitemap_show_lastmod = "sphinx_last_updated_by_git" in app.extensions
-
-
-def _suppress_sitemap_when_seo_disabled(app, exception):
-    """Delete sitemap.xml after build if SEO is disabled.
-
-    Only deletes when Lumina was the one to auto-load ``sphinx-sitemap``.
-    If the user explicitly added it to ``extensions`` in ``conf.py``, we
-    leave the generated sitemap alone — ``disable_seo`` is meant to opt
-    out of Lumina's emissions, not override the user's own extension config.
-    """
-    if exception is not None:
-        return
-    if app.builder.format != "html":
-        return
-    if _seo.should_emit_seo(app.builder.theme_options):
-        return
-    if not getattr(app, "_lumina_sitemap_auto_loaded", False):
-        return
-    sitemap_name = (
-        getattr(app.config, "sitemap_filename", "sitemap.xml") or "sitemap.xml"
-    )
-    sitemap_path = Path(app.outdir) / sitemap_name
-    if sitemap_path.exists():
-        try:
-            sitemap_path.unlink()
-        except OSError:
-            pass
 
 
 def _apply_readthedocs_baseurl(app):
@@ -987,22 +953,10 @@ def setup(app):
     app.add_js_file("lumina.js", loading_method="defer", priority=900)
     app.add_directive("card", LuminaCardDirective, override=True)
     app.add_directive("grid-item-card", LuminaGridItemCardDirective, override=True)
-    # sphinx-sitemap auto-load. Themes load via the ``sphinx.html_themes``
-    # entry point during ``builder.init_templates()`` — i.e. *after*
-    # ``config-inited`` has already fired. So we call the defaults helper
-    # directly with the live config and additionally connect to
-    # ``config-inited`` to cover the (rarer) case where the user lists
-    # the theme as a regular extension and our setup runs before it.
-    # Track whether the user (vs. Lumina) put sphinx-sitemap in conf.py so
-    # disable_seo only removes auto-loaded sitemaps. Use the config list
-    # rather than ``app.extensions`` because the latter only reflects what
-    # has been loaded *so far*.
-    user_extensions = getattr(app.config, "extensions", []) or []
-    app._lumina_sitemap_auto_loaded = "sphinx_sitemap" not in user_extensions
-    app.setup_extension("sphinx_sitemap")
-    app.connect("config-inited", _apply_sitemap_defaults)
-    _apply_sitemap_defaults(app, app.config)
-    app.connect("build-finished", _suppress_sitemap_when_seo_disabled)
+    # Register options before Sphinx checks -D overrides when loaded as an extension.
+    # Themes normally load after config-inited, so also configure the live app.
+    _configure_sitemap(app, app.config)
+    app.connect("config-inited", _configure_sitemap)
     app.connect("builder-inited", _normalize_bool_options)
     app.connect("builder-inited", _check_social_links)
     app.connect("builder-inited", _apply_code_style)
