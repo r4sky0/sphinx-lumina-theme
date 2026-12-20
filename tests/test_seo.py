@@ -4,7 +4,7 @@ import json
 
 import pytest
 from bs4 import BeautifulSoup
-from conftest import copy_sample_docs, sphinx_app
+from conftest import SAMPLE_DOCS, copy_sample_docs, sphinx_app
 
 
 def _build(
@@ -537,14 +537,37 @@ def test_sitemap_absent_without_baseurl(tmp_path):
     assert not (out / "sitemap.xml").exists()
 
 
-def test_sitemap_disabled_when_seo_disabled(tmp_path):
-    """disable_seo=true also skips sitemap generation."""
-    out = _build(
+@pytest.mark.parametrize("disabled", [True, "true"])
+def test_sitemap_disabled_when_seo_disabled(tmp_path, disabled):
+    """Skip sphinx-sitemap entirely so its IPC manager never starts."""
+    app = sphinx_app(
+        SAMPLE_DOCS,
         tmp_path,
-        baseurl="https://example.com/",
-        options={"disable_seo": "true"},
+        confoverrides={
+            "html_baseurl": "https://example.com/",
+            "html_theme_options.disable_seo": disabled,
+        },
     )
-    assert not (out / "sitemap.xml").exists()
+    assert "sphinx_sitemap" not in app.extensions
+    app.build()
+    assert not (tmp_path / "sitemap.xml").exists()
+
+
+def test_disabled_seo_preserves_existing_sitemap(tmp_path):
+    """Loading Lumina as an extension must also leave a site's own sitemap alone."""
+    src = tmp_path / "src"
+    src.mkdir()
+    (src / "conf.py").write_text(
+        'extensions = ["sphinx_lumina_theme"]\nhtml_theme = "lumina"\n'
+        'html_theme_options = {"disable_seo": True}\n'
+    )
+    (src / "index.rst").write_text("Home\n====\n")
+    sitemap = tmp_path / "sitemap.xml"
+    sitemap.write_text("<urlset/>")
+    app = sphinx_app(src, tmp_path)
+    assert "sphinx_sitemap" not in app.extensions
+    app.build()
+    assert sitemap.read_text() == "<urlset/>"
 
 
 def test_noindex_meta_emitted(tmp_path):
