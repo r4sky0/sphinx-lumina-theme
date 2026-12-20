@@ -350,11 +350,13 @@ Use `:start-after:` and `:end-before:` with comment markers for resilient includ
 
 ## Copy Button
 
-All code blocks include a copy-to-clipboard button provided by `sphinx-copybutton`. Hover over any code block to see it appear in the top-right corner. No configuration needed — it works automatically.
+Enable {doc}`/extensions/sphinx-copybutton` to add a copy button to the top-right corner of each code block. After you copy an example, a check mark briefly replaces the copy icon.
 
 ## Wrap Long Lines
 
-Set `code_wrap_toggle = "true"` in `html_theme_options` to add a "wrap long lines" toggle alongside the copy button on every code block (it is off by default) — see {doc}`/getting-started/configuration`. Click it to wrap the current block — useful for long URLs, single-line shell commands, or any code that overflows horizontally. The toggle is per-block: turning wrap on for one block leaves the others unchanged.
+Set `code_wrap_toggle = "true"` in `html_theme_options` to add a **Wrap long lines** button to each code block. It's off by default. See {doc}`/getting-started/configuration`.
+
+The wrap button works with or without the copy button. On narrow screens and touch devices, the controls sit above the code so you can scroll long lines without hiding text behind the buttons. Wrapping affects only the current block.
 
 ## Quick Reference
 

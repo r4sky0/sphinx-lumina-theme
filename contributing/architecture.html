@@ -7,13 +7,13 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <meta property="article:modified_time" content="2026-12-17T11:25:22+00:00" />
+    <meta property="article:modified_time" content="2026-12-20T20:35:51+00:00" />
 <link rel="alternate" type="text/markdown" href="architecture.html.md">
 <link rel="describedby" href="llms.txt">
     <title>Architecture &#8212; Sphinx Lumina Theme  documentation</title>
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=91618d8e" />
     <link id="pygments_dark_css" media="(prefers-color-scheme: dark)" rel="stylesheet" type="text/css" href="../_static/pygments_dark.css?v=4f7d4ba8" />
-    <link rel="stylesheet" type="text/css" href="../_static/lumina.css?v=78806935" />
+    <link rel="stylesheet" type="text/css" href="../_static/lumina.css?v=0fdc29c6" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx_js.css" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
@@ -83,7 +83,7 @@
             <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Sphinx Lumina Theme", "item": "https://r4sky0.github.io/sphinx-lumina-theme/"}, {"@type": "ListItem", "position": 2, "name": "Contributing", "item": "https://r4sky0.github.io/sphinx-lumina-theme/contributing/index.html"}, {"@type": "ListItem", "position": 3, "name": "Architecture", "item": "https://r4sky0.github.io/sphinx-lumina-theme/contributing/architecture.html"}]}</script>
         
         
-            <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Architecture", "author": {"@type": "Person", "name": "Sphinx Lumina Theme"}, "publisher": {"@type": "Organization", "name": "Sphinx Lumina Theme", "logo": {"@type": "ImageObject", "url": "https://r4sky0.github.io/sphinx-lumina-theme/_static/logo-square.png"}}, "description": "How the Sphinx Lumina Theme is structured internally.", "url": "https://r4sky0.github.io/sphinx-lumina-theme/contributing/architecture.html", "mainEntityOfPage": "https://r4sky0.github.io/sphinx-lumina-theme/contributing/architecture.html", "image": "https://r4sky0.github.io/sphinx-lumina-theme/_static/og-card.png", "datePublished": "2026-12-17T00:00:00+00:00", "dateModified": "2026-12-17T00:00:00+00:00"}</script>
+            <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Architecture", "author": {"@type": "Person", "name": "Sphinx Lumina Theme"}, "publisher": {"@type": "Organization", "name": "Sphinx Lumina Theme", "logo": {"@type": "ImageObject", "url": "https://r4sky0.github.io/sphinx-lumina-theme/_static/logo-square.png"}}, "description": "How the Sphinx Lumina Theme is structured internally.", "url": "https://r4sky0.github.io/sphinx-lumina-theme/contributing/architecture.html", "mainEntityOfPage": "https://r4sky0.github.io/sphinx-lumina-theme/contributing/architecture.html", "image": "https://r4sky0.github.io/sphinx-lumina-theme/_static/og-card.png", "datePublished": "2026-12-20T00:00:00+00:00", "dateModified": "2026-12-20T00:00:00+00:00"}</script>
         
         
     
@@ -183,11 +183,11 @@
          data-announcement-id="82050bf0"
          role="region"
          aria-label="Site announcement"
-         class="bg-[color-mix(in_srgb,var(--lumina-accent),black_40%)] text-white text-center text-sm">
-        <div class="mx-auto flex max-w-[90rem] items-center justify-center gap-4 px-4 py-1">
-            <div class="flex-1 [&_a]:underline [&_a]:font-medium">New: accordions, asides, compact steps and vertical tabs from <a href="https://r4sky0.github.io/sphinx-lumina-theme/extensions/sphinx-design.html#upgrading-to-sphinx-design-0-8">sphinx-design 0.8</a>, styled to match Lumina.</div>
+         class="bg-[color-mix(in_srgb,var(--lumina-accent),black_40%)] text-white text-center text-sm [&_:focus-visible]:outline-white!">
+        <div class="mx-auto flex max-w-[90rem] items-center gap-2 ps-4 pe-1 sm:ps-16 sm:pe-3">
+            <div class="flex-1 py-1 text-pretty wrap-anywhere [&_a]:underline [&_a]:underline-offset-2 [&_a]:font-medium">New: accordions, asides, compact steps and vertical tabs from <a href="https://r4sky0.github.io/sphinx-lumina-theme/extensions/sphinx-design.html#upgrading-to-sphinx-design-0-8">sphinx-design 0.8</a>, styled to match Lumina.</div>
             <button @click="dismiss()"
-                    class="grid size-8 shrink-0 place-items-center rounded-md text-white/80 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
+                    class="grid size-11 shrink-0 place-items-center rounded-md text-white/80 hover:text-white hover:bg-white/10 focus-visible:-outline-offset-4 transition-colors cursor-pointer"
                     aria-label="Dismiss announcement"
                     type="button"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></svg></button>
         </div>
@@ -802,7 +802,11 @@ available for characters outside the Latin subsets.</p>
 announcement component keeps that measurement current with <code class="docutils literal notranslate"><span class="pre">ResizeObserver</span></code>. The shared
 <code class="docutils literal notranslate"><span class="pre">--lumina-header-offset</span></code> includes this height, keeping content, sticky sidebars,
 mobile navigation, and anchor targets clear of announcements that wrap on narrow
-screens. Dismissing the banner restores the regular header offset.</p>
+screens. The banner reserves at least 44 pixels for the dismiss button.
+Dismissing the banner restores the regular header offset.</p>
+<p>The mobile page outline uses a native disclosure with the same nested links as
+the desktop outline. CSS indents subsections and turns the chevron when the
+disclosure opens.</p>
 <p>The page outline’s <code class="docutils literal notranslate"><span class="pre">scrollspy.js</span></code> measures the nested links to draw a continuous
 SVG guide. It recalculates on resize to keep curves aligned with wrapped labels,
 and marks the active link with <code class="docutils literal notranslate"><span class="pre">aria-current=&quot;location&quot;</span></code>. Scroll updates select
@@ -933,7 +937,7 @@ uv<span class="w"> </span>run<span class="w"> </span>pytest<span class="w"> </sp
                 
                     <p class="lumina-page-meta-updated">
                         <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0" aria-hidden="true"><circle cx="12" cy="12" r="10" /><path d="M12 6v6l4 2" /></svg>
-                        Last updated <time>December 17, 2026</time>
+                        Last updated <time>December 20, 2026</time>
                     </p>
                 
                 

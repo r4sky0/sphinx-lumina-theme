@@ -56,7 +56,12 @@ An inline script measures the announcement before page content renders; the
 announcement component keeps that measurement current with `ResizeObserver`. The shared
 `--lumina-header-offset` includes this height, keeping content, sticky sidebars,
 mobile navigation, and anchor targets clear of announcements that wrap on narrow
-screens. Dismissing the banner restores the regular header offset.
+screens. The banner reserves at least 44 pixels for the dismiss button.
+Dismissing the banner restores the regular header offset.
+
+The mobile page outline uses a native disclosure with the same nested links as
+the desktop outline. CSS indents subsections and turns the chevron when the
+disclosure opens.
 
 The page outline’s `scrollspy.js` measures the nested links to draw a continuous
 SVG guide. It recalculates on resize to keep curves aligned with wrapped labels,
