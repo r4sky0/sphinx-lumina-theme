@@ -1,5 +1,5 @@
 # Releases
 
 ```{include} ../CHANGELOG.md
-:start-after: <!-- releases -->
+:start-line: 1
 ```
