@@ -2,63 +2,108 @@ name: Release
 
 on:
   push:
-    branches: [main]
+    tags: ["v*"]
+  workflow_dispatch:
 
 permissions:
   contents: read
 
 concurrency:
-  group: release
+  group: release-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
-  release:
+  validate:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
-    permissions:
-      contents: write
-    outputs:
-      released: ${{ steps.semantic.outputs.released }}
-      tag: ${{ steps.semantic.outputs.tag }}
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
-          ssh-key: ${{ secrets.DEPLOY_KEY }}
+          persist-credentials: false
+      - name: Validate release tag, versions, and main ancestry
+        env:
+          RELEASE_TAG: ${{ github.ref_name }}
+          REF_TYPE: ${{ github.ref_type }}
+        run: |
+          test "$REF_TYPE" = tag
+          git merge-base --is-ancestor HEAD origin/main
+          python3 - <<'PY'
+          import ast
+          import os
+          from pathlib import Path
+          import tomllib
 
-      - name: Semantic Release
-        id: semantic
-        uses: python-semantic-release/python-semantic-release@b700dbeb1f431a0fcc30a79f3f0869407fe07278 # v10.7.0
-        with:
-          github_token: ${{ secrets.GITHUB_TOKEN }}
+          version = tomllib.loads(Path("pyproject.toml").read_text())["project"]["version"]
+          assert os.environ["RELEASE_TAG"] == f"v{version}", "Tag must match pyproject.toml version"
+          tree = ast.parse(Path("src/sphinx_lumina_theme/__init__.py").read_text())
+          runtime = next(ast.literal_eval(n.value) for n in tree.body if isinstance(n, ast.Assign) and any(isinstance(t, ast.Name) and t.id == "__version__" for t in n.targets))
+          assert runtime == version, "Runtime and package versions must match"
+          PY
 
-  publish-pypi:
-    if: needs.release.outputs.released == 'true'
-    needs: release
+  build:
+    needs: validate
     runs-on: ubuntu-latest
     timeout-minutes: 15
-    environment: pypi
-    permissions:
-      id-token: write
-      contents: read
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          ref: ${{ needs.release.outputs.tag }}
-
+          persist-credentials: false
       - uses: ./.github/actions/setup
         with:
           install-deps: "false"
+      - run: uv lock --check
+      - run: uv build
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: distributions
+          path: dist/*
+          if-no-files-found: error
 
-      - name: Build package
-        run: uv build
-
-      - name: Publish to PyPI
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: pypi
+      url: https://pypi.org/p/sphinx-lumina-theme
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: distributions
+          path: dist
+      - name: Publish distributions to PyPI
         uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # v1.14.3
 
+  github-release:
+    needs: publish
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: distributions
+          path: dist
+      # Release Please leaves a draft with its changelog; manual tags have none.
+      - name: Publish GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RELEASE_TAG: ${{ github.ref_name }}
+        run: |
+          if gh release view "$RELEASE_TAG" > /dev/null 2>&1; then
+            gh release upload "$RELEASE_TAG" dist/* --clobber
+            gh release edit "$RELEASE_TAG" --draft=false
+          else
+            gh release create "$RELEASE_TAG" dist/* --verify-tag --generate-notes
+          fi
+
   comment-released:
-    if: needs.release.outputs.released == 'true'
-    needs: [release, publish-pypi]
+    needs: github-release
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
@@ -69,12 +114,13 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
+          persist-credentials: false
 
       # Tell human-authored PRs and the issues they close which release shipped them.
       - name: Comment on released pull requests and issues
         env:
           GH_TOKEN: ${{ github.token }}
-          TAG: ${{ needs.release.outputs.tag }}
+          TAG: ${{ github.ref_name }}
         run: |
           previous=$(git describe --tags --abbrev=0 "$TAG^")
           body="Released in [$TAG]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/releases/tag/$TAG) 🎉"
@@ -87,32 +133,3 @@ jobs:
               gh issue comment "$issue" --body "$body"
             done
           done
-
-  deploy-docs:
-    if: needs.release.outputs.released == 'true'
-    needs: release
-    runs-on: ubuntu-latest
-    timeout-minutes: 20
-    permissions:
-      contents: write
-    concurrency:
-      group: gh-pages
-      cancel-in-progress: false
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          ref: ${{ needs.release.outputs.tag }}
-          fetch-depth: 0
-
-      - uses: ./.github/actions/setup
-
-      - name: Build assets
-        run: pnpm run build
-
-      - name: Build documentation
-        run: uv run --locked sphinx-build docs docs/_build/html -W
-
-      - uses: ./.github/actions/deploy-gh-pages
-        with:
-          source-dir: docs/_build/html
-          commit-message: "Deploy documentation for $(git describe --tags --always)"

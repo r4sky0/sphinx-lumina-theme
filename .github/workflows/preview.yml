@@ -1,4 +1,4 @@
-name: PR Preview Build
+name: PR Preview
 
 on:
   pull_request:
@@ -13,12 +13,13 @@ concurrency:
 
 jobs:
   build-preview:
-    if: github.event.action != 'closed'
+    if: github.event.pull_request.head.repo.full_name == github.repository && github.event.action != 'closed'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          persist-credentials: false
           fetch-depth: 0
 
       - uses: ./.github/actions/setup
@@ -31,14 +32,6 @@ jobs:
           PREVIEW_BASEURL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/pr-${{ github.event.pull_request.number }}/
         run: uv run --locked sphinx-build -D html_baseurl="$PREVIEW_BASEURL" docs docs/_build/html -W
 
-      - name: Record preview event
-        env:
-          PREVIEW_ACTION: ${{ github.event.action }}
-          PR_NUMBER: ${{ github.event.pull_request.number }}
-        run: |
-          echo "$PREVIEW_ACTION" > docs/_build/html/lumina-preview-event.txt
-          echo "$PR_NUMBER" > docs/_build/html/lumina-preview-pr.txt
-
       - name: Upload preview
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
@@ -47,27 +40,111 @@ jobs:
           if-no-files-found: error
           retention-days: 1
 
-  record-closed:
-    if: github.event.action == 'closed'
+  deploy-preview:
+    needs: build-preview
+    if: github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 20
+    permissions:
+      contents: write
+      pull-requests: write
+    concurrency:
+      group: gh-pages
+      cancel-in-progress: false
     steps:
-      # Closed PRs arrive with an empty workflow_run.pull_requests, so the
-      # deploy workflow reads the PR number from this artifact instead.
-      - name: Record closed event
-        env:
-          PREVIEW_ACTION: ${{ github.event.action }}
-          PR_NUMBER: ${{ github.event.pull_request.number }}
-        run: |
-          echo "$PREVIEW_ACTION" > lumina-preview-event.txt
-          echo "$PR_NUMBER" > lumina-preview-pr.txt
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          fetch-depth: 0
+          persist-credentials: false
 
-      - name: Upload cleanup marker
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+      - name: Download preview artifact
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: preview
-          path: |
-            lumina-preview-event.txt
-            lumina-preview-pr.txt
-          if-no-files-found: error
-          retention-days: 1
+          path: preview-artifact
+
+      - run: gh auth setup-git
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - uses: ./.github/actions/deploy-gh-pages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        with:
+          source-dir: preview-artifact
+          target-dir: pr-${{ github.event.number }}
+          commit-message: "Deploy PR #${{ github.event.number }} preview"
+
+      - name: Comment on PR
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        env:
+          PR_NUMBER: ${{ github.event.number }}
+        with:
+          script: |
+            const prNumber = Number(process.env.PR_NUMBER);
+            const owner = context.repo.owner;
+            const repo = context.repo.repo;
+            const marker = '<!-- lumina-preview -->';
+            const previewUrl = `https://${owner}.github.io/${repo}/pr-${prNumber}/`;
+            const body = `${marker}\n📖 **Preview ready:** ${previewUrl}`;
+
+            const { data: comments } = await github.rest.issues.listComments({
+              owner, repo, issue_number: prNumber,
+            });
+
+            const existing = comments.find(c =>
+              c.user?.login === 'github-actions[bot]' && c.body?.includes(marker),
+            );
+
+            if (existing) {
+              await github.rest.issues.updateComment({
+                owner, repo, comment_id: existing.id, body,
+              });
+            } else {
+              await github.rest.issues.createComment({
+                owner, repo, issue_number: prNumber, body,
+              });
+            }
+
+  cleanup:
+    if: github.event.pull_request.head.repo.full_name == github.repository && github.event.action == 'closed'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    concurrency:
+      group: gh-pages
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Remove closed preview
+        shell: bash
+        env:
+          PR_NUMBER: ${{ github.event.number }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh auth setup-git
+          if ! git fetch origin gh-pages:gh-pages 2>/dev/null; then
+            echo "gh-pages does not exist; nothing to clean up."
+            exit 0
+          fi
+
+          git worktree add gh-pages-cleanup gh-pages
+          trap 'git worktree remove --force gh-pages-cleanup' EXIT
+
+          pr_dir="gh-pages-cleanup/pr-${PR_NUMBER}"
+          if [ -d "$pr_dir" ]; then
+            git -C gh-pages-cleanup config user.name "github-actions[bot]"
+            git -C gh-pages-cleanup config user.email "github-actions[bot]@users.noreply.github.com"
+            rm -rf -- "$pr_dir"
+            git -C gh-pages-cleanup add -A
+            if ! git -C gh-pages-cleanup diff --cached --quiet; then
+              git -C gh-pages-cleanup commit -m "Clean up PR #${PR_NUMBER} preview"
+              git -C gh-pages-cleanup push origin gh-pages
+            fi
+          fi

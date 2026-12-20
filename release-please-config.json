@@ -1,0 +1,21 @@
+{
+  "$schema": "https://raw.githubusercontent.com/googleapis/release-please/main/schemas/config.json",
+  "release-type": "python",
+  "include-component-in-tag": false,
+  "bootstrap-sha": "f69cc3edfc1189b3bd882d87b71075e064f74ebe",
+  "draft": true,
+  "force-tag-creation": true,
+  "packages": {
+    ".": {
+      "package-name": "sphinx-lumina-theme",
+      "extra-files": [
+        "src/sphinx_lumina_theme/__init__.py",
+        {
+          "type": "toml",
+          "path": "uv.lock",
+          "jsonpath": "$.package[?(@.name.value=='sphinx-lumina-theme')].version"
+        }
+      ]
+    }
+  }
+}
