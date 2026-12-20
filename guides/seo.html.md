@@ -91,7 +91,7 @@ All keys are optional.
 
 ## Opting out
 
-To turn off all SEO emission (no meta tags, no JSON-LD, no sitemap, no robots.txt):
+To turn off Lumina’s SEO metadata, JSON-LD, sitemap, and `robots.txt`, set `disable_seo` in `conf.py`.
 
 ```python
 html_theme_options = {
@@ -99,7 +99,7 @@ html_theme_options = {
 }
 ```
 
-This is for niche cases — internal-only sites that don’t want to leak structured data, intranet portals, etc.
+With SEO disabled, Lumina skips loading `sphinx_sitemap` and leaves existing sitemap files untouched. If you list `sphinx_sitemap` in `extensions`, Sphinx still runs it with your settings.
 
 ## Replacing `robots.txt`
 

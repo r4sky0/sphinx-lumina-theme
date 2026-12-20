@@ -423,7 +423,7 @@ See {doc}`/guides/seo` for the full picture, including per-page front-matter ove
 * - `disable_seo`
   - string
   - `"false"`
-  - Set to `"true"` to suppress all SEO metadata, JSON-LD, sitemap generation, and `robots.txt`.
+  - Set to `"true"` to skip Lumina's SEO metadata, JSON-LD, and `robots.txt`. Lumina also skips loading `sphinx_sitemap`.
 ```
 
 ## Accent Colors

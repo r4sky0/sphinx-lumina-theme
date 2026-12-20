@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <meta property="article:modified_time" content="2026-12-17T13:08:53+00:00" />
+    <meta property="article:modified_time" content="2026-12-20T14:21:41+00:00" />
 <link rel="alternate" type="text/markdown" href="seo.html.md">
 <link rel="describedby" href="llms.txt">
     <title>SEO and discoverability &#8212; Sphinx Lumina Theme  documentation</title>
@@ -83,7 +83,7 @@
             <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Sphinx Lumina Theme", "item": "https://r4sky0.github.io/sphinx-lumina-theme/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://r4sky0.github.io/sphinx-lumina-theme/guides/index.html"}, {"@type": "ListItem", "position": 3, "name": "SEO and discoverability", "item": "https://r4sky0.github.io/sphinx-lumina-theme/guides/seo.html"}]}</script>
         
         
-            <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "SEO and discoverability", "author": {"@type": "Person", "name": "Sphinx Lumina Theme"}, "publisher": {"@type": "Organization", "name": "Sphinx Lumina Theme", "logo": {"@type": "ImageObject", "url": "https://r4sky0.github.io/sphinx-lumina-theme/_static/logo-square.png"}}, "description": "How Lumina handles SEO and social-share metadata, plus per-page overrides and opt-out controls.", "url": "https://r4sky0.github.io/sphinx-lumina-theme/guides/seo.html", "mainEntityOfPage": "https://r4sky0.github.io/sphinx-lumina-theme/guides/seo.html", "image": "https://r4sky0.github.io/sphinx-lumina-theme/_static/og-card.png", "datePublished": "2026-12-17T00:00:00+00:00", "dateModified": "2026-12-17T00:00:00+00:00"}</script>
+            <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "SEO and discoverability", "author": {"@type": "Person", "name": "Sphinx Lumina Theme"}, "publisher": {"@type": "Organization", "name": "Sphinx Lumina Theme", "logo": {"@type": "ImageObject", "url": "https://r4sky0.github.io/sphinx-lumina-theme/_static/logo-square.png"}}, "description": "How Lumina handles SEO and social-share metadata, plus per-page overrides and opt-out controls.", "url": "https://r4sky0.github.io/sphinx-lumina-theme/guides/seo.html", "mainEntityOfPage": "https://r4sky0.github.io/sphinx-lumina-theme/guides/seo.html", "image": "https://r4sky0.github.io/sphinx-lumina-theme/_static/og-card.png", "datePublished": "2026-12-20T00:00:00+00:00", "dateModified": "2026-12-20T00:00:00+00:00"}</script>
         
         
     
@@ -912,13 +912,13 @@ keywords: "comma, separated, terms"
 </section>
 <section id="opting-out">
 <h2 id="lumina-search-opting-out">Opting out<a class="headerlink" href="#opting-out" title="Link to this heading">¶</a></h2>
-<p>To turn off all SEO emission (no meta tags, no JSON-LD, no sitemap, no robots.txt):</p>
+<p>To turn off Lumina’s SEO metadata, JSON-LD, sitemap, and <code class="docutils literal notranslate"><span class="pre">robots.txt</span></code>, set <code class="docutils literal notranslate"><span class="pre">disable_seo</span></code> in <code class="docutils literal notranslate"><span class="pre">conf.py</span></code>.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">html_theme_options</span> <span class="o">=</span> <span class="p">{</span>
     <span class="s2">"disable_seo"</span><span class="p">:</span> <span class="s2">"true"</span><span class="p">,</span>
 <span class="p">}</span>
 </pre></div>
 </div>
-<p>This is for niche cases — internal-only sites that don’t want to leak structured data, intranet portals, etc.</p>
+<p>With SEO disabled, Lumina skips loading <code class="docutils literal notranslate"><span class="pre">sphinx_sitemap</span></code> and leaves existing sitemap files untouched. If you list <code class="docutils literal notranslate"><span class="pre">sphinx_sitemap</span></code> in <code class="docutils literal notranslate"><span class="pre">extensions</span></code>, Sphinx still runs it with your settings.</p>
 </section>
 <section id="replacing-robots-txt">
 <h2 id="lumina-search-replacing-robots-txt">Replacing <code class="docutils literal notranslate"><span class="pre">robots.txt</span></code><a class="headerlink" href="#replacing-robots-txt" title="Link to this heading">¶</a></h2>
@@ -988,7 +988,7 @@ keywords: "comma, separated, terms"
                 
                     <p class="lumina-page-meta-updated">
                         <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0" aria-hidden="true"><circle cx="12" cy="12" r="10" /><path d="M12 6v6l4 2" /></svg>
-                        Last updated <time>December 17, 2026</time>
+                        Last updated <time>December 20, 2026</time>
                     </p>
                 
                 
