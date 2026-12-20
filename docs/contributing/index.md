@@ -9,10 +9,28 @@ the latest changes to workflows, actions, dependencies and build scripts.
 Only branches in this repository get documentation previews.
 
 Release Please opens a version PR based on conventional commits on `main`.
+Use the squash commit title to choose the release. The largest change since
+the last tag determines the version.
+
+| Change | Version |
+| --- | --- |
+| Breaking change (`!` or a `BREAKING CHANGE` footer) | Major, or minor before 1.0 |
+| `feat` | Minor |
+| `fix`, `perf`, `revert`, `deps` | Patch |
+
+Release notes group these changes by type. Routine docs, build, CI, chores,
+refactoring, style and test commits stay out of the notes and do not trigger
+a release on their own. Mark breaking changes explicitly even in these commits.
+
 Review the changelog and version changes, then merge once the checks pass.
 The Release workflow verifies the tag and versions, builds the distributions
-and publishes them automatically to PyPI and GitHub. To retry a failed step,
-rerun the failed jobs on the release tag.
+and publishes them automatically to PyPI and GitHub.
+
+If publication fails, choose **Re-run failed jobs** on the original Release
+run or use `gh run rerun RUN_ID --failed`. This reuses the successful build
+while its artifact is available. Uploads skip files with matching SHA-256
+hashes and stop on conflicting files. Investigate any mismatch before
+releasing a corrected version.
 
 ## Prerequisites
 

@@ -74,7 +74,34 @@ jobs:
         with:
           name: distributions
           path: dist
-      - name: Publish distributions to PyPI
+      - name: Select missing PyPI distributions
+        id: pending
+        env:
+          RELEASE_TAG: ${{ github.ref_name }}
+        run: |
+          status=$(curl -sS --retry 3 -o metadata.json -w '%{http_code}' \
+            "https://pypi.org/pypi/sphinx-lumina-theme/${RELEASE_TAG#v}/json")
+          case "$status" in
+            404) echo 'pending=true' >> "$GITHUB_OUTPUT"; exit 0 ;;
+            200) ;;
+            *) echo "PyPI returned HTTP $status" >&2; exit 1 ;;
+          esac
+          for file in dist/*; do
+            digest=$(jq -r --arg name "${file##*/}" '.urls[] | select(.filename == $name) | .digests.sha256' metadata.json)
+            if [ -n "$digest" ]; then
+              actual=$(sha256sum "$file")
+              if [ "${actual%% *}" != "$digest" ]; then
+                echo "SHA-256 mismatch for $file" >&2
+                exit 1
+              fi
+              rm "$file"
+            fi
+          done
+          if compgen -G 'dist/*' > /dev/null; then
+            echo 'pending=true' >> "$GITHUB_OUTPUT"
+          fi
+      - name: Publish missing distributions to PyPI
+        if: steps.pending.outputs.pending == 'true'
         uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # v1.14.3
 
   github-release:
@@ -95,11 +122,28 @@ jobs:
           GH_REPO: ${{ github.repository }}
           RELEASE_TAG: ${{ github.ref_name }}
         run: |
-          if gh release view "$RELEASE_TAG" > /dev/null 2>&1; then
-            gh release upload "$RELEASE_TAG" dist/* --clobber
-            gh release edit "$RELEASE_TAG" --draft=false
-          else
+          if ! release=$(gh release view "$RELEASE_TAG" --json assets,isDraft); then
             gh release create "$RELEASE_TAG" dist/* --verify-tag --generate-notes
+            exit 0
+          fi
+          missing=()
+          for file in dist/*; do
+            digest=$(jq -r --arg name "${file##*/}" '.assets[] | select(.name == $name) | .digest' <<< "$release")
+            if [ -n "$digest" ]; then
+              actual=$(sha256sum "$file")
+              if [ "${actual%% *}" != "${digest#sha256:}" ]; then
+                echo "SHA-256 mismatch for $file" >&2
+                exit 1
+              fi
+            else
+              missing+=("$file")
+            fi
+          done
+          if (( ${#missing[@]} )); then
+            gh release upload "$RELEASE_TAG" "${missing[@]}"
+          fi
+          if jq -e .isDraft <<< "$release" > /dev/null; then
+            gh release edit "$RELEASE_TAG" --draft=false
           fi
 
   comment-released:
@@ -124,12 +168,19 @@ jobs:
         run: |
           previous=$(git describe --tags --abbrev=0 "$TAG^")
           body="Released in [$TAG]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/releases/tag/$TAG) 🎉"
+          comment_once() {
+            comments=$(gh api --paginate "repos/$GITHUB_REPOSITORY/issues/$1/comments" \
+              --jq '.[] | select(.user.login == "github-actions[bot]") | .body')
+            if ! grep -Fxq "$body" <<< "$comments"; then
+              gh issue comment "$1" --body "$body"
+            fi
+          }
           for pr in $(git log --format=%s "$previous..$TAG" | sed -nE 's/.*\(#([0-9]+)\)$/\1/p'); do
             if [ "$(gh pr view "$pr" --json author --jq .author.is_bot)" = "true" ]; then
               continue
             fi
-            gh pr comment "$pr" --body "$body"
+            comment_once "$pr"
             for issue in $(gh pr view "$pr" --json closingIssuesReferences --jq '.closingIssuesReferences[].number'); do
-              gh issue comment "$issue" --body "$body"
+              comment_once "$issue"
             done
           done
