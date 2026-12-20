@@ -2,6 +2,26 @@
 
 <!-- releases -->
 
+## v2.25.3 (2026-12-20)
+
+### Bug Fixes
+
+- **seo**: Skip loading sphinx-sitemap when SEO is disabled
+  ([#273](https://github.com/r4sky0/sphinx-lumina-theme/pull/273),
+  [`ed58d54`](https://github.com/r4sky0/sphinx-lumina-theme/commit/ed58d54fabf8cc8d56a5e34a9960e2b574f82d90))
+
+<details>
+<summary>Maintenance</summary>
+
+#### Build System
+
+- **deps**: Bump the uv-minor group with 3 updates
+  ([#272](https://github.com/r4sky0/sphinx-lumina-theme/pull/272),
+  [`bb14cf4`](https://github.com/r4sky0/sphinx-lumina-theme/commit/bb14cf41691727bbb24e07bc4227fe125e2c6bfc))
+
+</details>
+
+
 ## v2.25.2 (2026-12-17)
 
 ### Bug Fixes
