@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <meta property="article:modified_time" content="2026-10-16T07:45:58+00:00" />
+    <meta property="article:modified_time" content="2026-12-20T16:51:27+00:00" />
 <link rel="alternate" type="text/markdown" href="index.html.md">
 <link rel="describedby" href="llms.txt">
     <title>Contributing &#8212; Sphinx Lumina Theme  documentation</title>
@@ -80,7 +80,7 @@
             <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Sphinx Lumina Theme", "item": "https://r4sky0.github.io/sphinx-lumina-theme/"}, {"@type": "ListItem", "position": 2, "name": "Contributing", "item": "https://r4sky0.github.io/sphinx-lumina-theme/contributing/index.html"}]}</script>
         
         
-            <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Contributing", "author": {"@type": "Person", "name": "Sphinx Lumina Theme"}, "publisher": {"@type": "Organization", "name": "Sphinx Lumina Theme", "logo": {"@type": "ImageObject", "url": "https://r4sky0.github.io/sphinx-lumina-theme/_static/logo-square.png"}}, "description": "How to set up a development environment and contribute to the Sphinx Lumina Theme.", "url": "https://r4sky0.github.io/sphinx-lumina-theme/contributing/index.html", "mainEntityOfPage": "https://r4sky0.github.io/sphinx-lumina-theme/contributing/index.html", "image": "https://r4sky0.github.io/sphinx-lumina-theme/_static/og-card.png", "datePublished": "2026-10-16T00:00:00+00:00", "dateModified": "2026-10-16T00:00:00+00:00"}</script>
+            <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Contributing", "author": {"@type": "Person", "name": "Sphinx Lumina Theme"}, "publisher": {"@type": "Organization", "name": "Sphinx Lumina Theme", "logo": {"@type": "ImageObject", "url": "https://r4sky0.github.io/sphinx-lumina-theme/_static/logo-square.png"}}, "description": "How to set up a development environment and contribute to the Sphinx Lumina Theme.", "url": "https://r4sky0.github.io/sphinx-lumina-theme/contributing/index.html", "mainEntityOfPage": "https://r4sky0.github.io/sphinx-lumina-theme/contributing/index.html", "image": "https://r4sky0.github.io/sphinx-lumina-theme/_static/og-card.png", "datePublished": "2026-12-20T00:00:00+00:00", "dateModified": "2026-12-20T00:00:00+00:00"}</script>
         
         
     
@@ -714,6 +714,7 @@
                     <nav aria-label="Page outline">
                         <ul>
 <li><a class="reference internal" href="#">Contributing</a><ul>
+<li><a class="reference internal" href="#pull-requests-and-releases">Pull requests and releases</a></li>
 <li><a class="reference internal" href="#prerequisites">Prerequisites</a></li>
 <li><a class="reference internal" href="#development-setup">Development Setup</a></li>
 <li><a class="reference internal" href="#running-tests">Running Tests</a></li>
@@ -735,7 +736,18 @@
     <section class="tex2jax_ignore mathjax_ignore" id="contributing">
 <h1 id="lumina-search-contributing">Contributing<a class="headerlink" href="#contributing" title="Link to this heading">¶</a></h1>
 <p>How to set up a development environment and contribute to the Sphinx Lumina Theme.</p>
-<div class="lumina-reading-time" data-pagefind-ignore><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" /><path d="M12 6v6l4 2" /></svg><span>1 min read</span></div><section id="prerequisites">
+<div class="lumina-reading-time" data-pagefind-ignore><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" /><path d="M12 6v6l4 2" /></svg><span>2 min read</span></div><section id="pull-requests-and-releases">
+<h2 id="lumina-search-pull-requests-and-releases">Pull requests and releases<a class="headerlink" href="#pull-requests-and-releases" title="Link to this heading">¶</a></h2>
+<p>Keep external contributions on forks. Before approving a workflow run, review
+the latest changes to workflows, actions, dependencies and build scripts.
+Only branches in this repository get documentation previews.</p>
+<p>Release Please opens a version PR based on conventional commits on <code class="docutils literal notranslate"><span class="pre">main</span></code>.
+Review the changelog and version changes, then merge once the checks pass.
+The Release workflow verifies the tag and versions, builds the distributions
+and publishes them automatically to PyPI and GitHub. To retry a failed step,
+rerun the failed jobs on the release tag.</p>
+</section>
+<section id="prerequisites">
 <h2 id="lumina-search-prerequisites">Prerequisites<a class="headerlink" href="#prerequisites" title="Link to this heading">¶</a></h2>
 <p>You need the following tools installed:</p>
 <ul class="simple">
@@ -874,7 +886,7 @@ Translations</div>
                 
                     <p class="lumina-page-meta-updated">
                         <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0" aria-hidden="true"><circle cx="12" cy="12" r="10" /><path d="M12 6v6l4 2" /></svg>
-                        Last updated <time>October 16, 2026</time>
+                        Last updated <time>December 20, 2026</time>
                     </p>
                 
                 
@@ -903,6 +915,7 @@ Translations</div>
                  x-data="scrollspy()">
                 <ul>
 <li><a class="reference internal" href="#">Contributing</a><ul>
+<li><a class="reference internal" href="#pull-requests-and-releases">Pull requests and releases</a></li>
 <li><a class="reference internal" href="#prerequisites">Prerequisites</a></li>
 <li><a class="reference internal" href="#development-setup">Development Setup</a></li>
 <li><a class="reference internal" href="#running-tests">Running Tests</a></li>

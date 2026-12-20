@@ -2,6 +2,18 @@
 
 How to set up a development environment and contribute to the Sphinx Lumina Theme.
 
+## Pull requests and releases
+
+Keep external contributions on forks. Before approving a workflow run, review
+the latest changes to workflows, actions, dependencies and build scripts.
+Only branches in this repository get documentation previews.
+
+Release Please opens a version PR based on conventional commits on `main`.
+Review the changelog and version changes, then merge once the checks pass.
+The Release workflow verifies the tag and versions, builds the distributions
+and publishes them automatically to PyPI and GitHub. To retry a failed step,
+rerun the failed jobs on the release tag.
+
 ## Prerequisites
 
 You need the following tools installed:
