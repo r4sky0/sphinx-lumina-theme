@@ -53,7 +53,7 @@
 - [Architecture](contributing/architecture.html.md): How the Sphinx Lumina Theme is structured internally.
 - [JavaScript API](contributing/javascript-api.html.md): Auto-generated reference for the theme’s Alpine.js components. Each component is a factory function ...
 - [Translations](contributing/translations.html.md): How to fix or add a bundled translation, and how to make new interface text translatable. For settin...
-- [Releases](releases.html.md): - seo: Skip loading sphinx-sitemap when SEO is disabled
+- [Releases](releases.html.md): &#42; theme: keep code controls clear of text and polish mobile navigation (#275) (4b3e687)
 
 ## Optional
 

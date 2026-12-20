@@ -1,5 +1,11 @@
 # Releases
 
+## [2.25.4](https://github.com/r4sky0/sphinx-lumina-theme/compare/v2.25.3...v2.25.4) (2026-12-20)
+
+### Fixes
+
+* **theme:** keep code controls clear of text and polish mobile navigation ([#275](https://github.com/r4sky0/sphinx-lumina-theme/issues/275)) ([4b3e687](https://github.com/r4sky0/sphinx-lumina-theme/commit/4b3e6877054f4246ad0a8f3f1536e5184971528e))
+
 ## v2.25.3 (2026-12-20)
 
 ### Bug Fixes
