@@ -26,13 +26,13 @@
     "esbuild": "^0.28",
     "husky": "9.1.7",
     "jsdoc": "^4.0",
-    "lint-staged": "17.7.0",
-    "lucide-static": "1.89.0",
+    "lint-staged": "17.7.1",
+    "lucide-static": "1.95.0",
     "mermaid": "11.12.1",
     "tailwindcss": "^4.3"
   },
   "dependencies": {
-    "dompurify": "3.5.1"
+    "dompurify": "3.5.2"
   },
   "pnpm": {
     "overrides": {
